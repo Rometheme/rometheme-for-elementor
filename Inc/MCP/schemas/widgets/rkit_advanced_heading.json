@@ -1,0 +1,753 @@
+{
+    "widgetType": "rkit_advanced_heading",
+    "title": "Advanced Heading",
+    "class": "RTMKit\\Elements\\AdvancedHeading",
+    "source_file": "Inc/Elements/AdvancedHeading.php",
+    "rtm_category": "bussiness",
+    "elementor_categories": [
+        "romethemekit_widgets"
+    ],
+    "keywords": [
+        "rometheme",
+        "heading",
+        "animation",
+        "advanced",
+        "animation text",
+        " heading"
+    ],
+    "icon": "rkit-widget-icon rtmicon rtmicon-advanced-heading",
+    "style_depends": [
+        "rtmkit-element-advanced_heading"
+    ],
+    "script_depends": [],
+    "docs_url": "https://support.rometheme.net/docs/romethemekit/widgets/how-to-use-ezd_ampersand-customize-advanced-heading-widget/",
+    "stats": {
+        "sections": 6,
+        "controls": 28,
+        "group_controls": 18
+    },
+    "control_keys": [
+        "use_boxed_hedading",
+        "text",
+        "html_tag",
+        "_link",
+        "show_background_text",
+        "background_text_heading",
+        "alignment",
+        "cont_radius",
+        "cont_advanced_padding",
+        "animation_heading_gradient",
+        "heading_animation_speed",
+        "text_blend_mode",
+        "text_container_radius",
+        "wrap_headtext_padding",
+        "wrap_headtext_margin",
+        "animation_headline_gradient",
+        "headline_animation_speed",
+        "headline_blend_mode",
+        "head_radius",
+        "headtext_padding",
+        "headtext_margin",
+        "adjust_background_text",
+        "background_text_alignment",
+        "x_offset",
+        "y_offset",
+        "bg_text_rotate",
+        "bg_text_blend_mode",
+        "bg_text_index"
+    ],
+    "group_control_prefixes": {
+        "cont_advanced": "background",
+        "container_box_shadow_ah": "box-shadow",
+        "wrap_head_typography": "typography",
+        "wrap_head_text_stroke": "text-stroke",
+        "wrap_head_text_shadow": "text-shadow",
+        "wrap_headingtext_background": "background",
+        "wrap_headtext_background_gradient": "background",
+        "bg_text_container": "background",
+        "head_typography": "typography",
+        "headline_background": "background",
+        "headline_gradient": "background",
+        "head_text_stroke": "text-stroke",
+        "head_text_shadow": "text-shadow",
+        "bg_head": "background",
+        "bg_text_typography": "typography",
+        "bg_text_color": "background",
+        "bg_text_shadow": "text-shadow",
+        "bg_text_stroke": "text-stroke"
+    },
+    "sections": [
+        {
+            "id": "content_section",
+            "label": "Content",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "use_boxed_hedading",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Boxed Heading",
+                    "default": "",
+                    "return_value": "enabled",
+                    "prefix_class": "use-boxed-heading-"
+                },
+                {
+                    "id": "text",
+                    "type": "textarea",
+                    "responsive": false,
+                    "label": "Text",
+                    "default": "Example {{Headline Text}} for this {{Faster}} Page"
+                },
+                {
+                    "id": "html_tag",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "HTML Tag",
+                    "default": "h1",
+                    "options": {
+                        "h1": "H1",
+                        "h2": "H2",
+                        "h3": "H3",
+                        "h4": "H4",
+                        "h5": "H5",
+                        "h6": "H6"
+                    }
+                },
+                {
+                    "id": "_link",
+                    "type": "url",
+                    "responsive": false,
+                    "label": "Link",
+                    "default": {
+                        "url": "",
+                        "is_external": true,
+                        "nofollow": true
+                    },
+                    "options": [
+                        "url",
+                        "is_external",
+                        "nofollow"
+                    ]
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "background_text",
+            "label": "Background Text",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "show_background_text",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Use Background Text",
+                    "default": "",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "background_text_heading",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Text",
+                    "default": "Awesome Heading",
+                    "condition": {
+                        "show_background_text": "yes"
+                    }
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "wrapper_style",
+            "label": "Wrapper",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "alignment",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "default": "left",
+                    "options": {
+                        "left": "Left",
+                        "center": "Center",
+                        "right": "Right"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-advanced-heading-wrapper": "text-align: {{VALUE}};",
+                        "{{WRAPPER}} .rkit-advanced-heading": "justify-content: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "cont_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-advanced-heading-wrapper": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "cont_advanced_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-advanced-heading-wrapper": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "cont_advanced",
+                    "group_type": "background",
+                    "selector": "{{WRAPPER}} .rkit-advanced-heading-wrapper",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "container_box_shadow_ah",
+                    "group_type": "box-shadow",
+                    "selector": "{{WRAPPER}} .rkit-advanced-heading-wrapper"
+                }
+            ]
+        },
+        {
+            "id": "heading_style_section",
+            "label": "Text",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "animation_heading_gradient",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Animation Gradient",
+                    "default": "",
+                    "return_value": "enabled",
+                    "prefix_class": "animation-heading-gradient-"
+                },
+                {
+                    "id": "heading_animation_speed",
+                    "type": "slider",
+                    "responsive": false,
+                    "label": "Animation Speed",
+                    "default": {
+                        "size": 3,
+                        "unit": "s"
+                    },
+                    "size_units": [
+                        "s",
+                        "ms"
+                    ],
+                    "condition": {
+                        "animation_heading_gradient": "enabled"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}}.animation-heading-gradient-enabled .text": "animation-duration:{{SIZE}}{{UNIT}}"
+                    }
+                },
+                {
+                    "id": "text_blend_mode",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Blend Mode",
+                    "default": "normal",
+                    "options": {
+                        "normal": "Normal",
+                        "multiply": "Multiply",
+                        "screen": "Screen",
+                        "overlay": "Overlay",
+                        "darken": "Darken",
+                        "lighten": "Lighten",
+                        "color-dodge": "Color Dodge",
+                        "saturation": "Saturation",
+                        "color": "Color",
+                        "difference": "Difference",
+                        "exclusion": "Exclusion",
+                        "hue": "Hue",
+                        "luminosity": "Luminosity"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-advanced-heading .text": "mix-blend-mode:{{VALUE}}"
+                    }
+                },
+                {
+                    "id": "text_container_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "use_boxed_hedading": "enabled"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .text-container": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "wrap_headtext_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "use_boxed_hedading": "enabled"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-advanced-heading .text": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "wrap_headtext_margin",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Margin",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "use_boxed_hedading": "enabled"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-advanced-heading .text-container": "margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "wrap_head_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-advanced-heading , {{WRAPPER}} .rkit-advanced-heading  .text "
+                },
+                {
+                    "name": "wrap_head_text_stroke",
+                    "group_type": "text-stroke",
+                    "selector": "{{WRAPPER}} .rkit-advanced-heading .text"
+                },
+                {
+                    "name": "wrap_head_text_shadow",
+                    "group_type": "text-shadow",
+                    "selector": "{{WRAPPER}} .rkit-advanced-heading .text"
+                },
+                {
+                    "name": "wrap_headingtext_background",
+                    "group_type": "background",
+                    "selector": "{{WRAPPER}} .rkit-advanced-heading .text",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ],
+                    "exclude": [
+                        "image"
+                    ],
+                    "condition": {
+                        "animation_heading_gradient!": "enabled"
+                    },
+                    "fields_options_keys": [
+                        "background",
+                        "color",
+                        "color_b"
+                    ]
+                },
+                {
+                    "name": "wrap_headtext_background_gradient",
+                    "group_type": "background",
+                    "selector": "{{WRAPPER}} .rkit-advanced-heading .text",
+                    "types": [
+                        "gradient"
+                    ],
+                    "exclude": [
+                        "image"
+                    ],
+                    "condition": {
+                        "animation_heading_gradient": "enabled"
+                    },
+                    "fields_options_keys": [
+                        "background",
+                        "color",
+                        "color_b"
+                    ]
+                },
+                {
+                    "name": "bg_text_container",
+                    "group_type": "background",
+                    "selector": "{{WRAPPER}} .text-container",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ],
+                    "condition": {
+                        "use_boxed_hedading": "enabled"
+                    },
+                    "fields_options_keys": [
+                        "background"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "headline_text_style",
+            "label": "Headline",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "animation_headline_gradient",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Animation Gradient",
+                    "default": "",
+                    "return_value": "enabled",
+                    "prefix_class": "animation-headline-gradient-"
+                },
+                {
+                    "id": "headline_animation_speed",
+                    "type": "slider",
+                    "responsive": false,
+                    "label": "Animation Speed",
+                    "default": {
+                        "size": 3,
+                        "unit": "s"
+                    },
+                    "size_units": [
+                        "s",
+                        "ms"
+                    ],
+                    "condition": {
+                        "animation_headline_gradient": "enabled"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}}.animation-headline-gradient-enabled .headline-text": "animation-duration:{{SIZE}}{{UNIT}}"
+                    }
+                },
+                {
+                    "id": "headline_blend_mode",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Blend Mode",
+                    "default": "normal",
+                    "options": {
+                        "normal": "Normal",
+                        "multiply": "Multiply",
+                        "screen": "Screen",
+                        "overlay": "Overlay",
+                        "darken": "Darken",
+                        "lighten": "Lighten",
+                        "color-dodge": "Color Dodge",
+                        "saturation": "Saturation",
+                        "color": "Color",
+                        "difference": "Difference",
+                        "exclusion": "Exclusion",
+                        "hue": "Hue",
+                        "luminosity": "Luminosity"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-advanced-heading .headline-text": "mix-blend-mode:{{VALUE}}"
+                    }
+                },
+                {
+                    "id": "head_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "use_boxed_hedading": "enabled"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .headline-container": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "headtext_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "use_boxed_hedading": "enabled"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .headline-text": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "headtext_margin",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Margin",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "use_boxed_hedading": "enabled"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .headline-container": "margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "head_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .headline-text"
+                },
+                {
+                    "name": "headline_background",
+                    "group_type": "background",
+                    "selector": "{{WRAPPER}} .headline-text",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ],
+                    "exclude": [
+                        "image"
+                    ],
+                    "condition": {
+                        "animation_headline_gradient!": "enabled"
+                    },
+                    "fields_options_keys": [
+                        "background",
+                        "color",
+                        "color_b"
+                    ]
+                },
+                {
+                    "name": "headline_gradient",
+                    "group_type": "background",
+                    "selector": "{{WRAPPER}} .headline-text",
+                    "types": [
+                        "gradient"
+                    ],
+                    "exclude": [
+                        "image"
+                    ],
+                    "condition": {
+                        "animation_headline_gradient": "enabled"
+                    },
+                    "fields_options_keys": [
+                        "background",
+                        "color",
+                        "color_b"
+                    ]
+                },
+                {
+                    "name": "head_text_stroke",
+                    "group_type": "text-stroke",
+                    "selector": "{{WRAPPER}} .headline-text"
+                },
+                {
+                    "name": "head_text_shadow",
+                    "group_type": "text-shadow",
+                    "selector": "{{WRAPPER}} .headline-text"
+                },
+                {
+                    "name": "bg_head",
+                    "group_type": "background",
+                    "selector": "{{WRAPPER}} .headline-container",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ],
+                    "condition": {
+                        "use_boxed_hedading": "enabled"
+                    },
+                    "fields_options_keys": [
+                        "background"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "background_text_style",
+            "label": "Background Text",
+            "tab": "style",
+            "condition": {
+                "show_background_text": "yes"
+            },
+            "controls": [
+                {
+                    "id": "adjust_background_text",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Adjust Alignment",
+                    "default": "",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "background_text_alignment",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "options": {
+                        "margin-right:auto; text-align:start; ": "Left",
+                        "margin:0 auto; text-align:center;": "Center",
+                        "margin-left:auto; text-align:end;": "Right"
+                    },
+                    "condition": {
+                        "adjust_background_text": ""
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-advanced-heading-wrapper::before": " {{VALUE}} inset:0;"
+                    }
+                },
+                {
+                    "id": "x_offset",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Horizontal Offset",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "adjust_background_text!": ""
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-advanced-heading-wrapper::before": "left: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "y_offset",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Vertical Offset",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-advanced-heading-wrapper::before": "top: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "bg_text_rotate",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Rotate (degrees)",
+                    "size_units": [
+                        "px"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-advanced-heading-wrapper::before": "transform: rotate({{SIZE}}deg);"
+                    }
+                },
+                {
+                    "id": "bg_text_blend_mode",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Blend Mode",
+                    "default": "normal",
+                    "options": {
+                        "normal": "Normal",
+                        "multiply": "Multiply",
+                        "screen": "Screen",
+                        "overlay": "Overlay",
+                        "darken": "Darken",
+                        "lighten": "Lighten",
+                        "color-dodge": "Color Dodge",
+                        "saturation": "Saturation",
+                        "color": "Color",
+                        "difference": "Difference",
+                        "exclusion": "Exclusion",
+                        "hue": "Hue",
+                        "luminosity": "Luminosity"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-advanced-heading-wrapper::before": "mix-blend-mode:{{VALUE}}"
+                    }
+                },
+                {
+                    "id": "bg_text_index",
+                    "type": "number",
+                    "responsive": false,
+                    "label": "Z-Index",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-advanced-heading-wrapper::before": "z-index: {{VALUE}}"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "bg_text_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-advanced-heading-wrapper::before"
+                },
+                {
+                    "name": "bg_text_color",
+                    "group_type": "background",
+                    "selector": "{{WRAPPER}} .rkit-advanced-heading-wrapper::before",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ],
+                    "exclude": [
+                        "image"
+                    ],
+                    "fields_options_keys": [
+                        "background",
+                        "color",
+                        "color_b"
+                    ]
+                },
+                {
+                    "name": "bg_text_shadow",
+                    "group_type": "text-shadow",
+                    "selector": "{{WRAPPER}} .rkit-advanced-heading-wrapper::before"
+                },
+                {
+                    "name": "bg_text_stroke",
+                    "group_type": "text-stroke",
+                    "selector": "{{WRAPPER}} .rkit-advanced-heading-wrapper::before"
+                }
+            ]
+        }
+    ]
+}

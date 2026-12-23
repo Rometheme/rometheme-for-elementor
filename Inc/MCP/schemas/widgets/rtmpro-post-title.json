@@ -1,0 +1,163 @@
+{
+    "widgetType": "rtmpro-post-title",
+    "title": "Post Title",
+    "class": "RTMKit\\Elements\\SinglePost\\PostTitle",
+    "source_file": "Inc/Elements/SinglePost/PostTitle.php",
+    "rtm_category": "single_post",
+    "elementor_categories": [
+        "romethemekit_single_post"
+    ],
+    "keywords": [
+        "rtm",
+        "title"
+    ],
+    "icon": "rkit-widget-icon rtmicon rtmicon-post-title",
+    "style_depends": [],
+    "script_depends": [],
+    "docs_url": "https://support.rometheme.net/docs/romethemekit/widgets/",
+    "stats": {
+        "sections": 2,
+        "controls": 6,
+        "group_controls": 3
+    },
+    "control_keys": [
+        "html_tag",
+        "text_align",
+        "text_blend_mode_post_title",
+        "title_color",
+        "title_color_hover",
+        "title_transition_duration"
+    ],
+    "group_control_prefixes": {
+        "title_typography": "typography",
+        "title_shadow": "text-shadow",
+        "title_stroke": "text-stroke"
+    },
+    "sections": [
+        {
+            "id": "content_section",
+            "label": "Title",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "html_tag",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "HTML Tag",
+                    "default": "h1",
+                    "options": {
+                        "h1": "H1",
+                        "h2": "H2",
+                        "h3": "H3",
+                        "h4": "H4",
+                        "h5": "H5",
+                        "h6": "H6"
+                    }
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "style_section",
+            "label": "Title",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "text_align",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "default": "left",
+                    "options": {
+                        "left": "Left",
+                        "center": "Center",
+                        "right": "Right"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rtm-post-title": "text-align: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "text_blend_mode_post_title",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Blend Mode",
+                    "default": "normal",
+                    "options": {
+                        "normal": "Normal",
+                        "multiply": "Multiply",
+                        "screen": "Screen",
+                        "overlay": "Overlay",
+                        "darken": "Darken",
+                        "lighten": "Lighten",
+                        "color-dodge": "Color Dodge",
+                        "saturation": "Saturation",
+                        "color": "Color",
+                        "difference": "Difference",
+                        "exclusion": "Exclusion",
+                        "hue": "Hue",
+                        "luminosity": "Luminosity"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rtm-post-title": "mix-blend-mode:{{VALUE}}"
+                    }
+                },
+                {
+                    "id": "title_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rtm-post-title": "color: {{VALUE}}"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "title_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rtm-post-title:hover": "color: {{VALUE}}"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "title_transition_duration",
+                    "type": "slider",
+                    "responsive": false,
+                    "label": "Transition Duration",
+                    "default": {
+                        "unit": "s",
+                        "size": 0.3
+                    },
+                    "size_units": [
+                        "ms",
+                        "s"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rtm-post-title": "transition-duration: {{SIZE}}{{UNIT}}"
+                    },
+                    "state_tab": "Hover"
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "title_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rtm-post-title"
+                },
+                {
+                    "name": "title_shadow",
+                    "group_type": "text-shadow",
+                    "selector": "{{WRAPPER}} .rtm-post-title"
+                },
+                {
+                    "name": "title_stroke",
+                    "group_type": "text-stroke",
+                    "selector": "{{WRAPPER}} .rtm-post-title"
+                }
+            ]
+        }
+    ]
+}

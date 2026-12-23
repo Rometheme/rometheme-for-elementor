@@ -1,0 +1,1699 @@
+{
+    "widgetType": "rkit-testimonial-carousel",
+    "title": "Testimonial Carousel",
+    "class": "RTMKit\\Elements\\TestimonialCarousel",
+    "source_file": "Inc/Elements/TestimonialCarousel.php",
+    "rtm_category": "bussiness",
+    "elementor_categories": [
+        "romethemekit_widgets"
+    ],
+    "keywords": [
+        "accordion",
+        "rometheme"
+    ],
+    "icon": "rkit-widget-icon rtmicon rtmicon-testimonial-carousel",
+    "style_depends": [
+        "rtmkit-element-testimonial_carousel",
+        "e-swiper"
+    ],
+    "script_depends": [
+        "rtmkit-element-testimonial_carousel",
+        "swiper"
+    ],
+    "docs_url": "https://support.rometheme.net/docs/romethemekit/widgets/how-to-use-ezd_ampersand-customize-testimonial-carousel-widget/",
+    "stats": {
+        "sections": 13,
+        "controls": 75,
+        "group_controls": 25
+    },
+    "control_keys": [
+        "layout_style",
+        "show_quote",
+        "quote_icon",
+        "testi_list",
+        "show_rating",
+        "custom_icon_rating",
+        "rating_icon",
+        "show_navigation",
+        "show_hover_animation",
+        "next_icon",
+        "prev_icon",
+        "spacebetween",
+        "slide_to_show",
+        "slide_to_scroll",
+        "speed",
+        "autoplay",
+        "show_dots",
+        "pause_on_hover",
+        "loop",
+        "wrapper_padding",
+        "show_edge_fade",
+        "edge_fade_depth",
+        "card_height",
+        "card_radius",
+        "card_padding",
+        "body_radius",
+        "body_padding",
+        "review_align",
+        "review_color",
+        "author_align",
+        "author_name_color",
+        "author_name_margin",
+        "author_occupation_color",
+        "author_occupation_margin",
+        "author_avatar_align",
+        "avatar_width",
+        "avatar_radius",
+        "avatar_padding",
+        "avatar_margin",
+        "quote_align",
+        "quote_top-bottom_position",
+        "quote_left-right_position",
+        "icon_quote_size",
+        "quote_color",
+        "icon_quote_radius",
+        "icon_quote_padding",
+        "icon_quote_margin",
+        "rating_align",
+        "rating_icon_size",
+        "rating_icon_spacing",
+        "rating_color",
+        "unrating_color",
+        "rating_padding",
+        "rating_margin",
+        "dot_align",
+        "dot_spacing",
+        "dot_width",
+        "dot_height",
+        "dot_width_hover",
+        "dot_height_hover",
+        "dot_border_color_hover",
+        "dot_width_active",
+        "dot_height_active",
+        "dot_border_color_active",
+        "button_border_radius_normal",
+        "nav_width",
+        "nav_height",
+        "nav_icon_size",
+        "spacing_navigation_animation",
+        "navigation_spacing",
+        "nav_icon_color_normal",
+        "nav_icon_color_hover",
+        "nav_border_color_hover",
+        "navigation_transition_duration",
+        "nav_radius"
+    ],
+    "group_control_prefixes": {
+        "card_background": "background",
+        "card_background_st_5": "background",
+        "card_border": "border",
+        "card_box_shadow": "box-shadow",
+        "background_body": "background",
+        "border_body": "border",
+        "body_box_shadow": "box-shadow",
+        "review_typography": "typography",
+        "author_typography": "typography",
+        "author_occupation_typography": "typography",
+        "border_avatar": "border",
+        "box_shadow": "box-shadow",
+        "quote_background": "background",
+        "dot_background_normal": "background",
+        "dot_border_normal": "border",
+        "dot_box_shadow_normal": "box-shadow",
+        "dot_background_hover": "background",
+        "dot_box_shadow_hover": "box-shadow",
+        "dot_background_active": "background",
+        "dot_box_shadow_active": "box-shadow",
+        "nav_background_normal": "background",
+        "nav_border_normal": "border",
+        "nav_box_shadow_normal": "box-shadow",
+        "nav_background_hover": "background",
+        "nav_box_shadow_hover": "box-shadow"
+    },
+    "sections": [
+        {
+            "id": "content_section",
+            "label": "Testimonial",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "layout_style",
+                    "type": "visual_choice",
+                    "responsive": false,
+                    "label": "Layout Style",
+                    "default": "style_2",
+                    "options": {
+                        "style_1": "Style 1",
+                        "style_2": "Style 2",
+                        "style_3": "Style 3",
+                        "style_4": "Style 4",
+                        "style_5": "Style 5"
+                    }
+                },
+                {
+                    "id": "show_quote",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Quote Icon",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "quote_icon",
+                    "type": "icons",
+                    "responsive": false,
+                    "label": "Quote Icon",
+                    "default": {
+                        "value": "rtmicon rtmicon-quote",
+                        "library": "rtmicons"
+                    },
+                    "condition": {
+                        "show_quote": "yes"
+                    }
+                },
+                {
+                    "id": "testi_list",
+                    "type": "repeater",
+                    "responsive": false,
+                    "label": "Testimonial",
+                    "default": [
+                        {
+                            "author_name": "Author #1",
+                            "author_occupation": "Designation",
+                            "testimonial_review": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed gravida malesuada cursus. Vivamus iaculis tristique semper. ",
+                            "testimonial_rating": "5"
+                        },
+                        {
+                            "author_name": "Author #2",
+                            "author_occupation": "Designation",
+                            "testimonial_review": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed gravida malesuada cursus. Vivamus iaculis tristique semper. ",
+                            "testimonial_rating": "5"
+                        },
+                        {
+                            "author_name": "Author #3",
+                            "author_occupation": "Designation",
+                            "testimonial_review": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed gravida malesuada cursus. Vivamus iaculis tristique semper. ",
+                            "testimonial_rating": "5"
+                        },
+                        {
+                            "author_name": "Author #4",
+                            "author_occupation": "Designation",
+                            "testimonial_review": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed gravida malesuada cursus. Vivamus iaculis tristique semper. ",
+                            "testimonial_rating": "5"
+                        },
+                        {
+                            "author_name": "Author #5",
+                            "author_occupation": "Designation",
+                            "testimonial_review": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed gravida malesuada cursus. Vivamus iaculis tristique semper. ",
+                            "testimonial_rating": "5"
+                        }
+                    ],
+                    "fields": [
+                        {
+                            "id": "author_name",
+                            "type": "text",
+                            "responsive": false,
+                            "label": "Author"
+                        },
+                        {
+                            "id": "author_occupation",
+                            "type": "text",
+                            "responsive": false,
+                            "label": "Author Occupation"
+                        },
+                        {
+                            "id": "testimonial_review",
+                            "type": "textarea",
+                            "responsive": false,
+                            "label": "Testimonial Review"
+                        },
+                        {
+                            "id": "testimonial_rating",
+                            "type": "select",
+                            "responsive": false,
+                            "label": "Rating",
+                            "default": "5",
+                            "options": {
+                                "1": "1",
+                                "2": "2",
+                                "3": "3",
+                                "4": "4",
+                                "5": "5"
+                            }
+                        },
+                        {
+                            "id": "client_avatar",
+                            "type": "media",
+                            "responsive": false,
+                            "label": "Client Avatar",
+                            "default": {
+                                "url": "ELEMENTOR_PLACEHOLDER_IMAGE"
+                            }
+                        },
+                        {
+                            "kind": "group_control",
+                            "group_type": "background",
+                            "name": "background",
+                            "selector": "{{WRAPPER}} {{CURRENT_ITEM}} .rkit-testimonial-card",
+                            "types": [
+                                "classic",
+                                "gradient",
+                                "video"
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "rating_settings",
+            "label": "Rating",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "show_rating",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Rating ?",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "custom_icon_rating",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Custom Rating Icon",
+                    "default": "",
+                    "return_value": "yes",
+                    "condition": {
+                        "show_rating": "yes"
+                    }
+                },
+                {
+                    "id": "rating_icon",
+                    "type": "icons",
+                    "responsive": false,
+                    "label": "Rating Icon",
+                    "default": {
+                        "value": "fas fa-star",
+                        "library": "fa-solid"
+                    },
+                    "condition": {
+                        "custom_icon_rating": "yes"
+                    }
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "navigation_settings",
+            "label": "Navigation",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "show_navigation",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Navigation",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "show_hover_animation",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Animation",
+                    "default": "yes",
+                    "return_value": "yes",
+                    "condition": {
+                        "show_navigation": "yes"
+                    }
+                },
+                {
+                    "id": "next_icon",
+                    "type": "icons",
+                    "responsive": false,
+                    "label": "Next Icon",
+                    "default": {
+                        "value": "rtmicon rtmicon-chevron-right",
+                        "library": "rtmicons"
+                    },
+                    "condition": {
+                        "show_navigation": "yes"
+                    }
+                },
+                {
+                    "id": "prev_icon",
+                    "type": "icons",
+                    "responsive": false,
+                    "label": "Prev Icon",
+                    "default": {
+                        "value": "rtmicon rtmicon-chevron-left",
+                        "library": "rtmicons"
+                    },
+                    "condition": {
+                        "show_navigation": "yes"
+                    }
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "setttings_section",
+            "label": "Settings",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "spacebetween",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Spacing",
+                    "default": {
+                        "size": 30,
+                        "unit": "px"
+                    },
+                    "tablet_default": {
+                        "size": 10,
+                        "unit": "px"
+                    },
+                    "mobile_default": {
+                        "size": 10,
+                        "unit": "px"
+                    }
+                },
+                {
+                    "id": "slide_to_show",
+                    "type": "number",
+                    "responsive": true,
+                    "label": "Slide To Show",
+                    "desktop_default": 3,
+                    "tablet_default": 2,
+                    "mobile_default": 1
+                },
+                {
+                    "id": "slide_to_scroll",
+                    "type": "number",
+                    "responsive": true,
+                    "label": "Slide To Scroll",
+                    "desktop_default": 1,
+                    "tablet_default": 1,
+                    "mobile_default": 1
+                },
+                {
+                    "id": "speed",
+                    "type": "number",
+                    "responsive": false,
+                    "label": "Speed",
+                    "default": 1000
+                },
+                {
+                    "id": "autoplay",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Autoplay",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "show_dots",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Dots",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "pause_on_hover",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Pause On Hover",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "loop",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Loop",
+                    "default": "yes",
+                    "return_value": "yes"
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "wrapper_style",
+            "label": "Wrapper",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "wrapper_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-testimonial-carousel": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    },
+                    "desktop_default": {
+                        "top": 0,
+                        "right": 1,
+                        "bottom": 0,
+                        "left": 1,
+                        "unit": "em",
+                        "isLinked": false
+                    },
+                    "tablet_default": {
+                        "top": 0,
+                        "right": 0,
+                        "bottom": 0,
+                        "left": 0,
+                        "unit": "em",
+                        "isLinked": false
+                    },
+                    "mobile_default": {
+                        "top": 0,
+                        "right": 0,
+                        "bottom": 0,
+                        "left": 0,
+                        "unit": "em",
+                        "isLinked": false
+                    }
+                },
+                {
+                    "id": "show_edge_fade",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Edge Fading",
+                    "default": "",
+                    "return_value": "enabled",
+                    "prefix_class": "edge-fade-"
+                },
+                {
+                    "id": "edge_fade_depth",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Fading Size",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "rem",
+                        "em"
+                    ],
+                    "condition": {
+                        "show_edge_fade": "enabled"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}}.edge-fade-enabled .rkit-testimonial-carousel .testimonial-container": "--depth: {{SIZE}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "content_wrapper_style",
+            "label": "Content Style",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "card_height",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Height",
+                    "size_units": [
+                        "px",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "layout_style": "style_5"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-testimonial-wrapper.style_5 .rkit-testimonial-card": "height: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "card_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "default": {
+                        "top": 0,
+                        "right": 0,
+                        "bottom": 0,
+                        "left": 0,
+                        "unit": "px",
+                        "isLinked": true
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-testimonial-card": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "card_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "layout_style!": "style_5"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-testimonial-card": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "card_background",
+                    "group_type": "background",
+                    "selector": "{{WRAPPER}} .rkit-testimonial-card",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ],
+                    "condition": {
+                        "layout_style!": "style_5"
+                    }
+                },
+                {
+                    "name": "card_background_st_5",
+                    "group_type": "background",
+                    "selector": "{{WRAPPER}} .testimonial_body",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ],
+                    "condition": {
+                        "layout_style": "style_5"
+                    }
+                },
+                {
+                    "name": "card_border",
+                    "group_type": "border",
+                    "selector": "{{WRAPPER}} .rkit-testimonial-card"
+                },
+                {
+                    "name": "card_box_shadow",
+                    "group_type": "box-shadow",
+                    "selector": "{{WRAPPER}} .rkit-testimonial-card"
+                }
+            ]
+        },
+        {
+            "id": "body_style",
+            "label": "Body Style",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "body_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-testimonial-card .testimonial_body": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "body_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-testimonial-card .testimonial_body": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "background_body",
+                    "group_type": "background",
+                    "selector": "{{WRAPPER}} .rkit-testimonial-card .testimonial_body",
+                    "types": [
+                        "classic",
+                        "gradient",
+                        "video"
+                    ]
+                },
+                {
+                    "name": "border_body",
+                    "group_type": "border",
+                    "selector": "{{WRAPPER}} .rkit-testimonial-card .testimonial_body"
+                },
+                {
+                    "name": "body_box_shadow",
+                    "group_type": "box-shadow",
+                    "selector": "{{WRAPPER}} .rkit-testimonial-card .testimonial_body"
+                }
+            ]
+        },
+        {
+            "id": "description_style",
+            "label": "Description",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "review_align",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "default": "center",
+                    "options": {
+                        "left": "Left",
+                        "center": "Center",
+                        "right": "Right",
+                        "justify": "Justify"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .testimonial_description": "text-align: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "review_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} .testimonial_description": "color:{{VALUE}}"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "review_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .testimonial_description"
+                }
+            ]
+        },
+        {
+            "id": "author_style",
+            "label": "Author",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "author_align",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "options": {
+                        "left": "Left",
+                        "center": "Center",
+                        "right": "Right"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .testimonial-author": "text-align: {{VALUE}};",
+                        "{{WRAPPER}} .rkit-testimonial-wrapper.style_4 .testimonial_header": "justify-content:{{VALLUE}}"
+                    }
+                },
+                {
+                    "id": "author_name_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} .testimonial-author .author-name": "color:{{VALUE}}"
+                    }
+                },
+                {
+                    "id": "author_name_margin",
+                    "type": "dimensions",
+                    "responsive": false,
+                    "label": "Margin",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .testimonial-author .author-name": "margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "author_occupation_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} .testimonial-author .author-occupation": "color:{{VALUE}}"
+                    }
+                },
+                {
+                    "id": "author_occupation_margin",
+                    "type": "dimensions",
+                    "responsive": false,
+                    "label": "Margin",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .testimonial-author .author-occupation": "margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "author_avatar_align",
+                    "type": "choose",
+                    "responsive": false,
+                    "label": "Alignment",
+                    "default": "center",
+                    "options": {
+                        "start": "Top",
+                        "center": "Center",
+                        "end": "End"
+                    },
+                    "condition": {
+                        "layout_style": "style_3"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .testimonial_header": "align-items: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "avatar_width",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Width",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "layout_style!": [
+                            "style_1",
+                            "style_5"
+                        ]
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .testimonial-client-img img": "width: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "avatar_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "layout_style!": "style_5"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .testimonial-client-img img": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "avatar_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "layout_style!": [
+                            "style_1",
+                            "style_5"
+                        ]
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .testimonial-client-img": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "avatar_margin",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Margin",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "layout_style!": [
+                            "style_1",
+                            "style_5"
+                        ]
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .testimonial-client-img": "margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "author_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .testimonial-author .author-name"
+                },
+                {
+                    "name": "author_occupation_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .testimonial-author .author-occupation"
+                },
+                {
+                    "name": "border_avatar",
+                    "group_type": "border",
+                    "selector": "{{WRAPPER}} .testimonial-client-img img"
+                },
+                {
+                    "name": "box_shadow",
+                    "group_type": "box-shadow",
+                    "selector": "{{WRAPPER}} .testimonial-client-img img"
+                }
+            ]
+        },
+        {
+            "id": "quote_style",
+            "label": "Quote Icon",
+            "tab": "style",
+            "condition": {
+                "show_quote": "yes",
+                "layout_style!": "style_5"
+            },
+            "controls": [
+                {
+                    "id": "quote_align",
+                    "type": "choose",
+                    "responsive": false,
+                    "label": "Alignment",
+                    "default": "center",
+                    "options": {
+                        "start": "Left",
+                        "center": "Center",
+                        "end": "Right"
+                    },
+                    "condition": {
+                        "layout_style!": [
+                            "style_1",
+                            "style_5"
+                        ]
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .testimonial_quote_wrapper": "justify-content: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "quote_top-bottom_position",
+                    "type": "choose",
+                    "responsive": false,
+                    "label": "Top Bottom Position",
+                    "default": "bottom",
+                    "options": {
+                        "top": "Top",
+                        "bottom": "Bottom"
+                    },
+                    "condition": {
+                        "layout_style": "style_1"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .testimonial_quote_wrapper": "{{VALUE}}:0;"
+                    }
+                },
+                {
+                    "id": "quote_left-right_position",
+                    "type": "choose",
+                    "responsive": false,
+                    "label": "Top Bottom Position",
+                    "default": "left",
+                    "options": {
+                        "left": "Left",
+                        "right": "Right"
+                    },
+                    "condition": {
+                        "layout_style": "style_1"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .testimonial_quote_wrapper": "{{VALUE}}:0;"
+                    }
+                },
+                {
+                    "id": "icon_quote_size",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Icon Size",
+                    "default": {
+                        "unit": "px",
+                        "size": 40
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .testimonial_quote_icon": "font-size: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "quote_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Icon Color",
+                    "selectors": {
+                        "{{WRAPPER}} .testimonial_quote": "color:{{VALUE}}"
+                    }
+                },
+                {
+                    "id": "icon_quote_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .testimonial_quote": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "icon_quote_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .testimonial_quote": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "icon_quote_margin",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Margin",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .testimonial_quote": "margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "quote_background",
+                    "group_type": "background",
+                    "selector": "{{WRAPPER}} .testimonial_quote",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ],
+                    "exclude": [
+                        "image"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "rating_style",
+            "label": "Rating",
+            "tab": "style",
+            "condition": {
+                "show_rating": "yes"
+            },
+            "controls": [
+                {
+                    "id": "rating_align",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "options": {
+                        "left": "Left",
+                        "center": "Center",
+                        "right": "Right"
+                    },
+                    "condition": {
+                        "layout_style!": "style_4"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .testimonial-rating": "justify-content: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "rating_icon_size",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Icon Size",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-testimonial-rate_icon": "font-size: {{SIZE}}{{UNIT}}; width:{{SIZE}}{{UNIT}}; height:{{SIZE}}{{UNIT}}"
+                    }
+                },
+                {
+                    "id": "rating_icon_spacing",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Spacing",
+                    "size_units": [
+                        "px",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .testimonial-rating": "gap: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "rating_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Rated Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rated .rkit-testimonial-rate_icon": "color:{{VALUE}} ; fill : {{VALUE}}"
+                    }
+                },
+                {
+                    "id": "unrating_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Unrated Color",
+                    "selectors": {
+                        "{{WRAPPER}} .unrated .rkit-testimonial-rate_icon": "color:{{VALUE}} ; fill : {{VALUE}}"
+                    }
+                },
+                {
+                    "id": "rating_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .testimonial-rating": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "rating_margin",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Margin",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .testimonial-rating": "margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "dots_style",
+            "label": "Dots",
+            "tab": "style",
+            "condition": {
+                "show_dots": "yes"
+            },
+            "controls": [
+                {
+                    "id": "dot_align",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "default": "center",
+                    "options": {
+                        "left": "Left",
+                        "center": "Center",
+                        "right": "Right"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-testimonial-pagination": "justify-content: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "dot_spacing",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Spacing",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-testimonial-pagination": "gap: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "dot_width",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Width",
+                    "default": {
+                        "unit": "px",
+                        "size": 8
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pagination-bullet": "width: {{SIZE}}{{UNIT}};"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "dot_height",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Height",
+                    "default": {
+                        "unit": "px",
+                        "size": 8
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pagination-bullet": "height: {{SIZE}}{{UNIT}};"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "dot_width_hover",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Width",
+                    "default": {
+                        "unit": "px",
+                        "size": 8
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pagination-bullet:hover": "width: {{SIZE}}{{UNIT}};"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "dot_height_hover",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Height",
+                    "default": {
+                        "unit": "px",
+                        "size": 8
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pagination-bullet:hover": "height: {{SIZE}}{{UNIT}};"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "dot_border_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Border Color",
+                    "condition": {
+                        "dot_border_normal_border!": ""
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pagination-bullet:hover": "border-color: {{VALUE}};"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "dot_width_active",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Width",
+                    "default": {
+                        "unit": "px",
+                        "size": 24
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pagination-bullet.rkit-pagination-bullet-active": "width: {{SIZE}}{{UNIT}};"
+                    },
+                    "state_tab": "Active"
+                },
+                {
+                    "id": "dot_height_active",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Height",
+                    "default": {
+                        "unit": "px",
+                        "size": 8
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pagination-bullet.rkit-pagination-bullet-active": "height: {{SIZE}}{{UNIT}};"
+                    },
+                    "state_tab": "Active"
+                },
+                {
+                    "id": "dot_border_color_active",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Border Color",
+                    "condition": {
+                        "dot_border_normal_border!": ""
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pagination-bullet.rkit-pagination-bullet-active": "border-color: {{VALUE}};"
+                    },
+                    "state_tab": "Active"
+                },
+                {
+                    "id": "button_border_radius_normal",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "default": {
+                        "top": 6,
+                        "right": 6,
+                        "bottom": 6,
+                        "left": 6,
+                        "unit": "px",
+                        "isLinked": true
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pagination-bullet ": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "dot_background_normal",
+                    "group_type": "background",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-pagination-bullet",
+                    "types": [
+                        "classic",
+                        "gradient",
+                        "video"
+                    ]
+                },
+                {
+                    "name": "dot_border_normal",
+                    "group_type": "border",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-pagination-bullet"
+                },
+                {
+                    "name": "dot_box_shadow_normal",
+                    "group_type": "box-shadow",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-pagination-bullet"
+                },
+                {
+                    "name": "dot_background_hover",
+                    "group_type": "background",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-pagination-bullet:hover",
+                    "types": [
+                        "classic",
+                        "gradient",
+                        "video"
+                    ]
+                },
+                {
+                    "name": "dot_box_shadow_hover",
+                    "group_type": "box-shadow",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-pagination-bullet:hover"
+                },
+                {
+                    "name": "dot_background_active",
+                    "group_type": "background",
+                    "state_tab": "Active",
+                    "selector": "{{WRAPPER}} .rkit-pagination-bullet.rkit-pagination-bullet-active",
+                    "types": [
+                        "classic",
+                        "gradient",
+                        "video"
+                    ]
+                },
+                {
+                    "name": "dot_box_shadow_active",
+                    "group_type": "box-shadow",
+                    "state_tab": "Active",
+                    "selector": "{{WRAPPER}} .rkit-pagination-bullet.rkit-pagination-bullet-active"
+                }
+            ]
+        },
+        {
+            "id": "arrow_style",
+            "label": "Navigation",
+            "tab": "style",
+            "condition": {
+                "show_navigation": "yes"
+            },
+            "controls": [
+                {
+                    "id": "nav_width",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Width",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-testimonial-navigation": "width: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "nav_height",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Height",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-testimonial-navigation": "height: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "nav_icon_size",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Icon Size",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-testimonial-navigation": "font-size: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "spacing_navigation_animation",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Navigation Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": -9
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "show_navigation": "yes",
+                        "show_hover_animation": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-absolute-testimonial-wrapper ": "left:{{SIZE}}{{UNIT}} !important; right:{{SIZE}}{{UNIT}} !important;"
+                    },
+                    "tablet_default": {
+                        "unit": "px",
+                        "size": 70
+                    },
+                    "mobile_default": {
+                        "unit": "px",
+                        "size": 64
+                    }
+                },
+                {
+                    "id": "navigation_spacing",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Navigation Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": -10
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "show_navigation": "yes",
+                        "show_hover_animation!": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-absolute-testimonial-wrapper ": "left:{{SIZE}}{{UNIT}} !important; right:{{SIZE}}{{UNIT}} !important;"
+                    },
+                    "tablet_default": {
+                        "unit": "px",
+                        "size": 66
+                    },
+                    "mobile_default": {
+                        "unit": "px",
+                        "size": 61
+                    }
+                },
+                {
+                    "id": "nav_icon_color_normal",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Icon Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-testimonial-navigation .navigation-icon": "color:{{VALUE}}"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "nav_icon_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Icon Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-testimonial-navigation:hover .navigation-icon": "color:{{VALUE}}"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "nav_border_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Border Color",
+                    "condition": {
+                        "nav_border_normal_border!": ""
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-testimonial-navigation:hover": "border-color: {{VALUE}};"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "navigation_transition_duration",
+                    "type": "slider",
+                    "responsive": false,
+                    "label": "Transition Duration",
+                    "default": {
+                        "unit": "ms",
+                        "size": 200
+                    },
+                    "size_units": [
+                        "s",
+                        "ms"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-testimonial-navigation": "transition-duration: {{SIZE}}{{UNIT}};"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "nav_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "default": {
+                        "top": 12,
+                        "right": 12,
+                        "bottom": 12,
+                        "left": 12,
+                        "unit": "px",
+                        "isLinked": true
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-testimonial-navigation": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "nav_background_normal",
+                    "group_type": "background",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-testimonial-navigation",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "nav_border_normal",
+                    "group_type": "border",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-testimonial-navigation"
+                },
+                {
+                    "name": "nav_box_shadow_normal",
+                    "group_type": "box-shadow",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-testimonial-navigation"
+                },
+                {
+                    "name": "nav_background_hover",
+                    "group_type": "background",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-testimonial-navigation:hover",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ],
+                    "fields_options_keys": [
+                        "background",
+                        "color"
+                    ]
+                },
+                {
+                    "name": "nav_box_shadow_hover",
+                    "group_type": "box-shadow",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-testimonial-navigation:hover"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,734 @@
+{
+    "widgetType": "rkit-tabs",
+    "title": "Advanced Tabs",
+    "class": "RTMKit\\Elements\\Tabs",
+    "source_file": "Inc/Elements/Tabs.php",
+    "rtm_category": "bussiness",
+    "elementor_categories": [
+        "romethemekit_widgets"
+    ],
+    "keywords": [],
+    "icon": "rkit-widget-icon rtmicon rtmicon-advanced-tabs",
+    "style_depends": [
+        "rtmkit-element-tabs"
+    ],
+    "script_depends": [
+        "rtmkit-element-tabs"
+    ],
+    "docs_url": "https://support.rometheme.net/docs/romethemekit/widgets/how-to-use-ezd_ampersand-customize-advanced-tabs-widget/",
+    "stats": {
+        "sections": 5,
+        "controls": 30,
+        "group_controls": 16
+    },
+    "control_keys": [
+        "layout",
+        "nav_pos",
+        "nav_pos_vertical",
+        "full_width",
+        "show_icon",
+        "icon_position",
+        "icon_align",
+        "bordered_nav",
+        "tab_list",
+        "wrapper_radius",
+        "wrapper_padding",
+        "wrapper_margin",
+        "tab_title_align",
+        "title_width",
+        "icon_size",
+        "icon_spacing",
+        "icon_margin",
+        "title_padding",
+        "title_margin",
+        "title_text_color_normal",
+        "title_icon_color_normal",
+        "title_text_color_hover",
+        "title_icon_color_hover",
+        "title_text_color_active",
+        "title_icon_color_active",
+        "title_radius",
+        "content_text_color",
+        "content_radius",
+        "content_padding",
+        "content_margin"
+    ],
+    "group_control_prefixes": {
+        "wrapper_border": "border",
+        "wrapper_box_shadow": "box-shadow",
+        "title_typography": "typography",
+        "title_background_normal": "background",
+        "title_border_normal": "border",
+        "title_box_shadow_normal": "box-shadow",
+        "title_background_hover": "background",
+        "title_border_hover": "border",
+        "title_box_shadow_hover": "box-shadow",
+        "title_background_active": "background",
+        "title_border_active": "border",
+        "title_box_shadow_active": "box-shadow",
+        "content_typography": "typography",
+        "content_background": "background",
+        "content_border": "border",
+        "content_box_shadow": "box-shadow"
+    },
+    "sections": [
+        {
+            "id": "setting_section",
+            "label": "Settings",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "layout",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Layout",
+                    "default": "horizontal",
+                    "options": {
+                        "horizontal": "Horizontal",
+                        "vertical": "Vertical"
+                    }
+                },
+                {
+                    "id": "nav_pos",
+                    "type": "choose",
+                    "responsive": false,
+                    "label": "Navigation Position",
+                    "default": "flex-start",
+                    "options": {
+                        "flex-start": "Left",
+                        "center": "Center",
+                        "flex-end": "Right"
+                    },
+                    "condition": {
+                        "full_width!": "yes",
+                        "layout": "horizontal"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-tab-nav": "justify-content: {{VALUE}}"
+                    }
+                },
+                {
+                    "id": "nav_pos_vertical",
+                    "type": "choose",
+                    "responsive": false,
+                    "label": "Navigation Position",
+                    "default": "flex-start",
+                    "options": {
+                        "flex-start": "Top",
+                        "center": "Middle",
+                        "flex-end": "Bottom"
+                    },
+                    "condition": {
+                        "layout": "vertical"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-tab-container.vertical .rkit-tab-nav": "align-self: {{VALUE}}"
+                    }
+                },
+                {
+                    "id": "full_width",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Enable Full Width Navigation",
+                    "default": "yes",
+                    "return_value": "yes",
+                    "condition": {
+                        "layout": "horizontal"
+                    }
+                },
+                {
+                    "id": "show_icon",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Enable Icon",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "icon_position",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Icon Position",
+                    "default": "row",
+                    "options": {
+                        "column": "Stacked",
+                        "row": "Inline"
+                    },
+                    "condition": {
+                        "show_icon": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-tab-btn-item": "flex-direction:{{VALUE}}"
+                    }
+                },
+                {
+                    "id": "icon_align",
+                    "type": "choose",
+                    "responsive": false,
+                    "label": "Icon Alignment",
+                    "default": "ltr",
+                    "options": {
+                        "ltr": "Left",
+                        "rtl": "Right"
+                    },
+                    "condition": {
+                        "show_icon": "yes",
+                        "icon_position": "row"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-tab-btn-item": "direction: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "bordered_nav",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Bordered Navigation",
+                    "default": "yes",
+                    "return_value": "yes"
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "content_section",
+            "label": "Content",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "tab_list",
+                    "type": "repeater",
+                    "responsive": false,
+                    "label": "Tabs List",
+                    "default": [
+                        {
+                            "tab_title": "Tab 1",
+                            "active_default": "yes",
+                            "item_content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut id sapien ultricies, varius augue eu, tincidunt urna. Donec nec nisl consectetur, sagittis leo quis, dignissim lacus. Suspendisse maximus, lorem at porttitor lacinia, tortor ante aliquam purus, molestie lacinia dolor nibh ut ex. Quisque id rutrum tortor. Duis a ornare leo, at consequat leo. Morbi non ornare nisi. Nam eu accumsan sem, ut posuere augue. Morbi lacinia nulla metus, quis cursus velit lacinia vel. Vestibulum tristique et purus eget lobortis. Morbi hendrerit eu turpis nec maximus. Sed et scelerisque nibh, non scelerisque nibh. Nullam quis iaculis libero. Etiam quis dui varius, blandit metus at, convallis nisl. Cras dictum est vitae dui lacinia, vitae pharetra ante finibus. In sollicitudin risus nec turpis sollicitudin, in commodo ex viverra."
+                        },
+                        {
+                            "tab_title": "Tab 2",
+                            "active_default": "",
+                            "item_content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut id sapien ultricies, varius augue eu, tincidunt urna. Donec nec nisl consectetur, sagittis leo quis, dignissim lacus. Suspendisse maximus, lorem at porttitor lacinia, tortor ante aliquam purus, molestie lacinia dolor nibh ut ex. Quisque id rutrum tortor. Duis a ornare leo, at consequat leo. Morbi non ornare nisi. Nam eu accumsan sem, ut posuere augue. Morbi lacinia nulla metus, quis cursus velit lacinia vel. Vestibulum tristique et purus eget lobortis. Morbi hendrerit eu turpis nec maximus. Sed et scelerisque nibh, non scelerisque nibh. Nullam quis iaculis libero. Etiam quis dui varius, blandit metus at, convallis nisl. Cras dictum est vitae dui lacinia, vitae pharetra ante finibus. In sollicitudin risus nec turpis sollicitudin, in commodo ex viverra."
+                        },
+                        {
+                            "tab_title": "Tab 3",
+                            "active_default": "",
+                            "item_content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut id sapien ultricies, varius augue eu, tincidunt urna. Donec nec nisl consectetur, sagittis leo quis, dignissim lacus. Suspendisse maximus, lorem at porttitor lacinia, tortor ante aliquam purus, molestie lacinia dolor nibh ut ex. Quisque id rutrum tortor. Duis a ornare leo, at consequat leo. Morbi non ornare nisi. Nam eu accumsan sem, ut posuere augue. Morbi lacinia nulla metus, quis cursus velit lacinia vel. Vestibulum tristique et purus eget lobortis. Morbi hendrerit eu turpis nec maximus. Sed et scelerisque nibh, non scelerisque nibh. Nullam quis iaculis libero. Etiam quis dui varius, blandit metus at, convallis nisl. Cras dictum est vitae dui lacinia, vitae pharetra ante finibus. In sollicitudin risus nec turpis sollicitudin, in commodo ex viverra."
+                        }
+                    ],
+                    "fields": [
+                        {
+                            "id": "active_default",
+                            "type": "switcher",
+                            "responsive": false,
+                            "label": "Active Default",
+                            "return_value": "yes"
+                        },
+                        {
+                            "id": "icon_tab",
+                            "type": "icons",
+                            "responsive": false,
+                            "label": "Icon",
+                            "default": {
+                                "value": "fas fa-home",
+                                "library": "fa-solid"
+                            }
+                        },
+                        {
+                            "id": "tab_title",
+                            "type": "text",
+                            "responsive": false,
+                            "label": "Tab Title"
+                        },
+                        {
+                            "id": "title_tag",
+                            "type": "select",
+                            "responsive": false,
+                            "label": "Title Tag HTML",
+                            "default": "span",
+                            "options": {
+                                "h1": "H1",
+                                "h2": "H2",
+                                "h3": "H3",
+                                "h4": "H4",
+                                "h5": "H5",
+                                "h6": "H6",
+                                "div": "div",
+                                "span": "span"
+                            }
+                        },
+                        {
+                            "id": "content_type",
+                            "type": "select",
+                            "responsive": false,
+                            "label": "Content Type",
+                            "default": "content",
+                            "options": {
+                                "content": "Content",
+                                "template": "Saved Template"
+                            }
+                        },
+                        {
+                            "id": "item_content",
+                            "type": "wysiwyg",
+                            "responsive": false,
+                            "label": "Content",
+                            "condition": {
+                                "content_type": "content"
+                            }
+                        },
+                        {
+                            "id": "item_template",
+                            "type": "select",
+                            "responsive": false,
+                            "label": "Choose Templates",
+                            "options": [],
+                            "condition": {
+                                "content_type": "template"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "wrapper_style",
+            "label": "Wrapper",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "wrapper_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-tab-container": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "wrapper_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-tab-container": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "wrapper_margin",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Margin",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-tab-container": "margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "wrapper_border",
+                    "group_type": "border",
+                    "selector": "{{WRAPPER}} .rkit-tab-container"
+                },
+                {
+                    "name": "wrapper_box_shadow",
+                    "group_type": "box-shadow",
+                    "selector": "{{WRAPPER}} .rkit-tab-container"
+                }
+            ]
+        },
+        {
+            "id": "tab_title_style",
+            "label": "Tab Title",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "tab_title_align",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "default": "center",
+                    "options": {
+                        "left": "Left",
+                        "center": "Center",
+                        "right": "Right"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-tab-btn-item": "justify-content: {{VALUE}};",
+                        "{{WRAPPER}} .rkit-tab-btn-item .tab-title-text": "text-align: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "title_width",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Width",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "layout": "vertical"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-tab-container.vertical .rkit-tab-btn-item": "width: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "icon_size",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Icon Size",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "show_icon": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .tab-title-icon": "font-size: {{SIZE}}{{UNIT}}; width:{{SIZE}}{{UNIT}}"
+                    }
+                },
+                {
+                    "id": "icon_spacing",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Icon Spacing",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "show_icon": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-tab-btn-item": "gap: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "icon_margin",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Icon Margin",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "show_icon": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .tab-title-icon": "margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "title_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-tab-btn-item": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "title_margin",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Margin",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-tab-btn-item": "margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "title_text_color_normal",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-tab-btn-item": "color:{{VALUE}};"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "title_icon_color_normal",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Icon Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-tab-btn-item .tab-title-icon": "color:{{VALUE}}; fill:{{VALUE}}"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "title_text_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-tab-btn-item:hover": "color:{{VALUE}};"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "title_icon_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Icon Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-tab-btn-item:hover .tab-title-icon": "color:{{VALUE}};fill:{{VALUE}}"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "title_text_color_active",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-tab-btn-item.active": "color:{{VALUE}};"
+                    },
+                    "state_tab": "Active"
+                },
+                {
+                    "id": "title_icon_color_active",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Icon Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-tab-btn-item.active .tab-title-icon": "color:{{VALUE}};fill:{{VALUE}}"
+                    },
+                    "state_tab": "Active"
+                },
+                {
+                    "id": "title_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-tab-btn-item": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "title_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-tab-btn-item .tab-title-text"
+                },
+                {
+                    "name": "title_background_normal",
+                    "group_type": "background",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-tab-btn-item",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "title_border_normal",
+                    "group_type": "border",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-tab-btn-item"
+                },
+                {
+                    "name": "title_box_shadow_normal",
+                    "group_type": "box-shadow",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-tab-btn-item"
+                },
+                {
+                    "name": "title_background_hover",
+                    "group_type": "background",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-tab-btn-item:hover",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "title_border_hover",
+                    "group_type": "border",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-tab-btn-item:hover"
+                },
+                {
+                    "name": "title_box_shadow_hover",
+                    "group_type": "box-shadow",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-tab-btn-item:hover"
+                },
+                {
+                    "name": "title_background_active",
+                    "group_type": "background",
+                    "state_tab": "Active",
+                    "selector": "{{WRAPPER}} .rkit-tab-btn-item.active",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "title_border_active",
+                    "group_type": "border",
+                    "state_tab": "Active",
+                    "selector": "{{WRAPPER}} .rkit-tab-btn-item.active"
+                },
+                {
+                    "name": "title_box_shadow_active",
+                    "group_type": "box-shadow",
+                    "state_tab": "Active",
+                    "selector": "{{WRAPPER}} .rkit-tab-btn-item.active"
+                }
+            ]
+        },
+        {
+            "id": "content_style",
+            "label": "Content",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "content_text_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-tab-content": "color: {{VALUE}}"
+                    }
+                },
+                {
+                    "id": "content_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-tab-content-container": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "content_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-tab-content-container": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "content_margin",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Margin",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-tab-content-container": "margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "content_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-tab-content-container"
+                },
+                {
+                    "name": "content_background",
+                    "group_type": "background",
+                    "selector": "{{WRAPPER}} .rkit-tab-content-container",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "content_border",
+                    "group_type": "border",
+                    "selector": "{{WRAPPER}} .rkit-tab-content-container"
+                },
+                {
+                    "name": "content_box_shadow",
+                    "group_type": "box-shadow",
+                    "selector": "{{WRAPPER}} .rkit-tab-content-container"
+                }
+            ]
+        }
+    ]
+}

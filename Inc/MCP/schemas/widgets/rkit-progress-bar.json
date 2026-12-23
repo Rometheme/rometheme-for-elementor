@@ -1,0 +1,635 @@
+{
+    "widgetType": "rkit-progress-bar",
+    "title": "Progress Bar",
+    "class": "RTMKit\\Elements\\ProgressBar",
+    "source_file": "Inc/Elements/ProgressBar.php",
+    "rtm_category": "infographic",
+    "elementor_categories": [
+        "romethemekit_widgets"
+    ],
+    "keywords": [
+        "progress",
+        "bar",
+        "circle",
+        "line",
+        "half",
+        "inline",
+        "percentage"
+    ],
+    "icon": "rkit-widget-icon rtmicon rtmicon-progress-bar",
+    "style_depends": [
+        "rtmkit-element-progress-bar"
+    ],
+    "script_depends": [
+        "rtmkit-element-progress"
+    ],
+    "docs_url": "https://support.rometheme.net/docs/romethemekit/widgets/how-to-use-ezd_ampersand-customize-progress-bar-widget/",
+    "stats": {
+        "sections": 5,
+        "controls": 30,
+        "group_controls": 6
+    },
+    "control_keys": [
+        "progress_style",
+        "progress-title",
+        "percent",
+        "title_position",
+        "show_percentage",
+        "animation-duration",
+        "prefix_text",
+        "postfix_text",
+        "progress_align",
+        "progress_color",
+        "progress_bg_color",
+        "bg_color",
+        "progress_size",
+        "progress_line_padding",
+        "progress_line_radius",
+        "progress_line_height",
+        "progress_line_height_inline",
+        "stroke_width",
+        "title_color",
+        "title_padding",
+        "title_padding_left",
+        "title_margin",
+        "percen_color",
+        "percen_bg_color",
+        "percen_position",
+        "percentage_padding",
+        "percentage_padding_inline",
+        "percentage_margin",
+        "percentage_radius",
+        "postfix-prefix_color"
+    ],
+    "group_control_prefixes": {
+        "title_typography": "typography",
+        "title_typography_inline": "typography",
+        "percentage_typography": "typography",
+        "percentage_typography_inline": "typography",
+        "percentage_border": "border",
+        "postfix-prefix_typography": "typography"
+    },
+    "sections": [
+        {
+            "id": "content_section",
+            "label": "Content",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "progress_style",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Progress Style",
+                    "default": "line",
+                    "options": {
+                        "line": "Line",
+                        "inline": "Inline",
+                        "circle": "Circle",
+                        "half": "Half Circle"
+                    }
+                },
+                {
+                    "id": "progress-title",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Title",
+                    "default": "Progress"
+                },
+                {
+                    "id": "percent",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Percentage",
+                    "default": {
+                        "unit": "%",
+                        "size": 50
+                    },
+                    "size_units": [
+                        "%"
+                    ]
+                },
+                {
+                    "id": "title_position",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Title Position",
+                    "default": "column",
+                    "options": {
+                        "column": "Top",
+                        "column-reverse": "Bottom"
+                    },
+                    "condition": {
+                        "progress_style!": [
+                            "line",
+                            "inline"
+                        ],
+                        "progress-title!": "",
+                        "show_percentage": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .half-circular-progress .progress-value, {{WRAPPER}} .circular-progress .progress-value": "flex-direction:{{VALUE}}"
+                    }
+                },
+                {
+                    "id": "show_percentage",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Percentage",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "animation-duration",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Animation Duration (ms)",
+                    "default": {
+                        "unit": "px",
+                        "size": 2000
+                    },
+                    "size_units": [
+                        "px"
+                    ]
+                },
+                {
+                    "id": "prefix_text",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Prefix Label",
+                    "default": "Prefix",
+                    "condition": {
+                        "progress_style": "half"
+                    }
+                },
+                {
+                    "id": "postfix_text",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Postfix Label",
+                    "default": "Postfix",
+                    "condition": {
+                        "progress_style": "half"
+                    }
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "general_style",
+            "label": "General",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "progress_align",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "default": "center",
+                    "options": {
+                        "start": "Left",
+                        "center": "Center",
+                        "end": "Right"
+                    },
+                    "condition": {
+                        "progress_style!": [
+                            "line",
+                            "inline"
+                        ]
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-progress .progress-bar-container": "align-items: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "progress_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Progress Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-progress": "--progress-color:{{VALUE}}"
+                    }
+                },
+                {
+                    "id": "progress_bg_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Progress Background Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-progress": "--secondary-progress-color:{{VALUE}}"
+                    }
+                },
+                {
+                    "id": "bg_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Background Color",
+                    "condition": {
+                        "progress_style!": [
+                            "line",
+                            "inline"
+                        ]
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .circular-progress .progress-value , {{WRAPPER}} .half-circular-progress .progress-value": "background-color:{{VALUE}}"
+                    }
+                },
+                {
+                    "id": "progress_size",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Size",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .circular-progress ,  {{WRAPPER}} .half-circular-progress , {{WRAPPER}} .progress-bar , {{WRAPPER}} .prefix-postfix": "width: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "progress_line_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "progress_style": "line"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .progress-bar ": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "progress_line_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "progress_style": [
+                            "line",
+                            "inline"
+                        ]
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .progress-bar , {{WRAPPER}} .progress-bar .progress-value": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "progress_line_height",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Height",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "progress_style": "line"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .progress-bar": "height: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "progress_line_height_inline",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Height",
+                    "default": {
+                        "size": 20,
+                        "unit": "px"
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "progress_style": "inline"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .progress-bar-inline": "height: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "stroke_width",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Stroke Width",
+                    "size_units": [
+                        "%"
+                    ],
+                    "condition": {
+                        "progress_style!": [
+                            "line",
+                            "inline"
+                        ]
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .circular-progress .progress-value , {{WRAPPER}} .half-circular-progress .progress-value": "width: calc(100% - {{SIZE}}{{UNIT}} );"
+                    }
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "title_style",
+            "label": "Title",
+            "tab": "style",
+            "condition": {
+                "progress-title!": ""
+            },
+            "controls": [
+                {
+                    "id": "title_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .circular-progress .progress-value::before , {{WRAPPER}} .half-circular-progress .progress-value::before , {{WRAPPER}} .progress-title": "color:{{VALUE}}",
+                        "{{WRAPPER}} .progress-bar-inline .progress-value::before ": "color:{{VALUE}}"
+                    }
+                },
+                {
+                    "id": "title_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "progress_style!": "inline"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .circular-progress .progress-value::before , {{WRAPPER}} .half-circular-progress .progress-value::before , {{WRAPPER}} .progress-title": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "title_padding_left",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Left Padding",
+                    "default": {
+                        "unit": "px",
+                        "size": 20
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "progress_style": "inline"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .progress-bar-inline .progress-value::before": "padding-left: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "title_margin",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Margin",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "progress_style!": "inline"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .circular-progress .progress-value::before , {{WRAPPER}} .half-circular-progress .progress-value::before , {{WRAPPER}} .progress-title": "margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "title_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .circular-progress .progress-value::before , {{WRAPPER}} .half-circular-progress .progress-value::before , .progress-title, {{WRAPPER}} .progress-bar-inline .progress-value::before"
+                },
+                {
+                    "name": "title_typography_inline",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .circular-progress .progress-value::before , {{WRAPPER}} .half-circular-progress .progress-value::before , .progress-title, {{WRAPPER}} .progress-bar-inline .progress-value::before",
+                    "condition": {
+                        "progres_style": "inline"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "percentage_style",
+            "label": "Percentage",
+            "tab": "style",
+            "condition": {
+                "show_percentage": "yes"
+            },
+            "controls": [
+                {
+                    "id": "percen_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .percentage-label::after": "color:{{VALUE}}"
+                    }
+                },
+                {
+                    "id": "percen_bg_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Background Color",
+                    "condition": {
+                        "progress_style": "line"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .percentage-label::after": "background-color:{{VALUE}}"
+                    }
+                },
+                {
+                    "id": "percen_position",
+                    "type": "choose",
+                    "responsive": false,
+                    "label": "Position",
+                    "default": "top",
+                    "options": {
+                        "top": "Top",
+                        "bottom": "Bottom"
+                    },
+                    "condition": {
+                        "progress_style": "line"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .progress-bar.percentage-label::after": "{{VALUE}}:-25px;"
+                    }
+                },
+                {
+                    "id": "percentage_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "progress_style": "line"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .progress-bar.percentage-label::after": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "percentage_padding_inline",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Right Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "progress_style": "inline"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .progress-bar-inline.percentage-label::after": "right: {{SIZE}}{{UNIT}};"
+                    },
+                    "tablet_default": {
+                        "size": 20,
+                        "unit": "px"
+                    },
+                    "mobile_default": {
+                        "size": 11,
+                        "unit": "px"
+                    }
+                },
+                {
+                    "id": "percentage_margin",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Margin",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "progress_style": "line"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .progress-bar.percentage-label::after": "margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "percentage_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "progress_style": "line"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .progress-bar.percentage-label::after": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "percentage_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .percentage-label::after",
+                    "condition": {
+                        "progress_style!": "inline"
+                    }
+                },
+                {
+                    "name": "percentage_typography_inline",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .percentage-label::after",
+                    "condition": {
+                        "progress_style": "inline"
+                    }
+                },
+                {
+                    "name": "percentage_border",
+                    "group_type": "border",
+                    "selector": "{{WRAPPER}} .progress-bar.percentage-label::after",
+                    "condition": {
+                        "progress_style": "line"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "postfix-prefix_style",
+            "label": "Prefix & Postfix",
+            "tab": "style",
+            "condition": {
+                "progress_style": "half"
+            },
+            "controls": [
+                {
+                    "id": "postfix-prefix_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .prefix-postfix": "color:{{VALUE}}"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "postfix-prefix_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .prefix-postfix"
+                }
+            ]
+        }
+    ]
+}

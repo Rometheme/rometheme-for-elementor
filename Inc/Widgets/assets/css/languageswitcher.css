@@ -1,0 +1,113 @@
+.rkit-lang-switcher {
+  display: flex;
+}
+
+.rkit-lang-switcher__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rkit-lang-switcher__list-item {
+  margin: 0;
+  padding: 0;
+}
+
+.rkit-lang-switcher__item,
+.rkit-lang-switcher__current {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rkit-lang-switcher__item {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.rkit-lang-switcher__flag {
+  display: block;
+  flex-shrink: 0;
+  width: 18px;
+  height: auto;
+  max-width: none;
+}
+
+.rkit-lang-switcher__dropdown {
+  position: relative;
+  display: inline-flex;
+}
+
+.rkit-lang-switcher .rkit-lang-switcher__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.rkit-lang-switcher__icon {
+  display: inline-flex;
+  font-size: 10px;
+  transition: transform 0.2s ease;
+}
+
+.rkit-lang-switcher__icon svg {
+  width: 10px;
+  height: 10px;
+  fill: currentColor;
+}
+
+.rkit-lang-switcher--dropdown .rkit-lang-switcher__list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 999;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0;
+  min-width: 160px;
+  padding: 8px 0;
+  background-color: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.rkit-lang-switcher--dropdown .rkit-lang-switcher__item {
+  display: flex;
+  padding: 8px 16px;
+  white-space: nowrap;
+}
+
+.rkit-lang-switcher__dropdown:hover .rkit-lang-switcher__list,
+.rkit-lang-switcher__dropdown:focus-within .rkit-lang-switcher__list {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.rkit-lang-switcher__dropdown:hover .rkit-lang-switcher__icon,
+.rkit-lang-switcher__dropdown:focus-within .rkit-lang-switcher__icon {
+  transform: rotate(180deg);
+}
+
+.rkit-lang-switcher__notice {
+  padding: 12px 16px;
+  border: 1px dashed #d5d8dc;
+  color: #6d7882;
+  font-size: 13px;
+}

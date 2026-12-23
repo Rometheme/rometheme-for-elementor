@@ -1,0 +1,202 @@
+{
+    "widgetType": "site-logo",
+    "title": "Site Logo",
+    "class": "RTMKit\\Widgets\\SiteLogo",
+    "source_file": "Inc/Widgets/SiteLogo.php",
+    "rtm_category": "header",
+    "elementor_categories": [
+        "romethemekit_header_footer"
+    ],
+    "keywords": [
+        "site",
+        "logo",
+        "rometheme"
+    ],
+    "icon": "rkit-widget-icon rtmicon rtmicon-site-logo",
+    "style_depends": [
+        "rtmkit-widget-site_logo"
+    ],
+    "script_depends": [],
+    "docs_url": "https://support.rometheme.net/docs/romethemekit/widgets/how-to-use-ezd_ampersand-customize-site-logo-widget-ezd_ampersand-favicon-logo/",
+    "stats": {
+        "sections": 3,
+        "controls": 8,
+        "group_controls": 5
+    },
+    "control_keys": [
+        "logo_type",
+        "image",
+        "website_link",
+        "show_caption",
+        "text_align",
+        "rkit-image-maxwidth",
+        "caption_align",
+        "caption_color"
+    ],
+    "group_control_prefixes": {
+        "thumbnail": "image-size",
+        "custom_css_filters": "css-filter",
+        "caption_typography": "typography",
+        "caption_shadow": "text-shadow",
+        "caption_stroke": "text-stroke"
+    },
+    "sections": [
+        {
+            "id": "content-section",
+            "label": "Image",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "logo_type",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Logo Type",
+                    "default": "site_logo",
+                    "options": {
+                        "custom": "Custom Logo",
+                        "site_logo": "Site Logo"
+                    }
+                },
+                {
+                    "id": "image",
+                    "type": "media",
+                    "responsive": false,
+                    "label": "Choose Image",
+                    "default": {
+                        "id": "",
+                        "url": "ELEMENTOR_PLACEHOLDER_IMAGE"
+                    },
+                    "condition": {
+                        "logo_type": "custom"
+                    }
+                },
+                {
+                    "id": "website_link",
+                    "type": "url",
+                    "responsive": false,
+                    "label": "Link",
+                    "default": {
+                        "url": "",
+                        "is_external": true,
+                        "nofollow": true
+                    },
+                    "options": [
+                        "url",
+                        "is_external",
+                        "nofollow"
+                    ]
+                },
+                {
+                    "id": "show_caption",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Caption",
+                    "default": "yes",
+                    "return_value": "yes"
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "thumbnail",
+                    "group_type": "image-size",
+                    "exclude": []
+                }
+            ]
+        },
+        {
+            "id": "style-setting",
+            "label": "Style Setting",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "text_align",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "default": "center",
+                    "options": {
+                        "start": "Left",
+                        "center": "Center",
+                        "end": "Right"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-image-container .rkit-image": "align-items: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "rkit-image-maxwidth",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Max Width",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-image > img": "max-width: {{SIZE}}{{UNIT}}"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "custom_css_filters",
+                    "group_type": "css-filter",
+                    "selector": "{{WRAPPER}} .rkit-image > img"
+                }
+            ]
+        },
+        {
+            "id": "caption_settings",
+            "label": "Caption",
+            "tab": "style",
+            "condition": {
+                "show_caption": "yes"
+            },
+            "controls": [
+                {
+                    "id": "caption_align",
+                    "type": "choose",
+                    "responsive": false,
+                    "label": "Alignment",
+                    "default": "center",
+                    "options": {
+                        "left": "Left",
+                        "center": "Center",
+                        "right": "Right"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-image .site-caption": "text-align: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "caption_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-image .site-caption": "color:{{VALUE}}"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "caption_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-image .site-caption"
+                },
+                {
+                    "name": "caption_shadow",
+                    "group_type": "text-shadow",
+                    "selector": "{{WRAPPER}} .rkit-image .site-caption"
+                },
+                {
+                    "name": "caption_stroke",
+                    "group_type": "text-stroke",
+                    "selector": "{{WRAPPER}} .rkit-image .site-caption"
+                }
+            ]
+        }
+    ]
+}

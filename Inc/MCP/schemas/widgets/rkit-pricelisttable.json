@@ -1,0 +1,2012 @@
+{
+    "widgetType": "rkit-pricelisttable",
+    "title": "Pricing Table",
+    "class": "RTMKit\\Elements\\PricingTable",
+    "source_file": "Inc/Elements/PricingTable.php",
+    "rtm_category": "marketing",
+    "elementor_categories": [
+        "romethemekit_widgets"
+    ],
+    "keywords": [
+        "pricelisttable",
+        "time",
+        "rometheme"
+    ],
+    "icon": "rkit-widget-icon rtmicon rtmicon-price-table",
+    "style_depends": [
+        "rtmkit-element-pricelist"
+    ],
+    "script_depends": [],
+    "docs_url": "https://support.rometheme.net/docs/romethemekit/widgets/pricing-table/",
+    "stats": {
+        "sections": 16,
+        "controls": 102,
+        "group_controls": 26
+    },
+    "control_keys": [
+        "show_heading_icon",
+        "heading_icon",
+        "html_tag_pricelisttable",
+        "card_title",
+        "card_subheading",
+        "currency_icon",
+        "costum_currency",
+        "custom_currency_position",
+        "period_potition",
+        "period_potition_alignment",
+        "card_price",
+        "card_sub_title",
+        "show_sale_price",
+        "card_price_sale",
+        "currency_potition",
+        "description_source",
+        "description_plain_text",
+        "description_list",
+        "button_type",
+        "button_animation",
+        "show_button_icon",
+        "button_icon",
+        "button_icon_position",
+        "button_text",
+        "button_position",
+        "card_link_pt",
+        "show_button_link_underline",
+        "enable_badge",
+        "badge_style",
+        "badge_text",
+        "ribbon_position",
+        "badge_position",
+        "card_footer_showing",
+        "card_footer",
+        "con_content_alignment",
+        "con_padding",
+        "con_radius",
+        "heading_icon_align",
+        "heading_icon_size",
+        "heading_icon_color",
+        "heading_icon_padding",
+        "title_align",
+        "header_spacing",
+        "title_color",
+        "Header_padding",
+        "Header_radius",
+        "subheading_align",
+        "subheading_color",
+        "saleprice_vertical",
+        "saleprice_spacing",
+        "sale_price_color",
+        "currency_vertical",
+        "currency_color",
+        "price_align",
+        "price_align_all",
+        "period_spacing",
+        "price_color",
+        "price_padding",
+        "period_vertical",
+        "subtitle_color",
+        "sub_title_align",
+        "sub_title_padding",
+        "description_content_position",
+        "item_spacing",
+        "description_color",
+        "feature_desc_padding",
+        "feature_icon_vertical",
+        "icon_size",
+        "icon_feature_spacing",
+        "icon_color_feature",
+        "show_divider",
+        "divider-size",
+        "divider-width",
+        "border_bottom_color",
+        "item_spacings",
+        "feature_type_text_alignment_pricelist_type",
+        "plaintext_padding",
+        "button_align",
+        "button_padding",
+        "button_padding_text",
+        "button_margin",
+        "button-size-pt",
+        "button_spacing",
+        "btn_container_padding",
+        "button_text_color_normal",
+        "button_icon_color_normal",
+        "button_text_color_hover",
+        "button_icon_color_hover",
+        "button_border_color_hover",
+        "button_border_radius_normal",
+        "ribbon_text_color",
+        "ribbon_width",
+        "ribbon_offset_x",
+        "ribbon_offset_y",
+        "ribbon_distance",
+        "ribbon_styled_bg_color",
+        "badge_style_padding",
+        "badge_style_radius",
+        "footer_align",
+        "footer_color",
+        "footer_padding",
+        "footer_radius"
+    ],
+    "group_control_prefixes": {
+        "cont_backgroud": "background",
+        "con_border": "border",
+        "container_box_shadow": "box-shadow",
+        "title_typography": "typography",
+        "header_backgroud": "background",
+        "subheading_typography": "typography",
+        "sale_price_typography": "typography",
+        "currency_typography": "typography",
+        "price_typography": "typography",
+        "price_backgroud": "background",
+        "sub_title_typography": "typography",
+        "description_typography": "typography",
+        "feat_backgroud": "background",
+        "button_typography": "typography",
+        "button_backgroud": "background",
+        "btn_background_normal": "background",
+        "button_border_normal": "border",
+        "btn_box_shadow_normal": "box-shadow",
+        "btn_background_hover": "background",
+        "btn_box_shadow_hover": "box-shadow",
+        "ribbon_typography": "typography",
+        "ribbom_backgroud": "background",
+        "ribbon_border": "border",
+        "ribbon_box_shadow": "box-shadow",
+        "footer_typography": "typography",
+        "footer_backgroud": "background"
+    },
+    "sections": [
+        {
+            "id": "content_section_new",
+            "label": "Header",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "show_heading_icon",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Header Icon",
+                    "default": "",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "heading_icon",
+                    "type": "icons",
+                    "responsive": false,
+                    "label": "Icon",
+                    "default": {
+                        "value": "rtmicon-thin rtmicon-diamond",
+                        "library": "rtmicons"
+                    },
+                    "condition": {
+                        "show_heading_icon": "yes"
+                    }
+                },
+                {
+                    "id": "html_tag_pricelisttable",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "HTML Tag",
+                    "default": "h3",
+                    "options": {
+                        "h1": "H1",
+                        "h2": "H2",
+                        "h3": "H3",
+                        "h4": "H4",
+                        "h5": "H5",
+                        "h6": "H6"
+                    }
+                },
+                {
+                    "id": "card_title",
+                    "type": "textarea",
+                    "responsive": false,
+                    "label": "Title",
+                    "default": "Basic"
+                },
+                {
+                    "id": "card_subheading",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Sub Title",
+                    "default": "Sub Heading"
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "normal_price_section",
+            "label": "Price",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "currency_icon",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Select Currency",
+                    "default": "$",
+                    "options": {
+                        "$": "$ - USD",
+                        "€": "€ - EUR",
+                        "¥": "¥ - CNY",
+                        "¢": "¢ - CENT",
+                        "₹": "₹ - INDIA",
+                        "₽": "₽ - RUS",
+                        "₠": "₠ - EUR",
+                        "₣": "₣ - FRANC",
+                        "₤": "₤ - LIRA",
+                        "₥": "₥ - Mill",
+                        "₱": "₱ - PESO",
+                        "₩": "₩ - WON",
+                        "฿": "฿ - BATH",
+                        "﷼": "﷼ - Saudi Arabian",
+                        "Rp": "Rp - IDR",
+                        "costum": "Custom Currency"
+                    }
+                },
+                {
+                    "id": "costum_currency",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Currency",
+                    "condition": {
+                        "currency_icon": "costum"
+                    }
+                },
+                {
+                    "id": "custom_currency_position",
+                    "type": "choose",
+                    "responsive": false,
+                    "label": "Currency Position",
+                    "options": {
+                        "row": "Before Text",
+                        "row-reverse": "After Text"
+                    },
+                    "condition": {
+                        "currency_icon": "costum"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .currency-option, {{WRAPPER}} .sale-price-container-inline:not(.period-opsi)": "flex-direction: {{VALUE}}"
+                    }
+                },
+                {
+                    "id": "period_potition",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Period Potition",
+                    "default": "center",
+                    "options": {
+                        "center": "Center",
+                        "bottom": "Bottom"
+                    }
+                },
+                {
+                    "id": "period_potition_alignment",
+                    "type": "choose",
+                    "responsive": false,
+                    "label": "Period Potition Alignment",
+                    "default": "row",
+                    "options": {
+                        "row-reverse": "Left",
+                        "row": "Right"
+                    },
+                    "condition": {
+                        "period_potition": "center"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .period-opsi": "flex-direction: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "card_price",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Price",
+                    "default": "26"
+                },
+                {
+                    "id": "card_sub_title",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Period",
+                    "default": "/Month"
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "sale_price_section",
+            "label": "Sale Price",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "show_sale_price",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Sale Price",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "card_price_sale",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Sale Price",
+                    "default": "33",
+                    "condition": {
+                        "show_sale_price": "yes"
+                    }
+                },
+                {
+                    "id": "currency_potition",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Sale Price Position",
+                    "default": "row",
+                    "options": {
+                        "column": "Top",
+                        "row": "inline"
+                    },
+                    "condition": {
+                        "show_sale_price": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .price-container": "flex-direction: {{VALUE}};"
+                    }
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "content_descs_new",
+            "label": "Feature",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "description_source",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Description Source",
+                    "default": "list",
+                    "options": {
+                        "text": "Plain Text",
+                        "list": "Lists"
+                    }
+                },
+                {
+                    "id": "description_plain_text",
+                    "type": "wysiwyg",
+                    "responsive": false,
+                    "label": "Description Text",
+                    "default": "<p style=\"text-align: center;\">Write down your product features here</p>",
+                    "condition": {
+                        "description_source": "text"
+                    }
+                },
+                {
+                    "id": "description_list",
+                    "type": "repeater",
+                    "responsive": false,
+                    "label": "Description List",
+                    "default": [
+                        {
+                            "description_item": "Description Item #1."
+                        },
+                        {
+                            "description_item": "Description Item #2 "
+                        },
+                        {
+                            "description_item": "Description Item #3 "
+                        },
+                        {
+                            "description_item": "Description Item #4 "
+                        }
+                    ],
+                    "condition": {
+                        "description_source": "list"
+                    },
+                    "fields": [
+                        {
+                            "id": "description_item",
+                            "type": "textarea",
+                            "responsive": false,
+                            "label": "Description Item"
+                        },
+                        {
+                            "id": "description_icon",
+                            "type": "icons",
+                            "responsive": false,
+                            "label": "Description Icon",
+                            "default": {
+                                "value": "rtmicon rtmicon-check",
+                                "library": "rtmicons"
+                            }
+                        },
+                        {
+                            "id": "description_icon_color",
+                            "type": "color",
+                            "responsive": false,
+                            "label": "Individual Icon Color",
+                            "selectors": {
+                                "{{WRAPPER}} {{CURRENT_ITEM}} .icon-list-feature-pt": "color: {{VALUE}}; fill: {{VALUE}}"
+                            }
+                        }
+                    ]
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "content_button_new",
+            "label": "Button",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "button_type",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Show Button As",
+                    "default": "button",
+                    "options": {
+                        "button": "Button",
+                        "link": "Link"
+                    }
+                },
+                {
+                    "id": "button_animation",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Button Animation",
+                    "default": "hover-filled-opacity",
+                    "options": {
+                        "hover-filled-opacity": "Default",
+                        "hover-filled-slide-down": "Filled Slide Down",
+                        "hover-filled-slide-up": "Filled Slide Up",
+                        "hover-filled-slide-left": "Filled Slide Left",
+                        "hover-filled-slide-right": "Filled Slide Right"
+                    },
+                    "condition": {
+                        "button_type": "button"
+                    }
+                },
+                {
+                    "id": "show_button_icon",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Button Icon",
+                    "default": "yes",
+                    "return_value": "yes",
+                    "condition": {
+                        "button_type": "button"
+                    }
+                },
+                {
+                    "id": "button_icon",
+                    "type": "icons",
+                    "responsive": false,
+                    "label": "Button Icon",
+                    "default": {
+                        "value": "rtmicon rtmicon-shopping-cart",
+                        "library": "rtmicons"
+                    },
+                    "condition": {
+                        "show_button_icon": "yes",
+                        "button_type": [
+                            "button",
+                            "animated"
+                        ]
+                    }
+                },
+                {
+                    "id": "button_icon_position",
+                    "type": "choose",
+                    "responsive": false,
+                    "label": "Position",
+                    "default": "row-reverse",
+                    "options": {
+                        "row": "Before Text",
+                        "row-reverse": "After Text"
+                    },
+                    "condition": {
+                        "show_button_icon": "yes",
+                        "button_type": "button"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelist-btn-1 span": "flex-direction: {{VALUE}}"
+                    }
+                },
+                {
+                    "id": "button_text",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Button Text",
+                    "default": "Purchase Now"
+                },
+                {
+                    "id": "button_position",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Button Position",
+                    "default": "column",
+                    "options": {
+                        "column-reverse": "Top",
+                        "column": "Bottom"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-main-featured-lists": "flex-direction: {{VALUE}}"
+                    }
+                },
+                {
+                    "id": "card_link_pt",
+                    "type": "url",
+                    "responsive": false,
+                    "label": "Link",
+                    "options": [
+                        "url",
+                        "is_external",
+                        "nofollow"
+                    ]
+                },
+                {
+                    "id": "show_button_link_underline",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Underline",
+                    "default": "yes",
+                    "return_value": "yes",
+                    "condition": {
+                        "button_type": "link"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .button-element-button-link-style": "text-decoration: underline"
+                    }
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "content_rib_new",
+            "label": "Ribbon",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "enable_badge",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Enable Ribbon",
+                    "default": "",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "badge_style",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Show Ribbon As",
+                    "default": "default",
+                    "options": {
+                        "default": "Default",
+                        "badge": "Badge",
+                        "ribbon-1st": "Ribbon Type 1",
+                        "ribbon-2nd": "Ribbon Type 2"
+                    },
+                    "condition": {
+                        "enable_badge": "yes"
+                    }
+                },
+                {
+                    "id": "badge_text",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Ribbon Text",
+                    "default": "Best Seller",
+                    "condition": {
+                        "enable_badge": "yes"
+                    }
+                },
+                {
+                    "id": "ribbon_position",
+                    "type": "choose",
+                    "responsive": false,
+                    "label": "Position",
+                    "default": "right",
+                    "options": {
+                        "left": "Left",
+                        "right": "Right"
+                    },
+                    "condition": {
+                        "enable_badge": "yes",
+                        "badge_style": "default"
+                    }
+                },
+                {
+                    "id": "badge_position",
+                    "type": "choose",
+                    "responsive": false,
+                    "label": "Position",
+                    "default": "right",
+                    "options": {
+                        "left": "Left",
+                        "right": "Right"
+                    },
+                    "condition": {
+                        "enable_badge": "yes",
+                        "badge_style": [
+                            "badge",
+                            "ribbon-1st",
+                            "ribbon-2nd"
+                        ]
+                    },
+                    "prefix_class": "rkit-badge-position-"
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "content_infob_new",
+            "label": "Footer",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "card_footer_showing",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Footer",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "card_footer",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Footer",
+                    "default": "Expired in 30 Days",
+                    "condition": {
+                        "card_footer_showing": "yes"
+                    }
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "Container_style_section",
+            "label": "Container",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "con_content_alignment",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "default": "center",
+                    "options": {
+                        "start": "Left",
+                        "center": "Center",
+                        "end": "Right"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-title, {{WRAPPER}} .rkit-pricelisttable-item-sub-heading, {{WRAPPER}} .rkit-pricelisttable-item-footer": "text-align: {{VALUE}};",
+                        "{{WRAPPER}} .rkit-pricelisttable-item-button": "justify-content: {{VALUE}};",
+                        "{{WRAPPER}} .price-container": "align-items:{{VALUE}}",
+                        "{{WRAPPER}} .rkit-price-table-features-plain-text": "justify-content:{{VALUE}}",
+                        "{{WRAPPER}} .price-container-self": "justify-content:{{VALUE}}",
+                        "{{WRAPPER}} .rkit-item-list-desc": "justify-content: {{VALUE}}; text-align: {{VALUE}};",
+                        "{{WRAPPER}} .rkit-pricelisttable-heading-icon-wrap": "align-items: {{VALUE}}; justify-content: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "con_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "default": {
+                        "top": 0,
+                        "right": 0,
+                        "bottom": 0,
+                        "left": 0,
+                        "unit": "px",
+                        "isLinked": false
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "con_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "default": {
+                        "top": 0,
+                        "right": 0,
+                        "bottom": 0,
+                        "left": 0,
+                        "unit": "px",
+                        "isLinked": true
+                    },
+                    "size_units": [
+                        "px",
+                        "%"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-container": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "cont_backgroud",
+                    "group_type": "background",
+                    "selector": "{{WRAPPER}} .rkit-pricelisttable-container",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "con_border",
+                    "group_type": "border",
+                    "selector": "{{WRAPPER}} .rkit-pricelisttable-container"
+                },
+                {
+                    "name": "container_box_shadow",
+                    "group_type": "box-shadow",
+                    "selector": "{{WRAPPER}} .rkit-pricelisttable-container"
+                }
+            ]
+        },
+        {
+            "id": "title_style_section",
+            "label": "Header",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "heading_icon_align",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "options": {
+                        "start": "Left",
+                        "center": "Center",
+                        "end": "Right"
+                    },
+                    "condition": {
+                        "show_heading_icon": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-heading-icon-wrap": "align-items: {{VALUE}}; justify-content: {{VALUE}}"
+                    }
+                },
+                {
+                    "id": "heading_icon_size",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Icon Size",
+                    "default": {
+                        "unit": "px",
+                        "size": 48
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "show_heading_icon": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} svg.rkit-pricelisttable-heading-icon": "width: {{SIZE}}{{UNIT}}",
+                        "{{WRAPPER}} i.rkit-pricelisttable-heading-icon": "font-size: {{SIZE}}{{UNIT}}"
+                    }
+                },
+                {
+                    "id": "heading_icon_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "condition": {
+                        "show_heading_icon": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-heading-icon": "color: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "heading_icon_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "default": {
+                        "unit": "px",
+                        "top": 20,
+                        "bottom": 20,
+                        "right": 20,
+                        "left": 20
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "show_heading_icon": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-heading-icon": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "title_align",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "options": {
+                        "left": "Left",
+                        "center": "Center",
+                        "right": "Right"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-title": "text-align: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "header_spacing",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Spacing",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-title-section": "gap: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "title_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-title": "color: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "Header_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-title-section": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "Header_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-title-section": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "subheading_align",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "options": {
+                        "left": "Left",
+                        "center": "Center",
+                        "right": "Right"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-sub-heading": "text-align: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "subheading_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-sub-heading": "color: {{VALUE}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "title_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-pricelisttable-item-title"
+                },
+                {
+                    "name": "header_backgroud",
+                    "group_type": "background",
+                    "selector": "{{WRAPPER}} .rkit-pricelisttable-item-title-section",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "subheading_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-pricelisttable-item-sub-heading"
+                }
+            ]
+        },
+        {
+            "id": "sale_price",
+            "label": "Sale Price",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "saleprice_vertical",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Vertical Position",
+                    "default": "center",
+                    "options": {
+                        "flex-start": "Top",
+                        "center": "Center",
+                        "flex-end": "Bottom"
+                    },
+                    "condition": {
+                        "currency_potition": "row"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .sale-price-container-inline ": "align-self: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "saleprice_spacing",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Spacing",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .price-container": "gap: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "sale_price_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text  Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-sale-price": "color: {{VALUE}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "sale_price_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-pricelisttable-item-sale-price"
+                }
+            ]
+        },
+        {
+            "id": "currency_style_section",
+            "label": "Price",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "currency_vertical",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Vertical Position",
+                    "default": "flex-start",
+                    "options": {
+                        "flex-start": "Top",
+                        "center": "Center",
+                        "flex-end": "Bottom"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-currency": "align-self: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "currency_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Currency Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-currency": "color: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "price_align",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "options": {
+                        "flex-start": "Left",
+                        "center": "Center",
+                        "flex-end": "Right"
+                    },
+                    "condition": {
+                        "currency_potition": "column"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .price-container": "align-items: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "price_align_all",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "options": {
+                        "flex-start": "Left",
+                        "center": "Center",
+                        "flex-end": "Right"
+                    },
+                    "condition": {
+                        "currency_potition": "row"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .price-container-self": "align-self: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "period_spacing",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Spacing",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .period-opsi": "gap: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "price_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-price": "color: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "price_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-price-section": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "period_vertical",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Vertical Position",
+                    "options": {
+                        "flex-start": "Top",
+                        "center": "Center",
+                        "flex-end": "Center"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .period-option": "align-self: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "subtitle_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-sub-title , {{WRAPPER}} .rkit-pricelisttable-item-sub-title-center": "color: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "sub_title_align",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "default": "center",
+                    "options": {
+                        "left": "Left",
+                        "center": "Center",
+                        "right": "Right"
+                    },
+                    "condition": {
+                        "period_potition": "bottom"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-sub-title": "text-align: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "sub_title_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-sub-title , {{WRAPPER}} .rkit-pricelisttable-item-sub-title-center": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "currency_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-pricelisttable-item-currency"
+                },
+                {
+                    "name": "price_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-pricelisttable-item-price"
+                },
+                {
+                    "name": "price_backgroud",
+                    "group_type": "background",
+                    "selector": "{{WRAPPER}} .rkit-pricelisttable-item-price-section",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "sub_title_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-pricelisttable-item-sub-title , {{WRAPPER}} .rkit-pricelisttable-item-sub-title-center"
+                }
+            ]
+        },
+        {
+            "id": "description_style_section",
+            "label": "Feature",
+            "tab": "style",
+            "condition": {
+                "description_source": "list"
+            },
+            "controls": [
+                {
+                    "id": "description_content_position",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Content Position",
+                    "options": {
+                        "start": "Left",
+                        "center": "Center",
+                        "end": "Right"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-item-list-desc": "justify-content: {{VALUE}}; text-align: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "item_spacing",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Item Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": 0
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-description": "gap: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "description_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-description": "color: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "feature_desc_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-item-list-desc": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "feature_icon_vertical",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Vertical Position",
+                    "default": "flex-start",
+                    "options": {
+                        "flex-start": "Top",
+                        "center": "Center",
+                        "flex-end": "Bottom"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .icon-list-feature-pt ": "align-self: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "icon_size",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Icon Size",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .icon-list-feature-pt ": "font-size: {{SIZE}}{{UNIT}}; width: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "icon_feature_spacing",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Icon Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": 10
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-item-list-desc ": "gap: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "icon_color_feature",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "icon Color",
+                    "default": "#000000FF",
+                    "selectors": {
+                        "{{WRAPPER}} .icon-list-feature-pt": "color: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "show_divider",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Divider",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "divider-size",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Width",
+                    "default": {
+                        "unit": "%",
+                        "size": 100
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "show_divider": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .divider_desc ": "width: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "divider-width",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Weight",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "show_divider": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .divider_desc ": "border-bottom-width: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "border_bottom_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "default": "#bbb8b8",
+                    "condition": {
+                        "show_divider": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .divider_desc": "border-color: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "item_spacings",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "List Gap",
+                    "default": {
+                        "unit": "px",
+                        "size": 0
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "show_divider": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .divider_desc": "padding: {{SIZE}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "description_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-pricelisttable-item-description"
+                },
+                {
+                    "name": "feat_backgroud",
+                    "group_type": "background",
+                    "selector": "{{WRAPPER}} .rkit-pricelisttable-item-description ",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "description_style_plaintext",
+            "label": "Feature",
+            "tab": "style",
+            "condition": {
+                "description_source": "text"
+            },
+            "controls": [
+                {
+                    "id": "feature_type_text_alignment_pricelist_type",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "options": {
+                        "start": "Left",
+                        "center": "Center",
+                        "end": "Right"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-price-table-features-plain-text": "justify-content: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "plaintext_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "default": {
+                        "top": 0,
+                        "right": 30,
+                        "bottom": 0,
+                        "left": 30,
+                        "unit": "px",
+                        "isLinked": true
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "show_divider": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-price-table-features-plain-text": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "button_style_section",
+            "label": "Button",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "button_align",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "options": {
+                        "start": "Left",
+                        "center": "Center",
+                        "end": "Right"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-button": "justify-content: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "button_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "button_type!": "link"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .button-element-price-table, {{WRAPPER}} .rkit-pricelist-btn span": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "button_padding_text",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "button_type": "link"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .button-element-button-link-style": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "button_margin",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Margin",
+                    "default": {
+                        "top": 0,
+                        "right": 0,
+                        "bottom": 0,
+                        "left": 0,
+                        "unit": "px",
+                        "isLinked": true
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-button, {{WRAPPER}} .rkit-pricelisttable-item-button-full": "margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "button-size-pt",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Size",
+                    "default": {
+                        "size": 80,
+                        "unit": "%"
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .button-element-price-table,  {{WRAPPER}} .rkit-pricelist-btn": "width: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "button_spacing",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Icon Spacing",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "button_type": "button"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-button .button-element-price-table, {{WRAPPER}} .rkit-pricelist-btn span": "gap: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "btn_container_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "button_type": "button"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-button, {{WRAPPER}} .rkit-pricelisttable-item-button-full": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "button_text_color_normal",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-button, {{WRAPPER}} .rkit-pricelisttable-item-button-full, {{WRAPPER}} a, {{WRAPPER}} .rkit-pricelist-btn-1 span": "color : {{VALUE}}"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "button_icon_color_normal",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Icon Color",
+                    "selectors": {
+                        "{{WRAPPER}} .icon-list-button-pt": "color : {{VALUE}}"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "button_text_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-button a:hover, {{WRAPPER}} .rkit-pricelist-btn-1 span:hover": "color : {{VALUE}} !important"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "button_icon_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Icon Color",
+                    "condition": {
+                        "button_type!": "link"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} a:hover .icon-list-button-pt, {{WRAPPER}} .rkit-pricelist-btn-1 span:hover .icon-list-button-pt": "color : {{VALUE}} !important"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "button_border_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Border Color",
+                    "condition": {
+                        "button_border_normal_border!": ""
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .button-element-price-table:hover, {{WRAPPER}} .button-element-button-link-style": "border-color: {{VALUE}};"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "button_border_radius_normal",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "default": {
+                        "top": 6,
+                        "right": 6,
+                        "bottom": 6,
+                        "left": 6,
+                        "unit": "px",
+                        "isLinked": true
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .button-element-price-table, {{WRAPPER}} .button-element-button-link-style": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};",
+                        "{{WRAPPER}} .rkit-pricelist-btn": "--rkit-btn-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "button_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-pricelisttable-item-button .rkit-pricelisttable-item-button-full , {{WRAPPER}} .button-element-price-table, {{WRAPPER}} .rkit-pricelist-btn"
+                },
+                {
+                    "name": "button_backgroud",
+                    "group_type": "background",
+                    "selector": "{{WRAPPER}} .rkit-pricelisttable-item-button, {{WRAPPER}} .rkit-pricelisttable-item-button-full",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ],
+                    "condition": {
+                        "button_type": "button"
+                    }
+                },
+                {
+                    "name": "btn_background_normal",
+                    "group_type": "background",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .button-element-price-table, {{WRAPPER}} .rkit-pricelist-btn-1::before",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ],
+                    "condition": {
+                        "button_type!": "link"
+                    },
+                    "fields_options_keys": [
+                        "background",
+                        "color"
+                    ]
+                },
+                {
+                    "name": "button_border_normal",
+                    "group_type": "border",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .button-element-price-table, {{WRAPPER}} a"
+                },
+                {
+                    "name": "btn_box_shadow_normal",
+                    "group_type": "box-shadow",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .button-element-price-table, {{WRAPPER}} a"
+                },
+                {
+                    "name": "btn_background_hover",
+                    "group_type": "background",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-pricelisttable-item-button a:hover, {{WRAPPER}} .rkit-pricelist-btn",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ],
+                    "condition": {
+                        "button_type!": "link"
+                    },
+                    "fields_options_keys": [
+                        "background",
+                        "color"
+                    ]
+                },
+                {
+                    "name": "btn_box_shadow_hover",
+                    "group_type": "box-shadow",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-pricelisttable-item-button a:hover,{{WRAPPER}} .rkit-pricelist-btn-1 span:hover"
+                }
+            ]
+        },
+        {
+            "id": "ribbon_style_section",
+            "label": " Ribbon Style",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "ribbon_text_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-ribbon__inner, {{WRAPPER}} .rkit-pricelisttable-badge , {{WRAPPER}} .rkit-styled-ribbon": "color: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "ribbon_width",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Width",
+                    "size_units": [
+                        "px"
+                    ],
+                    "condition": {
+                        "badge_style": [
+                            "ribbon-1st",
+                            "ribbon-2nd"
+                        ]
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-styled-ribbon": "--styled-ribbon-width: {{SIZE}}{{UNIT}}; --styled-ribbon-after-width: calc({{SIZE}}{{UNIT}} / 2)"
+                    }
+                },
+                {
+                    "id": "ribbon_offset_x",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Offset X",
+                    "size_units": [
+                        "px"
+                    ],
+                    "condition": {
+                        "badge_style!": "default"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-styled-ribbon": "--styled-ribbon-offset-x: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "ribbon_offset_y",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Offset Y",
+                    "size_units": [
+                        "px"
+                    ],
+                    "condition": {
+                        "badge_style!": "default"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-styled-ribbon": "--styled-ribbon-offset-y: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "ribbon_distance",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Distance",
+                    "size_units": [
+                        "px",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "badge_style": "default"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-ribbon__inner": "margin-top: {{SIZE}}{{UNIT}}; transform: translateY(-50%) translateX(-50%) translateX({{SIZE}}{{UNIT}}) rotate(-45deg);"
+                    }
+                },
+                {
+                    "id": "ribbon_styled_bg_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Background Color",
+                    "condition": {
+                        "badge_style": [
+                            "ribbon-1st",
+                            "ribbon-2nd"
+                        ]
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-styled-ribbon": "--styled-ribbon-bg: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "badge_style_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "badge_style": "badge"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-badge": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "badge_style_radius",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "badge_style": "badge"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-badge": "border-radius: {{SIZE}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "ribbon_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-pricelisttable-ribbon__inner, {{WRAPPER}} .rkit-pricelisttable-badge, {{WRAPPER}} .rkit-styled-ribbon"
+                },
+                {
+                    "name": "ribbom_backgroud",
+                    "group_type": "background",
+                    "selector": "{{WRAPPER}} .rkit-pricelisttable-ribbon__inner, {{WRAPPER}} .rkit-pricelisttable-badge",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ],
+                    "condition": {
+                        "badge_style": [
+                            "default",
+                            "badge"
+                        ]
+                    }
+                },
+                {
+                    "name": "ribbon_border",
+                    "group_type": "border",
+                    "selector": "{{WRAPPER}} .rkit-pricelisttable-ribbon__inner, {{WRAPPER}} .rkit-pricelisttable-badge",
+                    "condition": {
+                        "badge_style": [
+                            "default",
+                            "badge"
+                        ]
+                    }
+                },
+                {
+                    "name": "ribbon_box_shadow",
+                    "group_type": "box-shadow",
+                    "selector": "{{WRAPPER}} .rkit-pricelisttable-ribbon__inner, {{WRAPPER}} .rkit-pricelisttable-badge, {{WRAPPER}} .rkit-pricelisttable-ribbon-1st, {{WRAPPER}} .rkit-pricelisttable-ribbon-2nd"
+                }
+            ]
+        },
+        {
+            "id": "footer_style_section",
+            "label": "Footer",
+            "tab": "style",
+            "condition": {
+                "card_footer_showing": "yes"
+            },
+            "controls": [
+                {
+                    "id": "footer_align",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "options": {
+                        "left": "Left",
+                        "center": "Center",
+                        "right": "Right"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-footer": "text-align: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "footer_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-footer": "color: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "footer_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-footer ": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "footer_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-pricelisttable-item-footer ": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "footer_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-pricelisttable-item-footer"
+                },
+                {
+                    "name": "footer_backgroud",
+                    "group_type": "background",
+                    "selector": "{{WRAPPER}} .rkit-pricelisttable-item-footer ",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                }
+            ]
+        }
+    ]
+}

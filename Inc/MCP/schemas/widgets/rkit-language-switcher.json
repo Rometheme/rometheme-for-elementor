@@ -1,0 +1,436 @@
+{
+    "widgetType": "rkit-language-switcher",
+    "title": "Language Switcher",
+    "class": "RTMKit\\Widgets\\LanguageSwitcher",
+    "source_file": "Inc/Widgets/LanguageSwitcher.php",
+    "rtm_category": "header",
+    "elementor_categories": [
+        "romethemekit_header_footer"
+    ],
+    "keywords": [
+        "language",
+        "switcher",
+        "wpml",
+        "polylang",
+        "translation",
+        "flag",
+        "multilingual",
+        "rometheme"
+    ],
+    "icon": "rkit-widget-icon rtmicon rtmicon-globe",
+    "style_depends": [
+        "rtmkit-widget-languageswitcher"
+    ],
+    "script_depends": [],
+    "docs_url": "",
+    "stats": {
+        "sections": 4,
+        "controls": 26,
+        "group_controls": 3
+    },
+    "control_keys": [
+        "layout",
+        "show_flag",
+        "label_type",
+        "hide_current",
+        "skip_missing",
+        "dropdown_icon",
+        "align",
+        "item_gap",
+        "item_padding",
+        "item_radius",
+        "item_color_normal",
+        "item_background_normal",
+        "item_color_hover",
+        "item_background_hover",
+        "item_color_active",
+        "item_background_active",
+        "flag_width",
+        "flag_spacing",
+        "flag_radius",
+        "dropdown_position",
+        "dropdown_icon_size",
+        "dropdown_min_width",
+        "dropdown_background",
+        "dropdown_padding",
+        "dropdown_item_padding",
+        "dropdown_radius"
+    ],
+    "group_control_prefixes": {
+        "item_typography": "typography",
+        "dropdown_border": "border",
+        "dropdown_shadow": "box-shadow"
+    },
+    "sections": [
+        {
+            "id": "section_content",
+            "label": "Language Switcher",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "layout",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Layout",
+                    "default": "dropdown",
+                    "options": {
+                        "dropdown": "Dropdown",
+                        "inline": "Inline"
+                    }
+                },
+                {
+                    "id": "show_flag",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Flag",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "label_type",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Label",
+                    "default": "native",
+                    "options": {
+                        "native": "Native Name",
+                        "translated": "Translated Name",
+                        "code": "Language Code",
+                        "none": "None"
+                    }
+                },
+                {
+                    "id": "hide_current",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Hide Current Language",
+                    "default": "",
+                    "return_value": "yes",
+                    "condition": {
+                        "layout": "inline"
+                    }
+                },
+                {
+                    "id": "skip_missing",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Hide Untranslated Languages",
+                    "default": "",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "dropdown_icon",
+                    "type": "icons",
+                    "responsive": false,
+                    "label": "Dropdown Icon",
+                    "default": {
+                        "value": "rtmicon rtmicon-chevron-down",
+                        "library": "rtmicons-regular"
+                    },
+                    "condition": {
+                        "layout": "dropdown"
+                    }
+                },
+                {
+                    "id": "align",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "options": {
+                        "flex-start": "Left",
+                        "center": "Center",
+                        "flex-end": "Right"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-lang-switcher, {{WRAPPER}} .rkit-lang-switcher--inline .rkit-lang-switcher__list": "justify-content: {{VALUE}};"
+                    }
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "section_style_item",
+            "label": "Item",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "item_gap",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Space Between",
+                    "size_units": [
+                        "px",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "layout": "inline"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-lang-switcher--inline .rkit-lang-switcher__list": "gap: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "item_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-lang-switcher--inline .rkit-lang-switcher__item, {{WRAPPER}} .rkit-lang-switcher .rkit-lang-switcher__toggle": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "item_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-lang-switcher--inline .rkit-lang-switcher__item, {{WRAPPER}} .rkit-lang-switcher .rkit-lang-switcher__toggle": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "item_color_normal",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-lang-switcher__item, {{WRAPPER}} .rkit-lang-switcher .rkit-lang-switcher__toggle": "color: {{VALUE}};"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "item_background_normal",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Background Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-lang-switcher__item, {{WRAPPER}} .rkit-lang-switcher .rkit-lang-switcher__toggle": "background-color: {{VALUE}};"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "item_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-lang-switcher__item:hover, {{WRAPPER}} .rkit-lang-switcher__item:focus-visible, {{WRAPPER}} .rkit-lang-switcher .rkit-lang-switcher__toggle:hover": "color: {{VALUE}};"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "item_background_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Background Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-lang-switcher__item:hover, {{WRAPPER}} .rkit-lang-switcher__item:focus-visible, {{WRAPPER}} .rkit-lang-switcher .rkit-lang-switcher__toggle:hover": "background-color: {{VALUE}};"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "item_color_active",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-lang-switcher__item.is-active": "color: {{VALUE}};"
+                    },
+                    "state_tab": "Active"
+                },
+                {
+                    "id": "item_background_active",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Background Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-lang-switcher__item.is-active": "background-color: {{VALUE}};"
+                    },
+                    "state_tab": "Active"
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "item_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-lang-switcher__item, {{WRAPPER}} .rkit-lang-switcher .rkit-lang-switcher__toggle"
+                }
+            ]
+        },
+        {
+            "id": "section_style_flag",
+            "label": "Flag",
+            "tab": "style",
+            "condition": {
+                "show_flag": "yes"
+            },
+            "controls": [
+                {
+                    "id": "flag_width",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Width",
+                    "size_units": [
+                        "px",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-lang-switcher__flag": "width: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "flag_spacing",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Spacing",
+                    "size_units": [
+                        "px",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-lang-switcher__item, {{WRAPPER}} .rkit-lang-switcher__current": "gap: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "flag_radius",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-lang-switcher__flag": "border-radius: {{SIZE}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "section_style_dropdown",
+            "label": "Dropdown",
+            "tab": "style",
+            "condition": {
+                "layout": "dropdown"
+            },
+            "controls": [
+                {
+                    "id": "dropdown_position",
+                    "type": "choose",
+                    "responsive": false,
+                    "label": "Position",
+                    "default": "left",
+                    "options": {
+                        "left": "Left",
+                        "right": "Right"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-lang-switcher--dropdown .rkit-lang-switcher__list": "{{VALUE}}"
+                    }
+                },
+                {
+                    "id": "dropdown_icon_size",
+                    "type": "slider",
+                    "responsive": false,
+                    "label": "Icon Size",
+                    "size_units": [
+                        "px",
+                        "em"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-lang-switcher__icon": "font-size: {{SIZE}}{{UNIT}};",
+                        "{{WRAPPER}} .rkit-lang-switcher__icon svg": "width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "dropdown_min_width",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Min Width",
+                    "size_units": [
+                        "px",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-lang-switcher--dropdown .rkit-lang-switcher__list": "min-width: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "dropdown_background",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Background Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-lang-switcher--dropdown .rkit-lang-switcher__list": "background-color: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "dropdown_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-lang-switcher--dropdown .rkit-lang-switcher__list": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "dropdown_item_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Item Padding",
+                    "size_units": [
+                        "px",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-lang-switcher--dropdown .rkit-lang-switcher__item": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "dropdown_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-lang-switcher--dropdown .rkit-lang-switcher__list": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "dropdown_border",
+                    "group_type": "border",
+                    "selector": "{{WRAPPER}} .rkit-lang-switcher--dropdown .rkit-lang-switcher__list"
+                },
+                {
+                    "name": "dropdown_shadow",
+                    "group_type": "box-shadow",
+                    "selector": "{{WRAPPER}} .rkit-lang-switcher--dropdown .rkit-lang-switcher__list"
+                }
+            ]
+        }
+    ]
+}

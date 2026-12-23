@@ -1,0 +1,2883 @@
+{
+    "schema_version": "1.0.0",
+    "plugin": "rometheme-for-elementor",
+    "plugin_version": "3.0.3",
+    "generated_at": "2026-12-11T08:55:26+00:00",
+    "widget_count": 44,
+    "widgets": [
+        {
+            "widgetType": "header-info",
+            "title": "Header Info",
+            "rtm_category": "header",
+            "elementor_categories": [
+                "romethemekit_header_footer"
+            ],
+            "keywords": [
+                "header",
+                "info",
+                "header info",
+                "rometheme"
+            ],
+            "sections": [
+                {
+                    "id": "content_section",
+                    "label": "Container",
+                    "tab": "content",
+                    "controls_count": 2,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "style_section",
+                    "label": "Header Info",
+                    "tab": "style",
+                    "controls_count": 5,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "text_style",
+                    "label": "Text",
+                    "tab": "style",
+                    "controls_count": 6,
+                    "group_controls_count": 3
+                },
+                {
+                    "id": "icon_style",
+                    "label": "Icon",
+                    "tab": "style",
+                    "controls_count": 4,
+                    "group_controls_count": 0
+                }
+            ],
+            "stats": {
+                "sections": 4,
+                "controls": 17,
+                "group_controls": 3
+            },
+            "schema_file": "widgets/header-info.json"
+        },
+        {
+            "widgetType": "rkit-accordion",
+            "title": "Accordion",
+            "rtm_category": "bussiness",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [
+                "accordion",
+                "rometheme"
+            ],
+            "sections": [
+                {
+                    "id": "accordion",
+                    "label": "Accordion",
+                    "tab": "content",
+                    "controls_count": 6,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "icons_content",
+                    "label": "Toggle Icon",
+                    "tab": "content",
+                    "controls_count": 3,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "accordion_style",
+                    "label": "Accordion",
+                    "tab": "style",
+                    "controls_count": 1,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "title_style",
+                    "label": "Title",
+                    "tab": "style",
+                    "controls_count": 10,
+                    "group_controls_count": 11
+                },
+                {
+                    "id": "icon_style",
+                    "label": "Toggle Icon",
+                    "tab": "style",
+                    "controls_count": 8,
+                    "group_controls_count": 9
+                },
+                {
+                    "id": "left_header_icon_style",
+                    "label": "Title Icon",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "content_style",
+                    "label": "Content",
+                    "tab": "style",
+                    "controls_count": 4,
+                    "group_controls_count": 4
+                }
+            ],
+            "stats": {
+                "sections": 7,
+                "controls": 35,
+                "group_controls": 24
+            },
+            "schema_file": "widgets/rkit-accordion.json"
+        },
+        {
+            "widgetType": "rkit-animated-heading",
+            "title": "Animated Heading",
+            "rtm_category": "bussiness",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [
+                "rometheme",
+                "heading",
+                "animation",
+                "animation text",
+                "animation heading"
+            ],
+            "sections": [
+                {
+                    "id": "content_section",
+                    "label": "Content",
+                    "tab": "content",
+                    "controls_count": 7,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "headline_style",
+                    "label": "Headline",
+                    "tab": "style",
+                    "controls_count": 4,
+                    "group_controls_count": 6
+                },
+                {
+                    "id": "shape_style",
+                    "label": "Shape",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 0
+                }
+            ],
+            "stats": {
+                "sections": 3,
+                "controls": 14,
+                "group_controls": 6
+            },
+            "schema_file": "widgets/rkit-animated-heading.json"
+        },
+        {
+            "widgetType": "rkit-back-to-top",
+            "title": "Back To Top",
+            "rtm_category": "header",
+            "elementor_categories": [
+                "romethemekit_header_footer"
+            ],
+            "keywords": [
+                "back",
+                "top",
+                "rometheme"
+            ],
+            "sections": [
+                {
+                    "id": "content_section",
+                    "label": "Content",
+                    "tab": "content",
+                    "controls_count": 4,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "setting_section",
+                    "label": "Settings",
+                    "tab": "content",
+                    "controls_count": 1,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "button_style",
+                    "label": "Button Style",
+                    "tab": "style",
+                    "controls_count": 10,
+                    "group_controls_count": 6
+                }
+            ],
+            "stats": {
+                "sections": 3,
+                "controls": 15,
+                "group_controls": 6
+            },
+            "schema_file": "widgets/rkit-back-to-top.json"
+        },
+        {
+            "widgetType": "rkit-bar-chart",
+            "title": "Bar Chart",
+            "rtm_category": "infographic",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [],
+            "sections": [
+                {
+                    "id": "content_section",
+                    "label": "Content",
+                    "tab": "content",
+                    "controls_count": 2,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "bar_style",
+                    "label": "Bar",
+                    "tab": "style",
+                    "controls_count": 7,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "scale_style",
+                    "label": "Scale",
+                    "tab": "style",
+                    "controls_count": 16,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "legend_style",
+                    "label": "Legend",
+                    "tab": "style",
+                    "controls_count": 7,
+                    "group_controls_count": 0
+                }
+            ],
+            "stats": {
+                "sections": 4,
+                "controls": 32,
+                "group_controls": 0
+            },
+            "schema_file": "widgets/rkit-bar-chart.json"
+        },
+        {
+            "widgetType": "rkit-card-slider",
+            "title": "Card Carousel",
+            "rtm_category": "creative",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [
+                "card",
+                "slider",
+                "carousel",
+                "rometheme"
+            ],
+            "sections": [
+                {
+                    "id": "content_section",
+                    "label": "Content",
+                    "tab": "content",
+                    "controls_count": 5,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "button_settings",
+                    "label": "Button",
+                    "tab": "content",
+                    "controls_count": 4,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "navigation_settings",
+                    "label": "Navigation",
+                    "tab": "content",
+                    "controls_count": 4,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "setting_section",
+                    "label": "Settings",
+                    "tab": "content",
+                    "controls_count": 9,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "wrapper_style",
+                    "label": "Wrapper",
+                    "tab": "style",
+                    "controls_count": 1,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "card_style",
+                    "label": "Card",
+                    "tab": "style",
+                    "controls_count": 4,
+                    "group_controls_count": 3
+                },
+                {
+                    "id": "body_style",
+                    "label": "Body",
+                    "tab": "style",
+                    "controls_count": 15,
+                    "group_controls_count": 16
+                },
+                {
+                    "id": "button_style",
+                    "label": "Button",
+                    "tab": "style",
+                    "controls_count": 13,
+                    "group_controls_count": 6
+                },
+                {
+                    "id": "dot_style",
+                    "label": "Dot",
+                    "tab": "style",
+                    "controls_count": 12,
+                    "group_controls_count": 7
+                },
+                {
+                    "id": "navigation_style",
+                    "label": "Navigation",
+                    "tab": "style",
+                    "controls_count": 10,
+                    "group_controls_count": 5
+                }
+            ],
+            "stats": {
+                "sections": 10,
+                "controls": 77,
+                "group_controls": 37
+            },
+            "schema_file": "widgets/rkit-card-slider.json"
+        },
+        {
+            "widgetType": "rkit-clientgrid",
+            "title": "Client Grid",
+            "rtm_category": "bussiness",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [
+                "grid",
+                "client",
+                "rometheme"
+            ],
+            "sections": [
+                {
+                    "id": "content_section",
+                    "label": "Content",
+                    "tab": "content",
+                    "controls_count": 3,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "Container_style_section",
+                    "label": "Container",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 2
+                },
+                {
+                    "id": "image_style",
+                    "label": "Image",
+                    "tab": "style",
+                    "controls_count": 6,
+                    "group_controls_count": 2
+                },
+                {
+                    "id": "style_section",
+                    "label": "Section Title",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 3
+                },
+                {
+                    "id": "hover_style_section",
+                    "label": "Hover Text Style",
+                    "tab": "style",
+                    "controls_count": 7,
+                    "group_controls_count": 3
+                },
+                {
+                    "id": "icon_style",
+                    "label": "Icons",
+                    "tab": "style",
+                    "controls_count": 9,
+                    "group_controls_count": 8
+                }
+            ],
+            "stats": {
+                "sections": 6,
+                "controls": 31,
+                "group_controls": 19
+            },
+            "schema_file": "widgets/rkit-clientgrid.json"
+        },
+        {
+            "widgetType": "rkit-countdown",
+            "title": "Countdown",
+            "rtm_category": "marketing",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [
+                "countdown",
+                "time",
+                "rometheme"
+            ],
+            "sections": [
+                {
+                    "id": "content_section",
+                    "label": "Content",
+                    "tab": "content",
+                    "controls_count": 6,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "time_section",
+                    "label": "Time Control",
+                    "tab": "content",
+                    "controls_count": 10,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "expired_time_section",
+                    "label": "Expired Action",
+                    "tab": "content",
+                    "controls_count": 3,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "style_section_time_back",
+                    "label": "Box",
+                    "tab": "style",
+                    "controls_count": 0,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "style_section",
+                    "label": "Title Style",
+                    "tab": "style",
+                    "controls_count": 4,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "style_section_time",
+                    "label": "Time Style",
+                    "tab": "style",
+                    "controls_count": 10,
+                    "group_controls_count": 5
+                },
+                {
+                    "id": "style_section_2",
+                    "label": "Label Style",
+                    "tab": "style",
+                    "controls_count": 2,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "style_section_expired_time",
+                    "label": "Expired Style",
+                    "tab": "style",
+                    "controls_count": 7,
+                    "group_controls_count": 2
+                }
+            ],
+            "stats": {
+                "sections": 8,
+                "controls": 42,
+                "group_controls": 10
+            },
+            "schema_file": "widgets/rkit-countdown.json"
+        },
+        {
+            "widgetType": "rkit-counter",
+            "title": "Counter",
+            "rtm_category": "infographic",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [
+                "rtm",
+                "counter"
+            ],
+            "sections": [
+                {
+                    "id": "content_section",
+                    "label": "Counter",
+                    "tab": "content",
+                    "controls_count": 8,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "icons_content",
+                    "label": "Icon",
+                    "tab": "content",
+                    "controls_count": 2,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "wrapper_style",
+                    "label": "Wrapper",
+                    "tab": "style",
+                    "controls_count": 6,
+                    "group_controls_count": 3
+                },
+                {
+                    "id": "counter_style",
+                    "label": "Counter",
+                    "tab": "style",
+                    "controls_count": 1,
+                    "group_controls_count": 3
+                },
+                {
+                    "id": "counter_title_style",
+                    "label": "Title",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 3
+                },
+                {
+                    "id": "icon_style",
+                    "label": "Icon",
+                    "tab": "style",
+                    "controls_count": 7,
+                    "group_controls_count": 4
+                },
+                {
+                    "id": "prefix_style",
+                    "label": "Prefix Number",
+                    "tab": "style",
+                    "controls_count": 4,
+                    "group_controls_count": 3
+                },
+                {
+                    "id": "suffix_style",
+                    "label": "Suffix Number",
+                    "tab": "style",
+                    "controls_count": 4,
+                    "group_controls_count": 3
+                }
+            ],
+            "stats": {
+                "sections": 8,
+                "controls": 35,
+                "group_controls": 19
+            },
+            "schema_file": "widgets/rkit-counter.json"
+        },
+        {
+            "widgetType": "rkit-cta",
+            "title": "Call To Action",
+            "rtm_category": "marketing",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [
+                "RTM",
+                "cta",
+                "call to action"
+            ],
+            "sections": [
+                {
+                    "id": "image_settings",
+                    "label": "Image",
+                    "tab": "content",
+                    "controls_count": 3,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "content_settings",
+                    "label": "Content",
+                    "tab": "content",
+                    "controls_count": 13,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "box_style",
+                    "label": "Box",
+                    "tab": "style",
+                    "controls_count": 9,
+                    "group_controls_count": 5
+                },
+                {
+                    "id": "cta_image",
+                    "label": "Image",
+                    "tab": "style",
+                    "controls_count": 4,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "graphic_element_style",
+                    "label": "Graphic Element",
+                    "tab": "style",
+                    "controls_count": 10,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "content_style",
+                    "label": "Content",
+                    "tab": "style",
+                    "controls_count": 6,
+                    "group_controls_count": 3
+                },
+                {
+                    "id": "ribbon_settings",
+                    "label": "Ribbon",
+                    "tab": "content",
+                    "controls_count": 2,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "button_style",
+                    "label": "Button",
+                    "tab": "style",
+                    "controls_count": 12,
+                    "group_controls_count": 4
+                },
+                {
+                    "id": "ribbon_style",
+                    "label": "Ribbon",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 2
+                },
+                {
+                    "id": "hover_style",
+                    "label": "Hover Effect",
+                    "tab": "style",
+                    "controls_count": 5,
+                    "group_controls_count": 2
+                }
+            ],
+            "stats": {
+                "sections": 10,
+                "controls": 67,
+                "group_controls": 20
+            },
+            "schema_file": "widgets/rkit-cta.json"
+        },
+        {
+            "widgetType": "rkit-home-slider",
+            "title": "Hero Slider",
+            "rtm_category": "bussiness",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [
+                "rometheme",
+                "slider",
+                "home_slider"
+            ],
+            "sections": [
+                {
+                    "id": "content_section",
+                    "label": "Content",
+                    "tab": "content",
+                    "controls_count": 3,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "navigation_settings",
+                    "label": "Navigation",
+                    "tab": "content",
+                    "controls_count": 3,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "content_button_new",
+                    "label": "Button",
+                    "tab": "content",
+                    "controls_count": 5,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "setting_section",
+                    "label": "Settings",
+                    "tab": "content",
+                    "controls_count": 5,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "Container_style_section",
+                    "label": "Container",
+                    "tab": "style",
+                    "controls_count": 1,
+                    "group_controls_count": 2
+                },
+                {
+                    "id": "image_style",
+                    "label": "Image",
+                    "tab": "style",
+                    "controls_count": 4,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "content_style_section",
+                    "label": "Content",
+                    "tab": "style",
+                    "controls_count": 5,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "style_section_subtitle",
+                    "label": "Sub Title",
+                    "tab": "style",
+                    "controls_count": 8,
+                    "group_controls_count": 5
+                },
+                {
+                    "id": "style_section",
+                    "label": "Title",
+                    "tab": "style",
+                    "controls_count": 4,
+                    "group_controls_count": 3
+                },
+                {
+                    "id": "style_section_desc",
+                    "label": "Description",
+                    "tab": "style",
+                    "controls_count": 4,
+                    "group_controls_count": 3
+                },
+                {
+                    "id": "button_style_section",
+                    "label": "Button",
+                    "tab": "style",
+                    "controls_count": 10,
+                    "group_controls_count": 6
+                },
+                {
+                    "id": "dot_style",
+                    "label": "Dot",
+                    "tab": "style",
+                    "controls_count": 14,
+                    "group_controls_count": 4
+                },
+                {
+                    "id": "navigation_style",
+                    "label": "Navigation",
+                    "tab": "style",
+                    "controls_count": 10,
+                    "group_controls_count": 5
+                }
+            ],
+            "stats": {
+                "sections": 13,
+                "controls": 76,
+                "group_controls": 31
+            },
+            "schema_file": "widgets/rkit-home-slider.json"
+        },
+        {
+            "widgetType": "rkit-imagecomparison",
+            "title": "Image Comparison",
+            "rtm_category": "showcase",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [
+                "image",
+                "slider",
+                "rometheme"
+            ],
+            "sections": [
+                {
+                    "id": "content_section",
+                    "label": "Content",
+                    "tab": "content",
+                    "controls_count": 10,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "caption_section",
+                    "label": "Caption Style",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 5
+                },
+                {
+                    "id": "slider_section",
+                    "label": "Slider Style",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 2
+                },
+                {
+                    "id": "image_section",
+                    "label": "Image Style",
+                    "tab": "style",
+                    "controls_count": 4,
+                    "group_controls_count": 3
+                }
+            ],
+            "stats": {
+                "sections": 4,
+                "controls": 20,
+                "group_controls": 11
+            },
+            "schema_file": "widgets/rkit-imagecomparison.json"
+        },
+        {
+            "widgetType": "rkit-language-switcher",
+            "title": "Language Switcher",
+            "rtm_category": "header",
+            "elementor_categories": [
+                "romethemekit_header_footer"
+            ],
+            "keywords": [
+                "language",
+                "switcher",
+                "wpml",
+                "polylang",
+                "translation",
+                "flag",
+                "multilingual",
+                "rometheme"
+            ],
+            "sections": [
+                {
+                    "id": "section_content",
+                    "label": "Language Switcher",
+                    "tab": "content",
+                    "controls_count": 7,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "section_style_item",
+                    "label": "Item",
+                    "tab": "style",
+                    "controls_count": 9,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "section_style_flag",
+                    "label": "Flag",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "section_style_dropdown",
+                    "label": "Dropdown",
+                    "tab": "style",
+                    "controls_count": 7,
+                    "group_controls_count": 2
+                }
+            ],
+            "stats": {
+                "sections": 4,
+                "controls": 26,
+                "group_controls": 3
+            },
+            "schema_file": "widgets/rkit-language-switcher.json"
+        },
+        {
+            "widgetType": "rkit-line-chart",
+            "title": "Line Chart",
+            "rtm_category": "infographic",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [],
+            "sections": [
+                {
+                    "id": "content_section",
+                    "label": "Content",
+                    "tab": "content",
+                    "controls_count": 2,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "line_style",
+                    "label": "line",
+                    "tab": "style",
+                    "controls_count": 12,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "scale_style",
+                    "label": "Scale",
+                    "tab": "style",
+                    "controls_count": 16,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "legend_style",
+                    "label": "Legend",
+                    "tab": "style",
+                    "controls_count": 7,
+                    "group_controls_count": 0
+                }
+            ],
+            "stats": {
+                "sections": 4,
+                "controls": 37,
+                "group_controls": 0
+            },
+            "schema_file": "widgets/rkit-line-chart.json"
+        },
+        {
+            "widgetType": "rkit-pie-chart",
+            "title": "Pie Chart",
+            "rtm_category": "infographic",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [],
+            "sections": [
+                {
+                    "id": "content_section",
+                    "label": "Pie Chart",
+                    "tab": "content",
+                    "controls_count": 3,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "title_description",
+                    "label": "Title & Description",
+                    "tab": "content",
+                    "controls_count": 5,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "pie_style",
+                    "label": "Chart",
+                    "tab": "style",
+                    "controls_count": 4,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "legend_style",
+                    "label": "Legend",
+                    "tab": "style",
+                    "controls_count": 8,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "text_description_style",
+                    "label": "Title & Description",
+                    "tab": "style",
+                    "controls_count": 9,
+                    "group_controls_count": 16
+                }
+            ],
+            "stats": {
+                "sections": 5,
+                "controls": 29,
+                "group_controls": 16
+            },
+            "schema_file": "widgets/rkit-pie-chart.json"
+        },
+        {
+            "widgetType": "rkit-pos-block",
+            "title": "Post Block",
+            "rtm_category": "post",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [],
+            "sections": [
+                {
+                    "id": "content-section",
+                    "label": "Layout",
+                    "tab": "content",
+                    "controls_count": 10,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "query-content",
+                    "label": "Query",
+                    "tab": "content",
+                    "controls_count": 7,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "metadata-content",
+                    "label": "Meta Data",
+                    "tab": "content",
+                    "controls_count": 10,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "read-more-content",
+                    "label": "Read More Button",
+                    "tab": "content",
+                    "controls_count": 5,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "wrapper_section",
+                    "label": "Wrapper",
+                    "tab": "style",
+                    "controls_count": 5,
+                    "group_controls_count": 5
+                },
+                {
+                    "id": "content_wrapper_setting",
+                    "label": "Content Wrapper ",
+                    "tab": "style",
+                    "controls_count": 5,
+                    "group_controls_count": 5
+                },
+                {
+                    "id": "featured_image_setting",
+                    "label": "Featured Image",
+                    "tab": "style",
+                    "controls_count": 6,
+                    "group_controls_count": 5
+                },
+                {
+                    "id": "meta_style",
+                    "label": "Meta Data",
+                    "tab": "style",
+                    "controls_count": 14,
+                    "group_controls_count": 8
+                },
+                {
+                    "id": "title_style",
+                    "label": "Title",
+                    "tab": "style",
+                    "controls_count": 5,
+                    "group_controls_count": 3
+                },
+                {
+                    "id": "content_style",
+                    "label": "Content",
+                    "tab": "style",
+                    "controls_count": 10,
+                    "group_controls_count": 4
+                },
+                {
+                    "id": "button_style",
+                    "label": "Button",
+                    "tab": "style",
+                    "controls_count": 11,
+                    "group_controls_count": 6
+                },
+                {
+                    "id": "floating_meta_style",
+                    "label": "Floating Date",
+                    "tab": "style",
+                    "controls_count": 8,
+                    "group_controls_count": 6
+                },
+                {
+                    "id": "floating_category_style",
+                    "label": "Floating Category",
+                    "tab": "style",
+                    "controls_count": 7,
+                    "group_controls_count": 6
+                }
+            ],
+            "stats": {
+                "sections": 13,
+                "controls": 103,
+                "group_controls": 49
+            },
+            "schema_file": "widgets/rkit-pos-block.json"
+        },
+        {
+            "widgetType": "rkit-post-grid-post",
+            "title": "Post Grid",
+            "rtm_category": "post",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [
+                "blog post"
+            ],
+            "sections": [
+                {
+                    "id": "content-section",
+                    "label": "Layout",
+                    "tab": "content",
+                    "controls_count": 9,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "query-content",
+                    "label": "Query",
+                    "tab": "content",
+                    "controls_count": 7,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "metadata-content",
+                    "label": "Meta Data",
+                    "tab": "content",
+                    "controls_count": 10,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "read-more-content",
+                    "label": "Read More Button",
+                    "tab": "content",
+                    "controls_count": 5,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "wrapper_section",
+                    "label": "Wrapper",
+                    "tab": "style",
+                    "controls_count": 5,
+                    "group_controls_count": 5
+                },
+                {
+                    "id": "content_wrapper_setting",
+                    "label": "Content Wrapper ",
+                    "tab": "style",
+                    "controls_count": 5,
+                    "group_controls_count": 5
+                },
+                {
+                    "id": "featured_image_setting",
+                    "label": "Featured Image",
+                    "tab": "style",
+                    "controls_count": 6,
+                    "group_controls_count": 5
+                },
+                {
+                    "id": "meta_style",
+                    "label": "Meta Data",
+                    "tab": "style",
+                    "controls_count": 14,
+                    "group_controls_count": 9
+                },
+                {
+                    "id": "title_style",
+                    "label": "Title",
+                    "tab": "style",
+                    "controls_count": 5,
+                    "group_controls_count": 3
+                },
+                {
+                    "id": "content_style",
+                    "label": "Content",
+                    "tab": "style",
+                    "controls_count": 10,
+                    "group_controls_count": 4
+                },
+                {
+                    "id": "button_style",
+                    "label": "Button",
+                    "tab": "style",
+                    "controls_count": 11,
+                    "group_controls_count": 6
+                },
+                {
+                    "id": "floating_meta_style",
+                    "label": "Floating Date",
+                    "tab": "style",
+                    "controls_count": 8,
+                    "group_controls_count": 6
+                },
+                {
+                    "id": "floating_category_style",
+                    "label": "Floating Category",
+                    "tab": "style",
+                    "controls_count": 7,
+                    "group_controls_count": 6
+                }
+            ],
+            "stats": {
+                "sections": 13,
+                "controls": 102,
+                "group_controls": 50
+            },
+            "schema_file": "widgets/rkit-post-grid-post.json"
+        },
+        {
+            "widgetType": "rkit-post-navigation",
+            "title": "Post Navigation",
+            "rtm_category": "single_post",
+            "elementor_categories": [
+                "romethemekit_single_post"
+            ],
+            "keywords": [
+                "rtm",
+                "navigation",
+                "post navigation"
+            ],
+            "sections": [
+                {
+                    "id": "content_section",
+                    "label": "Post Navigation",
+                    "tab": "content",
+                    "controls_count": 9,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "label_style",
+                    "label": "Label",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 3
+                },
+                {
+                    "id": "title_style",
+                    "label": "Title",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 3
+                },
+                {
+                    "id": "icon_style",
+                    "label": "Icon",
+                    "tab": "style",
+                    "controls_count": 5,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "divider_style",
+                    "label": "Divider",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 0
+                }
+            ],
+            "stats": {
+                "sections": 5,
+                "controls": 23,
+                "group_controls": 6
+            },
+            "schema_file": "widgets/rkit-post-navigation.json"
+        },
+        {
+            "widgetType": "rkit-postlist",
+            "title": "Post List",
+            "rtm_category": "post",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [
+                "post",
+                "postlist",
+                "blog",
+                "rometheme"
+            ],
+            "sections": [
+                {
+                    "id": "content",
+                    "label": "Content",
+                    "tab": "content",
+                    "controls_count": 12,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "query-content",
+                    "label": "Query",
+                    "tab": "content",
+                    "controls_count": 7,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "metadata-content",
+                    "label": "Meta Data",
+                    "tab": "content",
+                    "controls_count": 7,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "read-more-content",
+                    "label": "Read More Button",
+                    "tab": "content",
+                    "controls_count": 6,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "container_style",
+                    "label": "Container",
+                    "tab": "style",
+                    "controls_count": 4,
+                    "group_controls_count": 4
+                },
+                {
+                    "id": "image_style",
+                    "label": "Image",
+                    "tab": "style",
+                    "controls_count": 7,
+                    "group_controls_count": 3
+                },
+                {
+                    "id": "title_container_section",
+                    "label": "Title Container",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 2
+                },
+                {
+                    "id": "title_post_section",
+                    "label": "Title Post",
+                    "tab": "style",
+                    "controls_count": 5,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "date_post_section",
+                    "label": "Meta Data",
+                    "tab": "style",
+                    "controls_count": 7,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "content_post_section",
+                    "label": "Content Post",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "category_post_section",
+                    "label": "Category",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "button_style",
+                    "label": "Button",
+                    "tab": "style",
+                    "controls_count": 13,
+                    "group_controls_count": 6
+                },
+                {
+                    "id": "divider_style",
+                    "label": "Divider",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 0
+                }
+            ],
+            "stats": {
+                "sections": 13,
+                "controls": 80,
+                "group_controls": 19
+            },
+            "schema_file": "widgets/rkit-postlist.json"
+        },
+        {
+            "widgetType": "rkit-pricelisttable",
+            "title": "Pricing Table",
+            "rtm_category": "marketing",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [
+                "pricelisttable",
+                "time",
+                "rometheme"
+            ],
+            "sections": [
+                {
+                    "id": "content_section_new",
+                    "label": "Header",
+                    "tab": "content",
+                    "controls_count": 5,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "normal_price_section",
+                    "label": "Price",
+                    "tab": "content",
+                    "controls_count": 7,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "sale_price_section",
+                    "label": "Sale Price",
+                    "tab": "content",
+                    "controls_count": 3,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "content_descs_new",
+                    "label": "Feature",
+                    "tab": "content",
+                    "controls_count": 3,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "content_button_new",
+                    "label": "Button",
+                    "tab": "content",
+                    "controls_count": 9,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "content_rib_new",
+                    "label": "Ribbon",
+                    "tab": "content",
+                    "controls_count": 5,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "content_infob_new",
+                    "label": "Footer",
+                    "tab": "content",
+                    "controls_count": 2,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "Container_style_section",
+                    "label": "Container",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 3
+                },
+                {
+                    "id": "title_style_section",
+                    "label": "Header",
+                    "tab": "style",
+                    "controls_count": 11,
+                    "group_controls_count": 3
+                },
+                {
+                    "id": "sale_price",
+                    "label": "Sale Price",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "currency_style_section",
+                    "label": "Price",
+                    "tab": "style",
+                    "controls_count": 11,
+                    "group_controls_count": 4
+                },
+                {
+                    "id": "description_style_section",
+                    "label": "Feature",
+                    "tab": "style",
+                    "controls_count": 13,
+                    "group_controls_count": 2
+                },
+                {
+                    "id": "description_style_plaintext",
+                    "label": "Feature",
+                    "tab": "style",
+                    "controls_count": 2,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "button_style_section",
+                    "label": "Button",
+                    "tab": "style",
+                    "controls_count": 13,
+                    "group_controls_count": 7
+                },
+                {
+                    "id": "ribbon_style_section",
+                    "label": " Ribbon Style",
+                    "tab": "style",
+                    "controls_count": 8,
+                    "group_controls_count": 4
+                },
+                {
+                    "id": "footer_style_section",
+                    "label": "Footer",
+                    "tab": "style",
+                    "controls_count": 4,
+                    "group_controls_count": 2
+                }
+            ],
+            "stats": {
+                "sections": 16,
+                "controls": 102,
+                "group_controls": 26
+            },
+            "schema_file": "widgets/rkit-pricelisttable.json"
+        },
+        {
+            "widgetType": "rkit-progress-bar",
+            "title": "Progress Bar",
+            "rtm_category": "infographic",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [
+                "progress",
+                "bar",
+                "circle",
+                "line",
+                "half",
+                "inline",
+                "percentage"
+            ],
+            "sections": [
+                {
+                    "id": "content_section",
+                    "label": "Content",
+                    "tab": "content",
+                    "controls_count": 8,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "general_style",
+                    "label": "General",
+                    "tab": "style",
+                    "controls_count": 10,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "title_style",
+                    "label": "Title",
+                    "tab": "style",
+                    "controls_count": 4,
+                    "group_controls_count": 2
+                },
+                {
+                    "id": "percentage_style",
+                    "label": "Percentage",
+                    "tab": "style",
+                    "controls_count": 7,
+                    "group_controls_count": 3
+                },
+                {
+                    "id": "postfix-prefix_style",
+                    "label": "Prefix & Postfix",
+                    "tab": "style",
+                    "controls_count": 1,
+                    "group_controls_count": 1
+                }
+            ],
+            "stats": {
+                "sections": 5,
+                "controls": 30,
+                "group_controls": 6
+            },
+            "schema_file": "widgets/rkit-progress-bar.json"
+        },
+        {
+            "widgetType": "rkit-running_text",
+            "title": "Text Marquee",
+            "rtm_category": "creative",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [
+                "rometheme",
+                "text",
+                "running",
+                "text running",
+                "running text"
+            ],
+            "sections": [
+                {
+                    "id": "content_section",
+                    "label": "Content",
+                    "tab": "content",
+                    "controls_count": 7,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "container_style",
+                    "label": "Container",
+                    "tab": "style",
+                    "controls_count": 9,
+                    "group_controls_count": 3
+                },
+                {
+                    "id": "content_style",
+                    "label": "Content",
+                    "tab": "style",
+                    "controls_count": 2,
+                    "group_controls_count": 3
+                },
+                {
+                    "id": "text_style",
+                    "label": "Text, Icons & Image",
+                    "tab": "style",
+                    "controls_count": 8,
+                    "group_controls_count": 8
+                }
+            ],
+            "stats": {
+                "sections": 4,
+                "controls": 26,
+                "group_controls": 14
+            },
+            "schema_file": "widgets/rkit-running_text.json"
+        },
+        {
+            "widgetType": "rkit-search",
+            "title": "Search",
+            "rtm_category": "header",
+            "elementor_categories": [
+                "romethemekit_header_footer"
+            ],
+            "keywords": [
+                "search",
+                "rometheme"
+            ],
+            "sections": [
+                {
+                    "id": "search_field",
+                    "label": "Search Field",
+                    "tab": "content",
+                    "controls_count": 3,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "search_button",
+                    "label": "Search Button",
+                    "tab": "content",
+                    "controls_count": 3,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "wrapper",
+                    "label": "Wrapper",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "search-style",
+                    "label": "Search Field",
+                    "tab": "style",
+                    "controls_count": 6,
+                    "group_controls_count": 7
+                },
+                {
+                    "id": "search-submit-setting",
+                    "label": "Submit Button",
+                    "tab": "style",
+                    "controls_count": 9,
+                    "group_controls_count": 5
+                }
+            ],
+            "stats": {
+                "sections": 5,
+                "controls": 24,
+                "group_controls": 12
+            },
+            "schema_file": "widgets/rkit-search.json"
+        },
+        {
+            "widgetType": "rkit-tabs",
+            "title": "Advanced Tabs",
+            "rtm_category": "bussiness",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [],
+            "sections": [
+                {
+                    "id": "setting_section",
+                    "label": "Settings",
+                    "tab": "content",
+                    "controls_count": 8,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "content_section",
+                    "label": "Content",
+                    "tab": "content",
+                    "controls_count": 1,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "wrapper_style",
+                    "label": "Wrapper",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 2
+                },
+                {
+                    "id": "tab_title_style",
+                    "label": "Tab Title",
+                    "tab": "style",
+                    "controls_count": 14,
+                    "group_controls_count": 10
+                },
+                {
+                    "id": "content_style",
+                    "label": "Content",
+                    "tab": "style",
+                    "controls_count": 4,
+                    "group_controls_count": 4
+                }
+            ],
+            "stats": {
+                "sections": 5,
+                "controls": 30,
+                "group_controls": 16
+            },
+            "schema_file": "widgets/rkit-tabs.json"
+        },
+        {
+            "widgetType": "rkit-testimonial-carousel",
+            "title": "Testimonial Carousel",
+            "rtm_category": "bussiness",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [
+                "accordion",
+                "rometheme"
+            ],
+            "sections": [
+                {
+                    "id": "content_section",
+                    "label": "Testimonial",
+                    "tab": "content",
+                    "controls_count": 4,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "rating_settings",
+                    "label": "Rating",
+                    "tab": "content",
+                    "controls_count": 3,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "navigation_settings",
+                    "label": "Navigation",
+                    "tab": "content",
+                    "controls_count": 4,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "setttings_section",
+                    "label": "Settings",
+                    "tab": "content",
+                    "controls_count": 8,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "wrapper_style",
+                    "label": "Wrapper",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "content_wrapper_style",
+                    "label": "Content Style",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 4
+                },
+                {
+                    "id": "body_style",
+                    "label": "Body Style",
+                    "tab": "style",
+                    "controls_count": 2,
+                    "group_controls_count": 3
+                },
+                {
+                    "id": "description_style",
+                    "label": "Description",
+                    "tab": "style",
+                    "controls_count": 2,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "author_style",
+                    "label": "Author",
+                    "tab": "style",
+                    "controls_count": 10,
+                    "group_controls_count": 4
+                },
+                {
+                    "id": "quote_style",
+                    "label": "Quote Icon",
+                    "tab": "style",
+                    "controls_count": 8,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "rating_style",
+                    "label": "Rating",
+                    "tab": "style",
+                    "controls_count": 7,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "dots_style",
+                    "label": "Dots",
+                    "tab": "style",
+                    "controls_count": 11,
+                    "group_controls_count": 7
+                },
+                {
+                    "id": "arrow_style",
+                    "label": "Navigation",
+                    "tab": "style",
+                    "controls_count": 10,
+                    "group_controls_count": 5
+                }
+            ],
+            "stats": {
+                "sections": 13,
+                "controls": 75,
+                "group_controls": 25
+            },
+            "schema_file": "widgets/rkit-testimonial-carousel.json"
+        },
+        {
+            "widgetType": "rkit-woo_product_grid",
+            "title": "Woo Product Grid",
+            "rtm_category": "marketing",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [
+                "woo",
+                "woocommerce",
+                "product",
+                "grid",
+                "shop",
+                "rometheme"
+            ],
+            "sections": [
+                {
+                    "id": "pwg_layout",
+                    "label": "Layout",
+                    "tab": "content",
+                    "controls_count": 6,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "pwg_general",
+                    "label": "General",
+                    "tab": "content",
+                    "controls_count": 4,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "query_section",
+                    "label": "Query",
+                    "tab": "content",
+                    "controls_count": 4,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "content_button_wgp",
+                    "label": "Button",
+                    "tab": "content",
+                    "controls_count": 8,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "Container_style_section",
+                    "label": "Container",
+                    "tab": "style",
+                    "controls_count": 4,
+                    "group_controls_count": 5
+                },
+                {
+                    "id": "image_style_section_wpg",
+                    "label": "Image",
+                    "tab": "style",
+                    "controls_count": 6,
+                    "group_controls_count": 3
+                },
+                {
+                    "id": "content_style_wpg",
+                    "label": "Content",
+                    "tab": "style",
+                    "controls_count": 16,
+                    "group_controls_count": 6
+                },
+                {
+                    "id": "button_style_section",
+                    "label": "Button",
+                    "tab": "style",
+                    "controls_count": 13,
+                    "group_controls_count": 8
+                },
+                {
+                    "id": "ribbon_style_section_wpg",
+                    "label": " Ribbon Style",
+                    "tab": "style",
+                    "controls_count": 8,
+                    "group_controls_count": 4
+                }
+            ],
+            "stats": {
+                "sections": 9,
+                "controls": 69,
+                "group_controls": 27
+            },
+            "schema_file": "widgets/rkit-woo_product_grid.json"
+        },
+        {
+            "widgetType": "rkit_advanced_heading",
+            "title": "Advanced Heading",
+            "rtm_category": "bussiness",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [
+                "rometheme",
+                "heading",
+                "animation",
+                "advanced",
+                "animation text",
+                " heading"
+            ],
+            "sections": [
+                {
+                    "id": "content_section",
+                    "label": "Content",
+                    "tab": "content",
+                    "controls_count": 4,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "background_text",
+                    "label": "Background Text",
+                    "tab": "content",
+                    "controls_count": 2,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "wrapper_style",
+                    "label": "Wrapper",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 2
+                },
+                {
+                    "id": "heading_style_section",
+                    "label": "Text",
+                    "tab": "style",
+                    "controls_count": 6,
+                    "group_controls_count": 6
+                },
+                {
+                    "id": "headline_text_style",
+                    "label": "Headline",
+                    "tab": "style",
+                    "controls_count": 6,
+                    "group_controls_count": 6
+                },
+                {
+                    "id": "background_text_style",
+                    "label": "Background Text",
+                    "tab": "style",
+                    "controls_count": 7,
+                    "group_controls_count": 4
+                }
+            ],
+            "stats": {
+                "sections": 6,
+                "controls": 28,
+                "group_controls": 18
+            },
+            "schema_file": "widgets/rkit_advanced_heading.json"
+        },
+        {
+            "widgetType": "rkit_dual_button",
+            "title": "Dual Button",
+            "rtm_category": "bussiness",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [
+                "rometheme",
+                "button",
+                "dual-button"
+            ],
+            "sections": [
+                {
+                    "id": "general_section",
+                    "label": "General",
+                    "tab": "content",
+                    "controls_count": 2,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "button_left",
+                    "label": "Button 1",
+                    "tab": "content",
+                    "controls_count": 6,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "button_right",
+                    "label": "Button 2",
+                    "tab": "content",
+                    "controls_count": 6,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "separator",
+                    "label": "Separator",
+                    "tab": "content",
+                    "controls_count": 5,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "wrapper_style",
+                    "label": "Wrapper",
+                    "tab": "style",
+                    "controls_count": 5,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "button_left_style_section",
+                    "label": "Button 1",
+                    "tab": "style",
+                    "controls_count": 12,
+                    "group_controls_count": 6
+                },
+                {
+                    "id": "button_right_style_section",
+                    "label": "Button 2",
+                    "tab": "style",
+                    "controls_count": 12,
+                    "group_controls_count": 6
+                },
+                {
+                    "id": "button_middle_style_section",
+                    "label": "Separator",
+                    "tab": "style",
+                    "controls_count": 7,
+                    "group_controls_count": 4
+                }
+            ],
+            "stats": {
+                "sections": 8,
+                "controls": 55,
+                "group_controls": 17
+            },
+            "schema_file": "widgets/rkit_dual_button.json"
+        },
+        {
+            "widgetType": "rkit_image_accordion",
+            "title": "Image Accordion",
+            "rtm_category": "showcase",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [
+                "rometheme",
+                "image",
+                "accordion"
+            ],
+            "sections": [
+                {
+                    "id": "content_section",
+                    "label": "Content",
+                    "tab": "content",
+                    "controls_count": 4,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "content_button_new",
+                    "label": "Button",
+                    "tab": "content",
+                    "controls_count": 5,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "container_style",
+                    "label": "Container",
+                    "tab": "style",
+                    "controls_count": 6,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "image_style",
+                    "label": "Image",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 2
+                },
+                {
+                    "id": "text_style_section",
+                    "label": "Text Style",
+                    "tab": "style",
+                    "controls_count": 9,
+                    "group_controls_count": 2
+                },
+                {
+                    "id": "button_style_section",
+                    "label": "Button",
+                    "tab": "style",
+                    "controls_count": 11,
+                    "group_controls_count": 6
+                },
+                {
+                    "id": "badge_styles",
+                    "label": "Badge",
+                    "tab": "style",
+                    "controls_count": 10,
+                    "group_controls_count": 2
+                }
+            ],
+            "stats": {
+                "sections": 7,
+                "controls": 48,
+                "group_controls": 13
+            },
+            "schema_file": "widgets/rkit_image_accordion.json"
+        },
+        {
+            "widgetType": "rkit_image_box",
+            "title": "Image Box",
+            "rtm_category": "showcase",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [
+                "rometheme",
+                "image",
+                "box",
+                "image-box",
+                "card image",
+                " image box"
+            ],
+            "sections": [
+                {
+                    "id": "imagebox_content_section",
+                    "label": "Content",
+                    "tab": "content",
+                    "controls_count": 13,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "read-more-content",
+                    "label": "Read More Button",
+                    "tab": "content",
+                    "controls_count": 7,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "Container_style_section",
+                    "label": "Wrapper",
+                    "tab": "style",
+                    "controls_count": 2,
+                    "group_controls_count": 6
+                },
+                {
+                    "id": "image_style",
+                    "label": "Image",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 2
+                },
+                {
+                    "id": "Desc_style_section",
+                    "label": "Content",
+                    "tab": "style",
+                    "controls_count": 18,
+                    "group_controls_count": 17
+                },
+                {
+                    "id": "button_style",
+                    "label": "Button",
+                    "tab": "style",
+                    "controls_count": 8,
+                    "group_controls_count": 7
+                },
+                {
+                    "id": "button_style_top",
+                    "label": "Button",
+                    "tab": "style",
+                    "controls_count": 7,
+                    "group_controls_count": 6
+                }
+            ],
+            "stats": {
+                "sections": 7,
+                "controls": 58,
+                "group_controls": 39
+            },
+            "schema_file": "widgets/rkit_image_box.json"
+        },
+        {
+            "widgetType": "rkit_image_gallery",
+            "title": "Image Gallery",
+            "rtm_category": "showcase",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [
+                "rometheme",
+                "image",
+                "box",
+                "image-box",
+                "mansonry",
+                " image gallery"
+            ],
+            "sections": [
+                {
+                    "id": "content_section",
+                    "label": "Layout",
+                    "tab": "content",
+                    "controls_count": 8,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "Container_style_section",
+                    "label": "Container",
+                    "tab": "style",
+                    "controls_count": 2,
+                    "group_controls_count": 2
+                },
+                {
+                    "id": "lightbox_style_section",
+                    "label": "Lightbox",
+                    "tab": "style",
+                    "controls_count": 7,
+                    "group_controls_count": 0
+                }
+            ],
+            "stats": {
+                "sections": 3,
+                "controls": 17,
+                "group_controls": 2
+            },
+            "schema_file": "widgets/rkit_image_gallery.json"
+        },
+        {
+            "widgetType": "rtm-navmenu",
+            "title": "Nav Menu",
+            "rtm_category": "header",
+            "elementor_categories": [
+                "romethemekit_header_footer"
+            ],
+            "keywords": [
+                "nav",
+                "menu",
+                "navmenu",
+                "rometheme"
+            ],
+            "sections": [
+                {
+                    "id": "content_setion",
+                    "label": "Menu Setting",
+                    "tab": "content",
+                    "controls_count": 9,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "submenu-content",
+                    "label": "Submenu Content",
+                    "tab": "content",
+                    "controls_count": 2,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "hamburger-content",
+                    "label": "Hamburger Setting",
+                    "tab": "content",
+                    "controls_count": 2,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "menu-wrapper-style",
+                    "label": "Menu Wrapper",
+                    "tab": "style",
+                    "controls_count": 0,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "menu_style",
+                    "label": "Menu Style",
+                    "tab": "style",
+                    "controls_count": 9,
+                    "group_controls_count": 7
+                },
+                {
+                    "id": "submenu-style-setting",
+                    "label": "Submenu Style",
+                    "tab": "style",
+                    "controls_count": 14,
+                    "group_controls_count": 5
+                },
+                {
+                    "id": "hamburger-style-setting",
+                    "label": "Hamburger Style",
+                    "tab": "style",
+                    "controls_count": 8,
+                    "group_controls_count": 2
+                }
+            ],
+            "stats": {
+                "sections": 7,
+                "controls": 44,
+                "group_controls": 15
+            },
+            "schema_file": "widgets/rtm-navmenu.json"
+        },
+        {
+            "widgetType": "rtm-offcanvas",
+            "title": "Header Offcanvas",
+            "rtm_category": "header",
+            "elementor_categories": [
+                "romethemekit_header_footer"
+            ],
+            "keywords": [
+                "nav menu",
+                "header",
+                "rometheme"
+            ],
+            "sections": [
+                {
+                    "id": "content-section",
+                    "label": "Menu Content",
+                    "tab": "content",
+                    "controls_count": 2,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "style-section",
+                    "label": "Style Setting",
+                    "tab": "style",
+                    "controls_count": 6,
+                    "group_controls_count": 4
+                },
+                {
+                    "id": "offcanvas_setting",
+                    "label": "Offcanvas Setting",
+                    "tab": "style",
+                    "controls_count": 2,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "offcanvas-close",
+                    "label": "Offcanvas Close Button",
+                    "tab": "style",
+                    "controls_count": 9,
+                    "group_controls_count": 2
+                }
+            ],
+            "stats": {
+                "sections": 4,
+                "controls": 19,
+                "group_controls": 7
+            },
+            "schema_file": "widgets/rtm-offcanvas.json"
+        },
+        {
+            "widgetType": "rtm-post-comment",
+            "title": "Post Comment",
+            "rtm_category": "single_post",
+            "elementor_categories": [
+                "romethemekit_single_post"
+            ],
+            "keywords": [
+                "rtm",
+                "comment",
+                "post comment"
+            ],
+            "sections": [
+                {
+                    "id": "content_section",
+                    "label": "Post Comment",
+                    "tab": "content",
+                    "controls_count": 11,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "other_field",
+                    "label": "Other Fields",
+                    "tab": "content",
+                    "controls_count": 6,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "style_section",
+                    "label": "Post Comment",
+                    "tab": "style",
+                    "controls_count": 2,
+                    "group_controls_count": 6
+                },
+                {
+                    "id": "comment_list_style",
+                    "label": "Comment List",
+                    "tab": "style",
+                    "controls_count": 22,
+                    "group_controls_count": 8
+                },
+                {
+                    "id": "label_style",
+                    "label": "Label",
+                    "tab": "style",
+                    "controls_count": 4,
+                    "group_controls_count": 4
+                },
+                {
+                    "id": "input_style",
+                    "label": "Input",
+                    "tab": "style",
+                    "controls_count": 7,
+                    "group_controls_count": 7
+                },
+                {
+                    "id": "gdpr_style",
+                    "label": "Gdpr",
+                    "tab": "style",
+                    "controls_count": 1,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "submit_style",
+                    "label": "Submit Button",
+                    "tab": "style",
+                    "controls_count": 13,
+                    "group_controls_count": 8
+                }
+            ],
+            "stats": {
+                "sections": 8,
+                "controls": 66,
+                "group_controls": 34
+            },
+            "schema_file": "widgets/rtm-post-comment.json"
+        },
+        {
+            "widgetType": "rtm-post-content",
+            "title": "Post Content",
+            "rtm_category": "single_post",
+            "elementor_categories": [
+                "romethemekit_single_post"
+            ],
+            "keywords": [
+                "rtm",
+                "content",
+                "post content"
+            ],
+            "sections": [
+                {
+                    "id": "content_style",
+                    "label": "Post Content",
+                    "tab": "style",
+                    "controls_count": 2,
+                    "group_controls_count": 3
+                }
+            ],
+            "stats": {
+                "sections": 1,
+                "controls": 2,
+                "group_controls": 3
+            },
+            "schema_file": "widgets/rtm-post-content.json"
+        },
+        {
+            "widgetType": "rtm-post-image",
+            "title": "Featured Image",
+            "rtm_category": "single_post",
+            "elementor_categories": [
+                "romethemekit_single_post"
+            ],
+            "keywords": [
+                "rtm",
+                "excerpt",
+                "post excerpt"
+            ],
+            "sections": [
+                {
+                    "id": "content_section",
+                    "label": "Post Image",
+                    "tab": "content",
+                    "controls_count": 3,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "post-image-style",
+                    "label": "Post Image",
+                    "tab": "style",
+                    "controls_count": 12,
+                    "group_controls_count": 5
+                },
+                {
+                    "id": "caption_style",
+                    "label": "Caption",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 3
+                }
+            ],
+            "stats": {
+                "sections": 3,
+                "controls": 18,
+                "group_controls": 9
+            },
+            "schema_file": "widgets/rtm-post-image.json"
+        },
+        {
+            "widgetType": "rtm-social_icon",
+            "title": "Social Icons",
+            "rtm_category": "header",
+            "elementor_categories": [
+                "romethemekit_header_footer"
+            ],
+            "keywords": [
+                "social",
+                "rtm",
+                "icons",
+                "social icons"
+            ],
+            "sections": [
+                {
+                    "id": "social_content",
+                    "label": "Social Media",
+                    "tab": "content",
+                    "controls_count": 3,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "social_media_style",
+                    "label": "Social Media",
+                    "tab": "style",
+                    "controls_count": 19,
+                    "group_controls_count": 6
+                }
+            ],
+            "stats": {
+                "sections": 2,
+                "controls": 22,
+                "group_controls": 6
+            },
+            "schema_file": "widgets/rtm-social_icon.json"
+        },
+        {
+            "widgetType": "rtm-social_share",
+            "title": "Social Share",
+            "rtm_category": "marketing",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [
+                "social",
+                "rtm",
+                "share",
+                "social share"
+            ],
+            "sections": [
+                {
+                    "id": "social_content",
+                    "label": "Social Media",
+                    "tab": "content",
+                    "controls_count": 3,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "social_media_style",
+                    "label": "Social Media",
+                    "tab": "style",
+                    "controls_count": 17,
+                    "group_controls_count": 6
+                }
+            ],
+            "stats": {
+                "sections": 2,
+                "controls": 20,
+                "group_controls": 6
+            },
+            "schema_file": "widgets/rtm-social_share.json"
+        },
+        {
+            "widgetType": "rtm-team",
+            "title": "Team",
+            "rtm_category": "bussiness",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [
+                "rtm",
+                "team"
+            ],
+            "sections": [
+                {
+                    "id": "member_content_section",
+                    "label": "Member Content",
+                    "tab": "content",
+                    "controls_count": 7,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "social_content",
+                    "label": "Social Media",
+                    "tab": "content",
+                    "controls_count": 1,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "wrapper_style",
+                    "label": "Wrapper",
+                    "tab": "style",
+                    "controls_count": 5,
+                    "group_controls_count": 8
+                },
+                {
+                    "id": "image_style",
+                    "label": "Member Image",
+                    "tab": "style",
+                    "controls_count": 4,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "content_style",
+                    "label": "Content",
+                    "tab": "style",
+                    "controls_count": 14,
+                    "group_controls_count": 6
+                },
+                {
+                    "id": "social_media_style",
+                    "label": "Social Media",
+                    "tab": "style",
+                    "controls_count": 13,
+                    "group_controls_count": 6
+                }
+            ],
+            "stats": {
+                "sections": 6,
+                "controls": 44,
+                "group_controls": 22
+            },
+            "schema_file": "widgets/rtm-team.json"
+        },
+        {
+            "widgetType": "rtm_blockquote",
+            "title": "Blockquote",
+            "rtm_category": "bussiness",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [
+                "rtm",
+                "quote",
+                "blockquote"
+            ],
+            "sections": [
+                {
+                    "id": "content_section",
+                    "label": "content",
+                    "tab": "content",
+                    "controls_count": 5,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "style_section",
+                    "label": "Style",
+                    "tab": "style",
+                    "controls_count": 1,
+                    "group_controls_count": 2
+                },
+                {
+                    "id": "text_style",
+                    "label": "Text Style",
+                    "tab": "style",
+                    "controls_count": 2,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "author_style",
+                    "label": "Author",
+                    "tab": "style",
+                    "controls_count": 1,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "icon_style",
+                    "label": "Icon Style",
+                    "tab": "style",
+                    "controls_count": 5,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "spacing_section",
+                    "label": "Spacing",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 0
+                }
+            ],
+            "stats": {
+                "sections": 6,
+                "controls": 17,
+                "group_controls": 4
+            },
+            "schema_file": "widgets/rtm_blockquote.json"
+        },
+        {
+            "widgetType": "rtm_video_button",
+            "title": "Video Button",
+            "rtm_category": "showcase",
+            "elementor_categories": [
+                "romethemekit_widgets"
+            ],
+            "keywords": [
+                "rtm",
+                "animated",
+                "button",
+                "video"
+            ],
+            "sections": [
+                {
+                    "id": "section_content_button",
+                    "label": "Button",
+                    "tab": "content",
+                    "controls_count": 9,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "section_content_pulsing",
+                    "label": "Pulse Effect",
+                    "tab": "content",
+                    "controls_count": 1,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "section_style_container_icon",
+                    "label": "Button",
+                    "tab": "style",
+                    "controls_count": 10,
+                    "group_controls_count": 3
+                },
+                {
+                    "id": "section_style_efek",
+                    "label": "Effect",
+                    "tab": "style",
+                    "controls_count": 4,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "section_style_popup",
+                    "label": "Popup",
+                    "tab": "style",
+                    "controls_count": 12,
+                    "group_controls_count": 0
+                }
+            ],
+            "stats": {
+                "sections": 5,
+                "controls": 36,
+                "group_controls": 3
+            },
+            "schema_file": "widgets/rtm_video_button.json"
+        },
+        {
+            "widgetType": "rtmpro-post-info",
+            "title": "Post Meta",
+            "rtm_category": "single_post",
+            "elementor_categories": [
+                "romethemekit_single_post"
+            ],
+            "keywords": [
+                "rtm",
+                "info",
+                "post info"
+            ],
+            "sections": [
+                {
+                    "id": "content_section",
+                    "label": "Meta Data",
+                    "tab": "content",
+                    "controls_count": 2,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "list_info_style",
+                    "label": "List",
+                    "tab": "style",
+                    "controls_count": 8,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "icon_style",
+                    "label": "Icon",
+                    "tab": "style",
+                    "controls_count": 4,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "text_style",
+                    "label": "Text",
+                    "tab": "style",
+                    "controls_count": 3,
+                    "group_controls_count": 3
+                }
+            ],
+            "stats": {
+                "sections": 4,
+                "controls": 17,
+                "group_controls": 3
+            },
+            "schema_file": "widgets/rtmpro-post-info.json"
+        },
+        {
+            "widgetType": "rtmpro-post-title",
+            "title": "Post Title",
+            "rtm_category": "single_post",
+            "elementor_categories": [
+                "romethemekit_single_post"
+            ],
+            "keywords": [
+                "rtm",
+                "title"
+            ],
+            "sections": [
+                {
+                    "id": "content_section",
+                    "label": "Title",
+                    "tab": "content",
+                    "controls_count": 1,
+                    "group_controls_count": 0
+                },
+                {
+                    "id": "style_section",
+                    "label": "Title",
+                    "tab": "style",
+                    "controls_count": 5,
+                    "group_controls_count": 3
+                }
+            ],
+            "stats": {
+                "sections": 2,
+                "controls": 6,
+                "group_controls": 3
+            },
+            "schema_file": "widgets/rtmpro-post-title.json"
+        },
+        {
+            "widgetType": "site-logo",
+            "title": "Site Logo",
+            "rtm_category": "header",
+            "elementor_categories": [
+                "romethemekit_header_footer"
+            ],
+            "keywords": [
+                "site",
+                "logo",
+                "rometheme"
+            ],
+            "sections": [
+                {
+                    "id": "content-section",
+                    "label": "Image",
+                    "tab": "content",
+                    "controls_count": 4,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "style-setting",
+                    "label": "Style Setting",
+                    "tab": "style",
+                    "controls_count": 2,
+                    "group_controls_count": 1
+                },
+                {
+                    "id": "caption_settings",
+                    "label": "Caption",
+                    "tab": "style",
+                    "controls_count": 2,
+                    "group_controls_count": 3
+                }
+            ],
+            "stats": {
+                "sections": 3,
+                "controls": 8,
+                "group_controls": 5
+            },
+            "schema_file": "widgets/site-logo.json"
+        }
+    ]
+}

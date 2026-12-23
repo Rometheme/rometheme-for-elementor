@@ -1,0 +1,498 @@
+{
+    "widgetType": "rtm-social_share",
+    "title": "Social Share",
+    "class": "RTMKit\\Elements\\SocialShare",
+    "source_file": "Inc/Elements/SocialShare.php",
+    "rtm_category": "marketing",
+    "elementor_categories": [
+        "romethemekit_widgets"
+    ],
+    "keywords": [
+        "social",
+        "rtm",
+        "share",
+        "social share"
+    ],
+    "icon": "rkit-widget-icon rtmicon rtmicon-social-share-2",
+    "style_depends": [
+        "rtmkit-element-social_share"
+    ],
+    "script_depends": [
+        "rtmkit-element-social_share"
+    ],
+    "docs_url": "https://support.rometheme.net/docs/romethemekit/widgets/how-to-use-ezd_ampersand-customize-social-share-widget/",
+    "stats": {
+        "sections": 2,
+        "controls": 20,
+        "group_controls": 6
+    },
+    "control_keys": [
+        "select_style",
+        "select_skin",
+        "social_media",
+        "social_alignment",
+        "social_alignment_column",
+        "social_direction",
+        "social_spacing",
+        "social_fullwidth",
+        "pointer_size",
+        "border_size",
+        "social_padding",
+        "icon_size",
+        "icon_spacing",
+        "select_color",
+        "social_text_color_normal",
+        "social_icon_color_normal",
+        "social_text_color_hover",
+        "social_icon_color_hover",
+        "social_border_color_hover",
+        "border-radius"
+    ],
+    "group_control_prefixes": {
+        "social_typography": "typography",
+        "social_bg_normal": "background",
+        "social_border_normal": "border",
+        "social_box_shadow_normal": "box-shadow",
+        "social_bg_hover": "background",
+        "social_box_shadow_hover": "box-shadow"
+    },
+    "sections": [
+        {
+            "id": "social_content",
+            "label": "Social Media",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "select_style",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Choose Style",
+                    "default": "both",
+                    "options": {
+                        "icon": "Icon",
+                        "text": "Text",
+                        "both": "Both"
+                    }
+                },
+                {
+                    "id": "select_skin",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Choose Skin",
+                    "default": "flat",
+                    "options": {
+                        "outline": "Outline",
+                        "framed": "Framed",
+                        "flat": "Flat",
+                        "flat-on-hover": "Flat On Hover",
+                        "pointer": "Pointer",
+                        "pointer-on-hover": "Pointer On Hover"
+                    },
+                    "condition": {
+                        "select_color": "official"
+                    }
+                },
+                {
+                    "id": "social_media",
+                    "type": "repeater",
+                    "responsive": false,
+                    "label": "Add Social Media",
+                    "default": [
+                        {
+                            "label_social": "Facebook",
+                            "social_select": "facebook",
+                            "social_icon": {
+                                "value": "fab fa-facebook-f",
+                                "library": "fa-brands"
+                            }
+                        },
+                        {
+                            "label_social": "Twitter",
+                            "social_select": "twitter",
+                            "social_icon": {
+                                "value": "fab fa-x-twitter",
+                                "library": "fa-brands"
+                            }
+                        },
+                        {
+                            "label_social": "Whatsapp",
+                            "social_select": "whatsapp",
+                            "social_icon": {
+                                "value": "fab fa-whatsapp",
+                                "library": "fa-brands"
+                            }
+                        },
+                        {
+                            "label_social": "Telegram",
+                            "social_select": "telegram",
+                            "social_icon": {
+                                "value": "fab fa-telegram-plane",
+                                "library": "fa-brands"
+                            }
+                        }
+                    ],
+                    "fields": [
+                        {
+                            "id": "social_icon",
+                            "type": "icons",
+                            "responsive": false,
+                            "label": "Icon"
+                        },
+                        {
+                            "id": "social_select",
+                            "type": "select",
+                            "responsive": false,
+                            "label": "Social Media",
+                            "default": "facebook",
+                            "options": {
+                                "discord": "Discord",
+                                "facebook": "Facebook",
+                                "github": "GitHub",
+                                "instagram": "Instagram",
+                                "line": "Line",
+                                "linkedin": "Linkedin",
+                                "pinterest": "Pinterest",
+                                "quora": "Quora",
+                                "reddit": "Reddit",
+                                "snapchat": "Snapchat",
+                                "telegram": "Telegram",
+                                "threads": "Threads",
+                                "tiktok": "TikTok",
+                                "twitter": "Twitter",
+                                "viber": "Viber",
+                                "whatsapp": "Whatsapp",
+                                "youtube": "YouTube"
+                            }
+                        },
+                        {
+                            "id": "label_social",
+                            "type": "text",
+                            "responsive": false,
+                            "label": "Label"
+                        }
+                    ]
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "social_media_style",
+            "label": "Social Media",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "social_alignment",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "default": "center",
+                    "options": {
+                        "left": "Left",
+                        "center": "Center",
+                        "right": "Right"
+                    },
+                    "condition": {
+                        "social_direction": "row"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-social-media__list": "justify-content: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "social_alignment_column",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "default": "center",
+                    "options": {
+                        "start": "Left",
+                        "center": "Center",
+                        "end": "Right"
+                    },
+                    "condition": {
+                        "social_direction": "column",
+                        "social_fullwidth": ""
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-social-media__list": "align-items: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "social_direction",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Direction",
+                    "default": "row",
+                    "options": {
+                        "row": "Horizontal",
+                        "column": "Vertical"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-social-media__list": "flex-direction: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "social_spacing",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Spacing",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-social-media__list": "gap: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "social_fullwidth",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Fullwidth ?",
+                    "default": "",
+                    "return_value": "fullwidth",
+                    "condition": {
+                        "social_direction": "column"
+                    }
+                },
+                {
+                    "id": "pointer_size",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Pointer Size",
+                    "size_units": [
+                        "px",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "select_skin": [
+                            "pointer",
+                            "pointer-on-hover"
+                        ]
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-social-share.pointer .rkit-social-share__link , {{WRAPPER}} .rkit-social-share.pointer-on-hover .rkit-social-share__link": "--pointer-width : {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "border_size",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Border Size",
+                    "size_units": [
+                        "px",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "select_skin": [
+                            "framed",
+                            "outline"
+                        ]
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-social-share.outline .rkit-social-share__link , {{WRAPPER}} .rkit-social-share.framed .rkit-social-share__link ": "border-width: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "social_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-social-share__link": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "icon_size",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Icon Size",
+                    "default": {
+                        "size": 10,
+                        "unit": "px"
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "select_style!": "text"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-social-share__icon": "font-size: {{SIZE}}{{UNIT}}; width:{{SIZE}}{{UNIT}} ; height: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "icon_spacing",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Icon Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": 10
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "select_style": "both"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-social-share__icon": "margin-right: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "select_color",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Color",
+                    "default": "official",
+                    "options": {
+                        "official": "Official",
+                        "custom": "Custom"
+                    }
+                },
+                {
+                    "id": "social_text_color_normal",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-social-share__link": "color:{{VALUE}}"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "social_icon_color_normal",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Icon Color",
+                    "condition": {
+                        "select_style!": "text"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-social-share__icon": "color:{{VALUE}} ; fill:{{VALUE}}"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "social_text_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-social-share__link:hover": "color:{{VALUE}}"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "social_icon_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Icon Color",
+                    "condition": {
+                        "select_style!": "text"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-social-share__link:hover .rkit-social-share__icon": "color:{{VALUE}} ; fill:{{VALUE}}"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "social_border_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Border Color",
+                    "condition": {
+                        "social_border_normal_border!": ""
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-social-share__link:hover": "border-color: {{VALUE}};"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "border-radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-social-share__link": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};",
+                        "{{WRAPPER}} .rkit-social-share.pointer .rkit-social-share__link::after , {{WRAPPER}} .rkit-social-share.pointer-on-hover .rkit-social-share__link::after": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "social_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-social-share__link"
+                },
+                {
+                    "name": "social_bg_normal",
+                    "group_type": "background",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-social-share__link",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "social_border_normal",
+                    "group_type": "border",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-social-share__link"
+                },
+                {
+                    "name": "social_box_shadow_normal",
+                    "group_type": "box-shadow",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-social-share__link"
+                },
+                {
+                    "name": "social_bg_hover",
+                    "group_type": "background",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-social-share__link:hover",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "social_box_shadow_hover",
+                    "group_type": "box-shadow",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-social-share__link:hover"
+                }
+            ]
+        }
+    ]
+}

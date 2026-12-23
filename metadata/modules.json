@@ -1,0 +1,36 @@
+{
+    "header_footer":  {
+                          "type":  "free",
+                          "icon":  "rtmicon rtmicon-header-footer",
+                          "name":  "Header \u0026 Footer",
+                          "status":  true,
+                          "category":  "themebuilder",
+                          "class":  "RTMKit\\Themebuilder\\HeaderFooter",
+                          "docsURL":  "https://support.rometheme.net/docs/romethemekit/theme-builder/"
+                      },
+    "template":  {
+                     "type":  "free",
+                     "icon":  "eicon-layout-settings",
+                     "name":  "Template Kits",
+                     "status":  true,
+                     "category":  "other",
+                     "class":  "RTMKit\\Modules\\Templatekits\\TemplatekitModule",
+                     "docsURL":  "https://support.rometheme.net/docs/romethemekit/template-kits-library/how-to-installing-ezd_ampersand-import-template-library/"
+                 },
+    "rtmicon":  {
+                    "type":  "free",
+                    "icon":  "rtmicon rtmicon-romethemekit",
+                    "name":  "RTMIcon",
+                    "status":  true,
+                    "category":  "other",
+                    "class":  "RTMKit\\Modules\\RTMIcons\\RTMIconsModule"
+                },
+    "single_post":  {
+                        "type":  "free",
+                        "icon":  "rtmicon rtmicon-single-post",
+                        "name":  "Single Post",
+                        "status":  true,
+                        "category":  "themebuilder",
+                        "class":  "RTMKit\\Themebuilder\\SinglePost"
+                    }
+}

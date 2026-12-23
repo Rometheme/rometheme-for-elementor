@@ -1,0 +1,690 @@
+{
+    "widgetType": "rkit-pie-chart",
+    "title": "Pie Chart",
+    "class": "RTMKit\\Elements\\PieChart",
+    "source_file": "Inc/Elements/PieChart.php",
+    "rtm_category": "infographic",
+    "elementor_categories": [
+        "romethemekit_widgets"
+    ],
+    "keywords": [],
+    "icon": "rkit-widget-icon rtmicon rtmicon-pie-chart-2",
+    "style_depends": [
+        "rtmkit-element-piechart"
+    ],
+    "script_depends": [
+        "rtmkit-element-pie_chart",
+        "rtmkit-lib-chart.min"
+    ],
+    "docs_url": "https://support.rometheme.net/docs/romethemekit/widgets/how-to-use-ezd_ampersand-customize-pie-chart-widget/",
+    "stats": {
+        "sections": 5,
+        "controls": 29,
+        "group_controls": 16
+    },
+    "control_keys": [
+        "chart_type",
+        "data_name",
+        "item_list",
+        "show_title",
+        "title_text",
+        "title_tag",
+        "show_description",
+        "description_text",
+        "pie_width",
+        "spacing",
+        "rotation",
+        "border_radius",
+        "show_legend",
+        "legend-typography-popover-toggle",
+        "legend_font_family",
+        "legend_font_size",
+        "legend_color",
+        "legend_font_style",
+        "legend_font_weight",
+        "legend_position",
+        "text_description_position",
+        "text_description_vertical_position",
+        "margin_text_description",
+        "padding_text_description",
+        "radius_text_description",
+        "title_color_normal",
+        "title_color_hover",
+        "description_color_normal",
+        "description_color_hover"
+    ],
+    "group_control_prefixes": {
+        "text_wrapper_background": "background",
+        "text_description_border": "border",
+        "text_description_box_shadow": "box-shadow",
+        "text_wrapper_background_hover": "background",
+        "text_description_border_hover": "border",
+        "text_description_box_shadow_hover": "box-shadow",
+        "title_typography": "typography",
+        "text_stroke_normal": "text-stroke",
+        "text_shadow_normal": "text-shadow",
+        "text_stroke_hover": "text-stroke",
+        "text_shadow_hover": "text-shadow",
+        "description_typography": "typography",
+        "description_stroke_normal": "text-stroke",
+        "description_shadow_normal": "text-shadow",
+        "description_stroke_hover": "text-stroke",
+        "description_shadow_hover": "text-shadow"
+    },
+    "sections": [
+        {
+            "id": "content_section",
+            "label": "Pie Chart",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "chart_type",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Chart Type",
+                    "default": "pie",
+                    "options": {
+                        "pie": "Pie",
+                        "doughnut": "Doughnut"
+                    }
+                },
+                {
+                    "id": "data_name",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Data Name",
+                    "default": "Data Example"
+                },
+                {
+                    "id": "item_list",
+                    "type": "repeater",
+                    "responsive": false,
+                    "label": "Data List",
+                    "default": [
+                        {
+                            "item_label": "Data 1",
+                            "item_value": 50,
+                            "item_bg_normal": "rgb(255, 99, 132)",
+                            "item_bg_hover": "rgb(255, 99, 132)"
+                        },
+                        {
+                            "item_label": "Data 2",
+                            "item_value": 90,
+                            "item_bg_normal": "rgb(54, 162, 235)",
+                            "item_bg_hover": "rgb(54, 162, 235)"
+                        },
+                        {
+                            "item_label": "Data 3",
+                            "item_value": 100,
+                            "item_bg_normal": "rgb(255, 205, 86)",
+                            "item_bg_hover": "rgb(255, 205, 86)"
+                        },
+                        {
+                            "item_label": "Data 4",
+                            "item_value": 30,
+                            "item_bg_normal": "#91C8E4",
+                            "item_bg_hover": "#91C8E4"
+                        },
+                        {
+                            "item_label": "Data 5",
+                            "item_value": 120,
+                            "item_bg_normal": "#9DB2BF",
+                            "item_bg_hover": "#9DB2BF"
+                        }
+                    ],
+                    "fields": [
+                        {
+                            "id": "item_label",
+                            "type": "text",
+                            "responsive": false,
+                            "label": "Label"
+                        },
+                        {
+                            "id": "item_value",
+                            "type": "number",
+                            "responsive": false,
+                            "label": "Value"
+                        },
+                        {
+                            "id": "item_bg_normal",
+                            "type": "color",
+                            "responsive": false,
+                            "label": "Background"
+                        },
+                        {
+                            "id": "border-popover-toggle",
+                            "type": "popover_toggle",
+                            "responsive": false,
+                            "label": "Border",
+                            "return_value": "yes"
+                        },
+                        {
+                            "id": "border_width_normal",
+                            "type": "slider",
+                            "responsive": false,
+                            "label": "Border Width"
+                        },
+                        {
+                            "id": "item_border_color_normal",
+                            "type": "color",
+                            "responsive": false,
+                            "label": "Border Color"
+                        },
+                        {
+                            "id": "offset_normal",
+                            "type": "slider",
+                            "responsive": true,
+                            "label": "Offset"
+                        },
+                        {
+                            "id": "item_bg_hover",
+                            "type": "color",
+                            "responsive": false,
+                            "label": "Background"
+                        },
+                        {
+                            "id": "border-popover-toggle-hover",
+                            "type": "popover_toggle",
+                            "responsive": false,
+                            "label": "Border",
+                            "return_value": "yes"
+                        },
+                        {
+                            "id": "border_width_hover",
+                            "type": "slider",
+                            "responsive": true,
+                            "label": "Border Width"
+                        },
+                        {
+                            "id": "item_border_color_hover",
+                            "type": "color",
+                            "responsive": false,
+                            "label": "Border Color"
+                        },
+                        {
+                            "id": "offset_hover",
+                            "type": "slider",
+                            "responsive": true,
+                            "label": "Offset"
+                        }
+                    ]
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "title_description",
+            "label": "Title & Description",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "show_title",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Title",
+                    "default": "",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "title_text",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Title",
+                    "default": "Awesome Chart",
+                    "condition": {
+                        "show_title": "yes"
+                    }
+                },
+                {
+                    "id": "title_tag",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Title HTML Tag",
+                    "default": "h3",
+                    "options": {
+                        "h1": "H1",
+                        "h2": "H2",
+                        "h3": "H3",
+                        "h4": "H4",
+                        "h5": "H5",
+                        "h6": "H6",
+                        "div": "div",
+                        "span": "span",
+                        "p": "p"
+                    },
+                    "condition": {
+                        "show_title": "yes"
+                    }
+                },
+                {
+                    "id": "show_description",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Description",
+                    "default": "",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "description_text",
+                    "type": "textarea",
+                    "responsive": false,
+                    "label": "Description",
+                    "default": "Show data proportions clearly using colorful segments that make percentage comparisons simple, engaging, and easy to understand.",
+                    "condition": {
+                        "show_description": "yes"
+                    }
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "pie_style",
+            "label": "Chart",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "pie_width",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Width",
+                    "default": {
+                        "unit": "%",
+                        "size": 50
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "conditions": {
+                        "relation": "or",
+                        "terms": [
+                            {
+                                "name": "show_title",
+                                "operator": "===",
+                                "value": "yes"
+                            },
+                            {
+                                "name": "show_description",
+                                "operator": "===",
+                                "value": "yes"
+                            }
+                        ]
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .piechart-wrapper": "width: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "spacing",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Spacing"
+                },
+                {
+                    "id": "rotation",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Rotation"
+                },
+                {
+                    "id": "border_radius",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Border Radius"
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "legend_style",
+            "label": "Legend",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "show_legend",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Legend",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "legend-typography-popover-toggle",
+                    "type": "popover_toggle",
+                    "responsive": false,
+                    "label": "Typhography",
+                    "return_value": "yes",
+                    "condition": {
+                        "show_legend": "yes"
+                    }
+                },
+                {
+                    "id": "legend_font_family",
+                    "type": "font",
+                    "responsive": false,
+                    "label": "Font Family",
+                    "default": "'Open Sans', sans-serif",
+                    "condition": {
+                        "show_legend": "yes"
+                    }
+                },
+                {
+                    "id": "legend_font_size",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Font Size",
+                    "condition": {
+                        "show_legend": "yes"
+                    }
+                },
+                {
+                    "id": "legend_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Font Color",
+                    "default": "#000000",
+                    "condition": {
+                        "show_legend": "yes"
+                    }
+                },
+                {
+                    "id": "legend_font_style",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Font Style",
+                    "default": "normal",
+                    "options": {
+                        "normal": "Normal",
+                        "italic": "Italic"
+                    },
+                    "condition": {
+                        "show_legend": "yes"
+                    }
+                },
+                {
+                    "id": "legend_font_weight",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Font Weight",
+                    "default": "400",
+                    "options": {
+                        "100": "100 (Thin)",
+                        "200": "200 (Extra Light)",
+                        "300": "300 (Light)",
+                        "400": "400 (Normal)",
+                        "500": "500 (Medium)",
+                        "600": "600 (Semi Bold)",
+                        "700": "700 (Bold)",
+                        "800": "800 (Extra Bold)",
+                        "900": "900 (Black)"
+                    },
+                    "condition": {
+                        "show_legend": "yes"
+                    }
+                },
+                {
+                    "id": "legend_position",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Position",
+                    "default": "top",
+                    "options": {
+                        "top": "Top",
+                        "left": "Left",
+                        "right": "Right",
+                        "bottom": "Bottom"
+                    },
+                    "condition": {
+                        "show_legend": "yes"
+                    }
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "text_description_style",
+            "label": "Title & Description",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "text_description_position",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Position",
+                    "default": "row",
+                    "options": {
+                        "column-reverse": "Top",
+                        "row-reverse": "Left",
+                        "row": "Right",
+                        "column": "Bottom"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-piechart-container": "flex-direction: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "text_description_vertical_position",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Vertical Position",
+                    "default": "center",
+                    "options": {
+                        "start": "Top",
+                        "center": "Center",
+                        "end": "Bottom"
+                    },
+                    "condition": {
+                        "text_description_position": [
+                            "row-reverse",
+                            "row"
+                        ]
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-piechart-container": "align-items: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "margin_text_description",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Margin",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-piechart-description-container": "margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "padding_text_description",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-piechart-description-container": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "radius_text_description",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-piechart-description-container": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "title_color_normal",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-piechart-title": "color: {{VALUE}};"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "title_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-piechart-description-container:hover .rkit-piechart-title": "color: {{VALUE}};"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "description_color_normal",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-piechart-description": "color: {{VALUE}};"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "description_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-piechart-description-container:hover .rkit-piechart-description": "color: {{VALUE}};"
+                    },
+                    "state_tab": "Hover"
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "text_wrapper_background",
+                    "group_type": "background",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-piechart-description-container",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "text_description_border",
+                    "group_type": "border",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-piechart-description-container"
+                },
+                {
+                    "name": "text_description_box_shadow",
+                    "group_type": "box-shadow",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-piechart-description-container"
+                },
+                {
+                    "name": "text_wrapper_background_hover",
+                    "group_type": "background",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-piechart-description-container:hover",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "text_description_border_hover",
+                    "group_type": "border",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-piechart-description-container:hover"
+                },
+                {
+                    "name": "text_description_box_shadow_hover",
+                    "group_type": "box-shadow",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-piechart-description-container:hover"
+                },
+                {
+                    "name": "title_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-piechart-title",
+                    "condition": {
+                        "show_title": "yes"
+                    }
+                },
+                {
+                    "name": "text_stroke_normal",
+                    "group_type": "text-stroke",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-piechart-title"
+                },
+                {
+                    "name": "text_shadow_normal",
+                    "group_type": "text-shadow",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-piechart-title"
+                },
+                {
+                    "name": "text_stroke_hover",
+                    "group_type": "text-stroke",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-piechart-description-container:hover .rkit-piechart-title"
+                },
+                {
+                    "name": "text_shadow_hover",
+                    "group_type": "text-shadow",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-piechart-description-container:hover .rkit-piechart-title"
+                },
+                {
+                    "name": "description_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-piechart-description",
+                    "condition": {
+                        "show_description": "yes"
+                    }
+                },
+                {
+                    "name": "description_stroke_normal",
+                    "group_type": "text-stroke",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-piechart-description"
+                },
+                {
+                    "name": "description_shadow_normal",
+                    "group_type": "text-shadow",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-piechart-description"
+                },
+                {
+                    "name": "description_stroke_hover",
+                    "group_type": "text-stroke",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-piechart-description-container:hover .rkit-piechart-description"
+                },
+                {
+                    "name": "description_shadow_hover",
+                    "group_type": "text-shadow",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-piechart-description-container:hover .rkit-piechart-description"
+                }
+            ]
+        }
+    ]
+}

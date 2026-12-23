@@ -1,0 +1,299 @@
+{
+    "widgetType": "rkit_image_gallery",
+    "title": "Image Gallery",
+    "class": "RTMKit\\Elements\\ImageGallery",
+    "source_file": "Inc/Elements/ImageGallery.php",
+    "rtm_category": "showcase",
+    "elementor_categories": [
+        "romethemekit_widgets"
+    ],
+    "keywords": [
+        "rometheme",
+        "image",
+        "box",
+        "image-box",
+        "mansonry",
+        " image gallery"
+    ],
+    "icon": "rkit-widget-icon rtmicon rtmicon-image-gallery",
+    "style_depends": [
+        "rtmkit-element-image_gallery",
+        "rtmkit-lib-glightbox.min"
+    ],
+    "script_depends": [
+        "rtmkit-element-image_gallery",
+        "rtmkit-lib-imagesloaded.pkgd.min",
+        "rtmkit-lib-glightbox.min"
+    ],
+    "docs_url": "https://support.rometheme.net/docs/romethemekit/widgets/how-to-use-ezd_ampersand-customize-image-gallery-masonry-widget/",
+    "stats": {
+        "sections": 3,
+        "controls": 17,
+        "group_controls": 2
+    },
+    "control_keys": [
+        "layout_option",
+        "img-aspect-ratio-ig",
+        "column",
+        "column_grid",
+        "lazy_load_ig",
+        "gallery",
+        "hover_animation_ig",
+        "lightbox",
+        "gallery_image_radius",
+        "spacebetween",
+        "lightbox_background",
+        "lightbox_ui_color",
+        "lightbox_ui_color_hover",
+        "lightbox_text_color",
+        "lightbox_navigation_icons_size",
+        "lightbox_toolbar_icons_size",
+        "lightbox_image_radius"
+    ],
+    "group_control_prefixes": {
+        "gallery_image_border": "border",
+        "ig_backgroud": "background"
+    },
+    "sections": [
+        {
+            "id": "content_section",
+            "label": "Layout",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "layout_option",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Layout",
+                    "default": "masonry",
+                    "options": {
+                        "masonry": "Masonry",
+                        "grid": "Grid"
+                    }
+                },
+                {
+                    "id": "img-aspect-ratio-ig",
+                    "type": "select",
+                    "responsive": true,
+                    "label": "Image Aspect Ratio",
+                    "default": "1/1",
+                    "options": {
+                        "1/1": "1 : 1",
+                        "3/2": "3 : 2",
+                        "2/3": "2 : 3",
+                        "5/4": "5 : 4",
+                        "4/5": "4 : 5",
+                        "16/9": "16 : 9",
+                        "9/16": "9 : 16"
+                    },
+                    "condition": {
+                        "layout_option": "grid"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .gallery_image, {{WRAPPER}} .gallery_image img": "aspect-ratio:{{VALUE}}"
+                    }
+                },
+                {
+                    "id": "column",
+                    "type": "number",
+                    "responsive": true,
+                    "label": "Column",
+                    "condition": {
+                        "layout_option": "masonry"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .masonry": "column-count: {{value}};"
+                    },
+                    "desktop_default": 3,
+                    "tablet_default": 3,
+                    "mobile_default": 1
+                },
+                {
+                    "id": "column_grid",
+                    "type": "number",
+                    "responsive": true,
+                    "label": "Column",
+                    "default": 3,
+                    "condition": {
+                        "layout_option": "grid"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .grid": "grid-template-columns: repeat({{VALUE}}, 1fr);"
+                    },
+                    "tablet_default": 3,
+                    "mobile_default": 1
+                },
+                {
+                    "id": "lazy_load_ig",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Lazy Load",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "gallery",
+                    "type": "gallery",
+                    "responsive": false,
+                    "label": "Add Images",
+                    "default": []
+                },
+                {
+                    "id": "hover_animation_ig",
+                    "type": "hover_animation",
+                    "responsive": false,
+                    "label": "Hover Image",
+                    "default": "grow"
+                },
+                {
+                    "id": "lightbox",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Lightbox",
+                    "default": "yes",
+                    "options": {
+                        "yes": "Yes",
+                        "no": "No"
+                    }
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "Container_style_section",
+            "label": "Container",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "gallery_image_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .brick": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "spacebetween",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": 20
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-gallery-masonry": "column-gap: {{SIZE}}{{UNIT}};",
+                        "{{WRAPPER}} .brick": "margin-bottom: {{SIZE}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "gallery_image_border",
+                    "group_type": "border",
+                    "selector": "{{WRAPPER}} .brick"
+                },
+                {
+                    "name": "ig_backgroud",
+                    "group_type": "background",
+                    "selector": "{{WRAPPER}} .rkit-gallery-masonry-container",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "lightbox_style_section",
+            "label": "Lightbox",
+            "tab": "style",
+            "condition": {
+                "lightbox": "yes"
+            },
+            "controls": [
+                {
+                    "id": "lightbox_background",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Background Color",
+                    "selectors": {
+                        "#elementor-lightbox-slideshow-rkit-gallery-{{ID}}": "background-color: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "lightbox_ui_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "UI Color",
+                    "selectors": {
+                        "#elementor-lightbox-slideshow-rkit-gallery-{{ID}}": "--lightbox-ui-color: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "lightbox_ui_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "UI Hover Color",
+                    "selectors": {
+                        "#elementor-lightbox-slideshow-rkit-gallery-{{ID}}": "--lightbox-ui-color-hover: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "lightbox_text_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Counter Color",
+                    "selectors": {
+                        "#elementor-lightbox-slideshow-rkit-gallery-{{ID}}": "--lightbox-text-color: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "lightbox_navigation_icons_size",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Navigation Icons Size",
+                    "size_units": [
+                        "px"
+                    ],
+                    "selectors": {
+                        "#elementor-lightbox-slideshow-rkit-gallery-{{ID}}": "--lightbox-navigation-icons-size: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "lightbox_toolbar_icons_size",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Toolbar Icons Size",
+                    "size_units": [
+                        "px"
+                    ],
+                    "selectors": {
+                        "#elementor-lightbox-slideshow-rkit-gallery-{{ID}}": "--lightbox-header-icons-size: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "lightbox_image_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Image Border Radius",
+                    "size_units": [
+                        "px",
+                        "%"
+                    ],
+                    "selectors": {
+                        "#elementor-lightbox-slideshow-rkit-gallery-{{ID}} .elementor-lightbox-image": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": []
+        }
+    ]
+}

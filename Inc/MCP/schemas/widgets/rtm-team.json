@@ -1,0 +1,1069 @@
+{
+    "widgetType": "rtm-team",
+    "title": "Team",
+    "class": "RTMKit\\Elements\\Team",
+    "source_file": "Inc/Elements/Team.php",
+    "rtm_category": "bussiness",
+    "elementor_categories": [
+        "romethemekit_widgets"
+    ],
+    "keywords": [
+        "rtm",
+        "team"
+    ],
+    "icon": "rkit-widget-icon rtmicon rtmicon-team",
+    "style_depends": [
+        "rtmkit-element-team"
+    ],
+    "script_depends": [],
+    "docs_url": "https://support.rometheme.net/docs/romethemekit/widgets/how-to-use-ezd_ampersand-customize-team-widget/",
+    "stats": {
+        "sections": 6,
+        "controls": 44,
+        "group_controls": 22
+    },
+    "control_keys": [
+        "select_style",
+        "pointer_effect",
+        "name_tag",
+        "member_name",
+        "member_position",
+        "member_description",
+        "member_image",
+        "social_media_item",
+        "pointer_size",
+        "box_padding",
+        "card_border_hover_color",
+        "overlay_opacity",
+        "card_border_radius",
+        "profile_image_ratio",
+        "image_hover_effect",
+        "profile_image_width",
+        "image_radius",
+        "content_align",
+        "content_padding",
+        "content_margin",
+        "name_spacing",
+        "role_spacing",
+        "description_spacing",
+        "name_color_normal",
+        "role_color_normal",
+        "description_color_normal",
+        "name_color_hover",
+        "role_color_hover",
+        "description_color_hover",
+        "content_border_hover_color",
+        "content_radius",
+        "icon_size",
+        "socmed_spacing",
+        "horizontal_social_align",
+        "social_media_position",
+        "socmed_color_select",
+        "social_media_bg",
+        "socmed_border_radius",
+        "socmed_padding",
+        "socmed_margin",
+        "social_color_normal",
+        "social_bg_normal",
+        "social_color_hover",
+        "social_bg_hover"
+    ],
+    "group_control_prefixes": {
+        "thumbnail": "image-size",
+        "background_normal": "background",
+        "card_border": "border",
+        "box_shadow_normal": "box-shadow",
+        "pointer_background_normal": "background",
+        "background_hover": "background",
+        "box_shadow_hover": "box-shadow",
+        "background_overlay": "background",
+        "pointer_background_hover": "background",
+        "image_border": "border",
+        "name_typography": "typography",
+        "role_typography": "typography",
+        "description_typography": "typography",
+        "content_background_normal": "background",
+        "content_border": "border",
+        "content_background_hover": "background",
+        "social_text_shadow_normal": "text-shadow",
+        "social_border_normal": "border",
+        "social_shadow_normal": "box-shadow",
+        "social_text_shadow_hover": "text-shadow",
+        "social_border_hover": "border",
+        "social_shadow_hover": "box-shadow"
+    },
+    "sections": [
+        {
+            "id": "member_content_section",
+            "label": "Member Content",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "select_style",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Style",
+                    "default": "default",
+                    "options": {
+                        "default": "Default",
+                        "social_on_hover": "Social on Hover",
+                        "overlay": "Overlay",
+                        "centered": "Centered"
+                    }
+                },
+                {
+                    "id": "pointer_effect",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Pointer Effect",
+                    "default": "",
+                    "return_value": "pointer"
+                },
+                {
+                    "id": "name_tag",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "HTML Tag",
+                    "default": "h4",
+                    "options": {
+                        "h1": "H1",
+                        "h2": "H2",
+                        "h3": "H3",
+                        "h4": "H4",
+                        "h5": "H5",
+                        "h6": "H6"
+                    }
+                },
+                {
+                    "id": "member_name",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Member Name",
+                    "default": "Jon Doe"
+                },
+                {
+                    "id": "member_position",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Job Title",
+                    "default": "Developer"
+                },
+                {
+                    "id": "member_description",
+                    "type": "textarea",
+                    "responsive": false,
+                    "label": "Description",
+                    "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+                },
+                {
+                    "id": "member_image",
+                    "type": "media",
+                    "responsive": false,
+                    "label": "Choose Member    Image",
+                    "default": {
+                        "url": "ELEMENTOR_PLACEHOLDER_IMAGE"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "thumbnail",
+                    "group_type": "image-size",
+                    "exclude": [
+                        "custom"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "social_content",
+            "label": "Social Media",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "social_media_item",
+                    "type": "repeater",
+                    "responsive": false,
+                    "label": "Add Social Media",
+                    "default": [
+                        {
+                            "social_select": "Facebook",
+                            "social_icon": {
+                                "value": "fab fa-facebook-f",
+                                "library": "fa-brands"
+                            },
+                            "social_link": {
+                                "url": "https://facebook.com"
+                            }
+                        },
+                        {
+                            "social_select": "Twitter",
+                            "social_icon": {
+                                "value": "fab fa-x-twitter",
+                                "library": "fa-brands"
+                            },
+                            "social_link": {
+                                "url": "https://twitter.com"
+                            }
+                        },
+                        {
+                            "social_select": "Instagram",
+                            "social_icon": {
+                                "value": "fab fa-instagram",
+                                "library": "fa-brands"
+                            },
+                            "social_link": {
+                                "url": "https://instagram.com"
+                            }
+                        }
+                    ],
+                    "fields": [
+                        {
+                            "id": "social_select",
+                            "type": "select",
+                            "responsive": false,
+                            "label": "Platform",
+                            "default": "Whatsapp",
+                            "options": {
+                                "Facebook": "Facebook",
+                                "Twitter": "X - Twitter",
+                                "Instagram": "Instagram",
+                                "Tiktok": "Tiktok",
+                                "Youtube": "Youtube",
+                                "Github": "Github",
+                                "Dribbble": "Dribbble",
+                                "Behance": "Behance",
+                                "Pinterest": "Pinterest",
+                                "Linkedin": "Linkedin",
+                                "Quora": "Quora",
+                                "Reddit": "Reddit",
+                                "Telegram": "Telegram",
+                                "Viber": "Viber",
+                                "Whatsapp": "Whatsapp",
+                                "Line": "Line"
+                            }
+                        },
+                        {
+                            "id": "social_icon",
+                            "type": "icons",
+                            "responsive": false,
+                            "label": "Icon",
+                            "default": {
+                                "value": "fab fa-whatsapp",
+                                "library": "fa-brands"
+                            }
+                        },
+                        {
+                            "id": "social_link",
+                            "type": "url",
+                            "responsive": false,
+                            "label": "Link",
+                            "options": [
+                                "url"
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "wrapper_style",
+            "label": "Wrapper",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "pointer_size",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Pointer Size",
+                    "size_units": [
+                        "px",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "pointer_effect": "pointer"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team-card.pointer": "--pointer-size: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "box_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "select_style!": "overlay"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team-card": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "card_border_hover_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Border Color",
+                    "condition": {
+                        "card_border_border!": ""
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team-card:hover": "border-color: {{VALUE}};"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "overlay_opacity",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Opacity",
+                    "condition": {
+                        "select_style": "overlay"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team__overlay .rkit-team__detail::after": "opacity: {{SIZE}};"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "card_border_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team-card": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "background_normal",
+                    "group_type": "background",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-team-card",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ],
+                    "condition": {
+                        "select_style!": "overlay"
+                    }
+                },
+                {
+                    "name": "card_border",
+                    "group_type": "border",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-team-card"
+                },
+                {
+                    "name": "box_shadow_normal",
+                    "group_type": "box-shadow",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-team-card"
+                },
+                {
+                    "name": "pointer_background_normal",
+                    "group_type": "background",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-team-card.pointer::before",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ],
+                    "condition": {
+                        "pointer_effect": "pointer"
+                    },
+                    "fields_options_keys": [
+                        "color",
+                        "background"
+                    ]
+                },
+                {
+                    "name": "background_hover",
+                    "group_type": "background",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-team-card:hover",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ],
+                    "condition": {
+                        "select_style!": "overlay"
+                    }
+                },
+                {
+                    "name": "box_shadow_hover",
+                    "group_type": "box-shadow",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-team-card:hover"
+                },
+                {
+                    "name": "background_overlay",
+                    "group_type": "background",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-team__overlay .rkit-team__detail::after",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ],
+                    "condition": {
+                        "select_style": "overlay"
+                    }
+                },
+                {
+                    "name": "pointer_background_hover",
+                    "group_type": "background",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-team-card.pointer::after",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ],
+                    "condition": {
+                        "pointer_effect": "pointer"
+                    },
+                    "fields_options_keys": [
+                        "color",
+                        "background"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "image_style",
+            "label": "Member Image",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "profile_image_ratio",
+                    "type": "select",
+                    "responsive": true,
+                    "label": "Member Image Ratio",
+                    "default": "auto",
+                    "options": {
+                        "auto": "Auto",
+                        "1/1": "1/1",
+                        "3/2": "3/2",
+                        "5/4": "5/4",
+                        "16/9": "16/9",
+                        "9/16": "9/16",
+                        "4/5": "4/5",
+                        "2/3": "2/3"
+                    },
+                    "condition": {
+                        "select_style!": "centered"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team__img img": "aspect-ratio:{{VALUE}}"
+                    }
+                },
+                {
+                    "id": "image_hover_effect",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Hover Effect",
+                    "default": "zoom-in",
+                    "options": {
+                        "": "None",
+                        "zoom-in": "Zoom In",
+                        "zoom-out": "Zoom Out",
+                        "move-left": "Move Left",
+                        "move-right": "Move Right",
+                        "move-up": "Move Up",
+                        "move-down": "Move Down"
+                    }
+                },
+                {
+                    "id": "profile_image_width",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Image Width",
+                    "default": {
+                        "unit": "%",
+                        "size": 50
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "select_style": "centered"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team__centered .rkit-team__img": "width: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "image_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team__img": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "image_border",
+                    "group_type": "border",
+                    "selector": "{{WRAPPER}} .rkit-team__img"
+                }
+            ]
+        },
+        {
+            "id": "content_style",
+            "label": "Content",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "content_align",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "default": "center",
+                    "options": {
+                        "start": "Left",
+                        "center": "Center",
+                        "end": "Right"
+                    },
+                    "condition": {
+                        "select_style!": "centered"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team__detail": "text-align: {{VALUE}}; align-items:{{VALUE}}",
+                        "{{WRAPPER}} .rkit-team__social": "justify-content:{{VALUE}}"
+                    }
+                },
+                {
+                    "id": "content_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team__detail": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "content_margin",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Margin",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "select_style!": "overlay"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team__detail": "margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "name_spacing",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Spacing",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team__name": "margin-bottom: {{SIZE}}{{UNIT}};"
+                    },
+                    "state_tab": "Name"
+                },
+                {
+                    "id": "role_spacing",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Spacing",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team__role": "margin-bottom: {{SIZE}}{{UNIT}};"
+                    },
+                    "state_tab": "Job Title"
+                },
+                {
+                    "id": "description_spacing",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Spacing",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "member_description!": ""
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team__description": "margin-bottom: {{SIZE}}{{UNIT}};"
+                    },
+                    "state_tab": "Description"
+                },
+                {
+                    "id": "name_color_normal",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Name Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team__name": "color:{{VALUE}}"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "role_color_normal",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Member Position Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team__role": "color:{{VALUE}}"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "description_color_normal",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Description Color",
+                    "condition": {
+                        "member_description!": ""
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team__description": "color:{{VALUE}}"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "name_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Name Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team-card:hover .rkit-team__name": "color:{{VALUE}}"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "role_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Member Position Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team-card:hover .rkit-team__role": "color:{{VALUE}}"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "description_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Description Color",
+                    "condition": {
+                        "member_description!": ""
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team-card:hover .rkit-team__description": "color:{{VALUE}}"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "content_border_hover_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Border Color",
+                    "condition": {
+                        "content_border_border!": "",
+                        "select_style!": "overlay"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team-card:hover .rkit-team__detail": "border-color: {{VALUE}};"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "content_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "select_style!": "overlay"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team__detail": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "name_typography",
+                    "group_type": "typography",
+                    "state_tab": "Name",
+                    "selector": "{{WRAPPER}} .rkit-team__name"
+                },
+                {
+                    "name": "role_typography",
+                    "group_type": "typography",
+                    "state_tab": "Job Title",
+                    "selector": "{{WRAPPER}} .rkit-team__role"
+                },
+                {
+                    "name": "description_typography",
+                    "group_type": "typography",
+                    "state_tab": "Description",
+                    "selector": "{{WRAPPER}} .rkit-team__description",
+                    "condition": {
+                        "member_description!": ""
+                    }
+                },
+                {
+                    "name": "content_background_normal",
+                    "group_type": "background",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-team__detail",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ],
+                    "condition": {
+                        "select_style!": "overlay"
+                    }
+                },
+                {
+                    "name": "content_border",
+                    "group_type": "border",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-team__detail"
+                },
+                {
+                    "name": "content_background_hover",
+                    "group_type": "background",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-team-card:hover .rkit-team__detail",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ],
+                    "condition": {
+                        "select_style!": "overlay"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "social_media_style",
+            "label": "Social Media",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "icon_size",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Icon Size",
+                    "default": {
+                        "size": 18,
+                        "unit": "px"
+                    },
+                    "size_units": [
+                        "px",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team__social_icon": "font-size: {{SIZE}}{{UNIT}}; width:{{SIZE}}{{UNIT}};height:{{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "socmed_spacing",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Spacing",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team__social": "gap: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "horizontal_social_align",
+                    "type": "choose",
+                    "responsive": false,
+                    "label": "Social Alignment",
+                    "default": "center",
+                    "options": {
+                        "left": "Left",
+                        "center": "Center",
+                        "right": "Right"
+                    },
+                    "condition": {
+                        "select_style": "social_on_hover",
+                        "social_media_position": [
+                            "top",
+                            "bottom"
+                        ]
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team__social": "justify-content: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "social_media_position",
+                    "type": "choose",
+                    "responsive": false,
+                    "label": "Social Media Position",
+                    "default": "left",
+                    "options": {
+                        "left": "Left",
+                        "right": "Right",
+                        "top": "Top",
+                        "bottom": "Bottom"
+                    },
+                    "condition": {
+                        "select_style": "social_on_hover"
+                    }
+                },
+                {
+                    "id": "socmed_color_select",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Social Media Color",
+                    "default": "official",
+                    "options": {
+                        "official": "Official",
+                        "custom": "Custom"
+                    }
+                },
+                {
+                    "id": "social_media_bg",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Background Color",
+                    "condition": {
+                        "select_style": "social_on_hover",
+                        "social_media_position": [
+                            "top",
+                            "bottom"
+                        ]
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team__social": "background-color:{{VALUE}}"
+                    }
+                },
+                {
+                    "id": "socmed_border_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team__social_item": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "socmed_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team__social_item": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "socmed_margin",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Margin",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team__social": "margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "social_color_normal",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "condition": {
+                        "socmed_color_select": "custom"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team__social_icon": "color:{{VALUE}} ; fill:{{VALUE}}"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "social_bg_normal",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Background Color",
+                    "condition": {
+                        "socmed_color_select": "custom"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team__social_item": "background-color:{{VALUE}}"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "social_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "condition": {
+                        "socmed_color_select": "custom"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team__social_item:hover .rkit-team__social_icon": "color:{{VALUE}} ; fill:{{VALUE}}"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "social_bg_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Background Color",
+                    "condition": {
+                        "socmed_color_select": "custom"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-team__social_item:hover": "background-color:{{VALUE}}"
+                    },
+                    "state_tab": "Hover"
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "social_text_shadow_normal",
+                    "group_type": "text-shadow",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-team__social_item",
+                    "condition": {
+                        "socmed_color_select": "custom"
+                    }
+                },
+                {
+                    "name": "social_border_normal",
+                    "group_type": "border",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-team__social_item",
+                    "condition": {
+                        "socmed_color_select": "custom"
+                    }
+                },
+                {
+                    "name": "social_shadow_normal",
+                    "group_type": "box-shadow",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-team__social_item",
+                    "condition": {
+                        "socmed_color_select": "custom"
+                    }
+                },
+                {
+                    "name": "social_text_shadow_hover",
+                    "group_type": "text-shadow",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-team__social_item:hover",
+                    "condition": {
+                        "socmed_color_select": "custom"
+                    }
+                },
+                {
+                    "name": "social_border_hover",
+                    "group_type": "border",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-team__social_item:hover",
+                    "condition": {
+                        "socmed_color_select": "custom"
+                    }
+                },
+                {
+                    "name": "social_shadow_hover",
+                    "group_type": "box-shadow",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-team__social_item:hover",
+                    "condition": {
+                        "socmed_color_select": "custom"
+                    }
+                }
+            ]
+        }
+    ]
+}

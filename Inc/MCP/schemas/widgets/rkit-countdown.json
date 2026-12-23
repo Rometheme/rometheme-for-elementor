@@ -1,0 +1,751 @@
+{
+    "widgetType": "rkit-countdown",
+    "title": "Countdown",
+    "class": "RTMKit\\Elements\\Countdown",
+    "source_file": "Inc/Elements/Countdown.php",
+    "rtm_category": "marketing",
+    "elementor_categories": [
+        "romethemekit_widgets"
+    ],
+    "keywords": [
+        "countdown",
+        "time",
+        "rometheme"
+    ],
+    "icon": "rkit-widget-icon rtmicon rtmicon-countdown",
+    "style_depends": [
+        "rtmkit-element-countdown"
+    ],
+    "script_depends": [
+        "rtmkit-element-countdown"
+    ],
+    "docs_url": "https://support.rometheme.net/docs/romethemekit/widgets/how-to-use-ezd_ampersand-customize-countdown-widget/",
+    "stats": {
+        "sections": 8,
+        "controls": 42,
+        "group_controls": 10
+    },
+    "control_keys": [
+        "countdown_style",
+        "show_title",
+        "show_separator",
+        "title",
+        "html_tag_1",
+        "date",
+        "show_days",
+        "show_hours",
+        "show_minutes",
+        "show_seconds",
+        "show_label",
+        "label_position",
+        "label_days",
+        "label_hours",
+        "label_minutes",
+        "label_seconds",
+        "expired_title",
+        "html_tag_2",
+        "expired_deskripsion",
+        "title_align",
+        "title_color",
+        "item_padding_title",
+        "item_margin_title",
+        "text_color",
+        "background_time_flip",
+        "item_width",
+        "item_gap",
+        "item_border_radius",
+        "item_padding",
+        "separator_align",
+        "separator_size",
+        "separator_color",
+        "separator_margin",
+        "label_margin",
+        "label_color",
+        "exp_title_align",
+        "title_expired_color",
+        "expired_title_padding",
+        "exp_subs_align",
+        "descrip_expired_color",
+        "expired_description_padding",
+        "expired_background_color"
+    ],
+    "group_control_prefixes": {
+        "background_section": "background",
+        "title_typography": "typography",
+        "time_expired_typography": "typography",
+        "time_text_stroke": "text-stroke",
+        "background_time": "background",
+        "section_border": "border",
+        "flip_clock_card_border": "border",
+        "label_typography": "typography",
+        "expired_typography": "typography",
+        "des_expired_typography": "typography"
+    },
+    "sections": [
+        {
+            "id": "content_section",
+            "label": "Content",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "countdown_style",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Style Mode",
+                    "default": "classic",
+                    "options": {
+                        "classic": "Classic",
+                        "flip": "Flip"
+                    }
+                },
+                {
+                    "id": "show_title",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Title",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "show_separator",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Separator",
+                    "default": "-separator",
+                    "return_value": "-separator",
+                    "prefix_class": "rkit-countdown"
+                },
+                {
+                    "id": "title",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Title",
+                    "default": "Countdown Timer",
+                    "condition": {
+                        "show_title": "yes"
+                    }
+                },
+                {
+                    "id": "html_tag_1",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "HTML Tag",
+                    "default": "h1",
+                    "options": {
+                        "h1": "H1",
+                        "h2": "H2",
+                        "h3": "H3",
+                        "h4": "H4",
+                        "h5": "H5",
+                        "h6": "H6"
+                    }
+                },
+                {
+                    "id": "date",
+                    "type": "date_time",
+                    "responsive": false,
+                    "label": "Date due",
+                    "default": "2027-01-10 08:55:26"
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "time_section",
+            "label": "Time Control",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "show_days",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Days",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "show_hours",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Hours",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "show_minutes",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Minutes",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "show_seconds",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Seconds",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "show_label",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Label",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "label_position",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Label Potition",
+                    "default": "column",
+                    "options": {
+                        "row": "Center",
+                        "column-reverse": "Top",
+                        "column": "Bottom"
+                    },
+                    "condition": {
+                        "show_label": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .countdown-section, {{WRAPPER}} .flip-clock__piece": "flex-direction: {{VALUE}}"
+                    }
+                },
+                {
+                    "id": "label_days",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Days",
+                    "default": "Days",
+                    "condition": {
+                        "show_days": "yes",
+                        "show_label": "yes"
+                    }
+                },
+                {
+                    "id": "label_hours",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Hours",
+                    "default": "Hours",
+                    "condition": {
+                        "show_hours": "yes",
+                        "show_label": "yes"
+                    }
+                },
+                {
+                    "id": "label_minutes",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Minutes",
+                    "default": "Minutes",
+                    "condition": {
+                        "show_minutes": "yes",
+                        "show_label": "yes"
+                    }
+                },
+                {
+                    "id": "label_seconds",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Seconds",
+                    "default": "Seconds",
+                    "condition": {
+                        "show_seconds": "yes",
+                        "show_label": "yes"
+                    }
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "expired_time_section",
+            "label": "Expired Action",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "expired_title",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Title",
+                    "default": "FINISH!"
+                },
+                {
+                    "id": "html_tag_2",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "HTML Tag",
+                    "default": "h1",
+                    "options": {
+                        "h1": "H1",
+                        "h2": "H2",
+                        "h3": "H3",
+                        "h4": "H4",
+                        "h5": "H5",
+                        "h6": "H6"
+                    }
+                },
+                {
+                    "id": "expired_deskripsion",
+                    "type": "textarea",
+                    "responsive": false,
+                    "label": "Description",
+                    "default": "Description"
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "style_section_time_back",
+            "label": "Box",
+            "tab": "style",
+            "controls": [],
+            "group_controls": [
+                {
+                    "name": "background_section",
+                    "group_type": "background",
+                    "selector": "{{WRAPPER}} .rkit-countdown-widget",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "style_section",
+            "label": "Title Style",
+            "tab": "style",
+            "condition": {
+                "show_title": "yes"
+            },
+            "controls": [
+                {
+                    "id": "title_align",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "default": "center",
+                    "options": {
+                        "left": "Left",
+                        "center": "Center",
+                        "right": "Right"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .countdown-title-wrapper": "text-align: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "title_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "  {{WRAPPER}} .countdown-title": "color: {{VALUE}}"
+                    }
+                },
+                {
+                    "id": "item_padding_title",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .countdown-title-wrapper": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "item_margin_title",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Margin",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .countdown-title-wrapper": "margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "title_typography",
+                    "group_type": "typography",
+                    "selector": "   {{WRAPPER}} .countdown-title"
+                }
+            ]
+        },
+        {
+            "id": "style_section_time",
+            "label": "Time Style",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "text_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .countdown-days, {{WRAPPER}} .countdown-hours, {{WRAPPER}} .countdown-minutes, {{WRAPPER}} .countdown-seconds, {{WRAPPER}} .flip-clock__card.card": "color: {{VALUE}}; --card-bottom-b-color: {{VALUE}}"
+                    }
+                },
+                {
+                    "id": "background_time_flip",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Background Color",
+                    "condition": {
+                        "countdown_style": "flip"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .flip-clock__card .card__top, {{WRAPPER}} .flip-clock__card .card__bottom, {{WRAPPER}} .flip-clock__card .card__back::before, {{WRAPPER}} .flip-clock__card .card__back::after": "background-color: {{VALUE}}"
+                    }
+                },
+                {
+                    "id": "item_width",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Width",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .countdown-section, {{WRAPPER}} .countdown-section-row": "width: {{SIZE}}{{UNIT}};",
+                        "{{WRAPPER}} .card__top, {{WRAPPER}} .card__bottom, {{WRAPPER}} .card__back::before, {{WRAPPER}} .card__back::after": "width: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "item_gap",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Spacing",
+                    "selectors": {
+                        "{{WRAPPER}} .countdown_contain, {{WRAPPER}} .countdown-section-container": "gap: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "item_border_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .countdown-section, {{WRAPPER}} .countdown-section-row": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};",
+                        "{{WRAPPER}} .flip-clock__card.card": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "item_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "countdown_style": "classic"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .countdown-section, {{WRAPPER}} .countdown-section-row": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "separator_align",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "default": "center",
+                    "options": {
+                        "flex-start": "Top",
+                        "center": "Center",
+                        "flex-end": "Bottom"
+                    },
+                    "condition": {
+                        "show_separator": "-separator",
+                        "countdown_style": "classic"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}}.rkit-countdown-separator .countdown_contain .countdown-section-container:not(:first-child)::before": "align-items: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "separator_size",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Size",
+                    "size_units": [
+                        "px",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "show_separator": "-separator",
+                        "countdown_style": "classic"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}}.rkit-countdown-separator .countdown_contain .countdown-section-container:not(:first-child)::before": "font-size: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "separator_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "condition": {
+                        "show_separator": "-separator",
+                        "countdown_style": "classic"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}}.rkit-countdown-separator .countdown_contain .countdown-section-container:not(:first-child)::before": "color:{{VALUE}}"
+                    }
+                },
+                {
+                    "id": "separator_margin",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Margin",
+                    "size_units": [
+                        "px",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "show_separator": "-separator",
+                        "countdown_style": "classic"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}}.rkit-countdown-separator .countdown_contain .countdown-section-container:not(:first-child)::before": "margin:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "time_expired_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .time_sett , .rkit-countdown-separator .countdown_contain .countdown-section-container:not(:first-child)::before, {{WRAPPER}} .flip-clock__card.card , {{WRAPPER}} .flip-clock__card.card .card__top , {{WRAPPER}} .flip-clock__card.card .card__bottom , {{WRAPPER}} .flip-clock__card.card .card__back"
+                },
+                {
+                    "name": "time_text_stroke",
+                    "group_type": "text-stroke",
+                    "selector": "{{WRAPPER}} .time_sett , .rkit-countdown-separator .countdown_contain .countdown-section-container:not(:first-child)::before, {{WRAPPER}} .flip-clock__card.card"
+                },
+                {
+                    "name": "background_time",
+                    "group_type": "background",
+                    "selector": "{{WRAPPER}} .countdown-section",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ],
+                    "condition": {
+                        "countdown_style": "classic"
+                    }
+                },
+                {
+                    "name": "section_border",
+                    "group_type": "border",
+                    "selector": "{{WRAPPER}} .countdown-section, {{WRAPPER}} .countdown-section-row",
+                    "condition": {
+                        "countdown_style": "classic"
+                    }
+                },
+                {
+                    "name": "flip_clock_card_border",
+                    "group_type": "border",
+                    "selector": "{{WRAPPER}} .flip-clock__card.card"
+                }
+            ]
+        },
+        {
+            "id": "style_section_2",
+            "label": "Label Style",
+            "tab": "style",
+            "condition": {
+                "show_label": "yes"
+            },
+            "controls": [
+                {
+                    "id": "label_margin",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": 0
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .countdown-section, {{WRAPPER}} .flip-clock__piece": "gap: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "label_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "default": "#00CEA6",
+                    "selectors": {
+                        "{{WRAPPER}} .countdown-label": "color: {{VALUE}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "label_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .countdown-label"
+                }
+            ]
+        },
+        {
+            "id": "style_section_expired_time",
+            "label": "Expired Style",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "exp_title_align",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "default": "center",
+                    "options": {
+                        "left": "Left",
+                        "center": "Center",
+                        "right": "Right"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .expired-title": "text-align: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "title_expired_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .expired-title ": "color: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "expired_title_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "default": {
+                        "top": 15,
+                        "right": 0,
+                        "bottom": 0,
+                        "left": 3,
+                        "unit": "px",
+                        "isLinked": false
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .expired-title": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "exp_subs_align",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "default": "center",
+                    "options": {
+                        "left": "Left",
+                        "center": "Center",
+                        "right": "Right"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .expired-description": "text-align: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "descrip_expired_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .expired-description ": "color: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "expired_description_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "default": {
+                        "top": 15,
+                        "right": 0,
+                        "bottom": 0,
+                        "left": 3,
+                        "unit": "px",
+                        "isLinked": false
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .expired-description": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "expired_background_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Background Color",
+                    "selectors": {
+                        "{{WRAPPER}} .expired-time-section": "background-color: {{VALUE}}"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "expired_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .expired-title  "
+                },
+                {
+                    "name": "des_expired_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .expired-description  "
+                }
+            ]
+        }
+    ]
+}

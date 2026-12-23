@@ -1,0 +1,1213 @@
+{
+    "widgetType": "rtm-post-comment",
+    "title": "Post Comment",
+    "class": "RTMKit\\Elements\\SinglePost\\PostComment",
+    "source_file": "Inc/Elements/SinglePost/PostComment.php",
+    "rtm_category": "single_post",
+    "elementor_categories": [
+        "romethemekit_single_post"
+    ],
+    "keywords": [
+        "rtm",
+        "comment",
+        "post comment"
+    ],
+    "icon": "rkit-widget-icon rtmicon rtmicon-post-comment",
+    "style_depends": [
+        "rtmkit-sp-rtm-post-comment-css"
+    ],
+    "script_depends": [],
+    "docs_url": "https://support.rometheme.net/docs/romethemekit/widgets/",
+    "stats": {
+        "sections": 8,
+        "controls": 66,
+        "group_controls": 34
+    },
+    "control_keys": [
+        "show_comment",
+        "title_text",
+        "comment_notes",
+        "show_label",
+        "height_comment",
+        "comment_label",
+        "comment_placeholder",
+        "show_submit_icon",
+        "submit_icon",
+        "submit_icon_position",
+        "submit_text",
+        "author_label",
+        "author_placeholder",
+        "email_label",
+        "email_placeholder",
+        "website_label",
+        "website_placeholder",
+        "title_color",
+        "comment_note_color",
+        "comment_item_bg_color",
+        "comment_item_padding",
+        "comment_item_border_radius",
+        "avatar_size",
+        "avatar_border_radius",
+        "avatar_margin",
+        "avatar_border_color",
+        "avatar_border_color_hover",
+        "username_color",
+        "username_color_hover",
+        "meta_color",
+        "meta_color_hover",
+        "message_color",
+        "message_color_hover",
+        "reply_alignment",
+        "padding_reply_button",
+        "reply_color",
+        "reply_bg_color",
+        "reply_border_color",
+        "reply_color_hover",
+        "reply_bg_color_hover",
+        "reply_border_color_hover",
+        "required_color",
+        "required_gap",
+        "label_color",
+        "label_margin",
+        "input_radius",
+        "comment_margin",
+        "spacing_other_input",
+        "input_radius_other_field",
+        "input_color_normal",
+        "input_color_focus",
+        "input_placeholder_color",
+        "gdpr_margin",
+        "icon_size_submit_button",
+        "gap_icon_submit_button",
+        "padding_bg_icon",
+        "border_radius_bg_icon",
+        "submit_align",
+        "submit_radius",
+        "submit_padding",
+        "icon_color_submit_button_normal",
+        "submit_color_normal",
+        "border_submit_normal_color",
+        "icon_color_submit_button_hover",
+        "submit_color_hover",
+        "border_submit_hover_color"
+    ],
+    "group_control_prefixes": {
+        "title_typography": "typography",
+        "title_shadow": "text-shadow",
+        "text_stroke": "text-stroke",
+        "comment_note_typography": "typography",
+        "comment_note_shadow": "text-shadow",
+        "comment_note_stroke": "text-stroke",
+        "comment_item_border": "border",
+        "avatar_border": "border",
+        "avatar_box_shadow": "box-shadow",
+        "avatar_box_shadow_hover": "box-shadow",
+        "username_typography": "typography",
+        "meta_typography": "typography",
+        "message_typography": "typography",
+        "reply_typography": "typography",
+        "required_typography": "typography",
+        "label_typography": "typography",
+        "label_shadow": "text-shadow",
+        "label_stroke": "text-stroke",
+        "input_typography": "typography",
+        "input_background_normal": "background",
+        "border_input_normal": "border",
+        "input_box_shadow_normal": "box-shadow",
+        "input_background_focus": "background",
+        "border_input_focus": "border",
+        "input_box_shadow_focus": "box-shadow",
+        "input_typography_gdpr": "typography",
+        "submit_typography": "typography",
+        "border_submit_normal": "border",
+        "icon_bgcolor_submit_button_normal": "background",
+        "background_submit_normal": "background",
+        "box_shadow_submit_normal": "box-shadow",
+        "icon_bgcolor_submit_button_hover": "background",
+        "background_submit_hover": "background",
+        "box_shadow_submit_hover": "box-shadow"
+    },
+    "sections": [
+        {
+            "id": "content_section",
+            "label": "Post Comment",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "show_comment",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Comment",
+                    "default": "",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "title_text",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Title",
+                    "default": "Leave Comment"
+                },
+                {
+                    "id": "comment_notes",
+                    "type": "textarea",
+                    "responsive": false,
+                    "label": "Comment Notes",
+                    "default": "Your email address will not be published. Required fields are marked *."
+                },
+                {
+                    "id": "show_label",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Label",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "height_comment",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Height",
+                    "default": {
+                        "size": 200,
+                        "unit": "px"
+                    },
+                    "size_units": [
+                        "px",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}}  .rkit-post-comment textarea": "height: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "comment_label",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Label",
+                    "default": "Comment",
+                    "condition": {
+                        "show_label": "yes"
+                    }
+                },
+                {
+                    "id": "comment_placeholder",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Placeholder"
+                },
+                {
+                    "id": "show_submit_icon",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Add Icon ?",
+                    "default": "",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "submit_icon",
+                    "type": "icons",
+                    "responsive": false,
+                    "label": "Icon",
+                    "condition": {
+                        "show_submit_icon": "yes"
+                    }
+                },
+                {
+                    "id": "submit_icon_position",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Icon Position",
+                    "default": "row",
+                    "options": {
+                        "row": "Before Text",
+                        "row-reverse": "After Text"
+                    },
+                    "condition": {
+                        "show_submit_icon": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-post-comment .rkit-post-comment__submit": "flex-direction : {{VALUE}}"
+                    }
+                },
+                {
+                    "id": "submit_text",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Submit Text",
+                    "default": "Post Comment"
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "other_field",
+            "label": "Other Fields",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "author_label",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Label",
+                    "default": "Name"
+                },
+                {
+                    "id": "author_placeholder",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Placheholder"
+                },
+                {
+                    "id": "email_label",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Label",
+                    "default": "Email"
+                },
+                {
+                    "id": "email_placeholder",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Placheholder"
+                },
+                {
+                    "id": "website_label",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Label",
+                    "default": "Website"
+                },
+                {
+                    "id": "website_placeholder",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Placheholder"
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "style_section",
+            "label": "Post Comment",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "title_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .comment-reply-title": "color:{{VALUE}}"
+                    }
+                },
+                {
+                    "id": "comment_note_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .comment-notes , .logged-in-as": "color:{{VALUE}}"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "title_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .comment-reply-title"
+                },
+                {
+                    "name": "title_shadow",
+                    "group_type": "text-shadow",
+                    "selector": "{{WRAPPER}} .comment-reply-title"
+                },
+                {
+                    "name": "text_stroke",
+                    "group_type": "text-stroke",
+                    "selector": "{{WRAPPER}} .comment-reply-title"
+                },
+                {
+                    "name": "comment_note_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .comment-notes , .logged-in-as"
+                },
+                {
+                    "name": "comment_note_shadow",
+                    "group_type": "text-shadow",
+                    "selector": "{{WRAPPER}} .comment-notes , .logged-in-as"
+                },
+                {
+                    "name": "comment_note_stroke",
+                    "group_type": "text-stroke",
+                    "selector": "{{WRAPPER}} .comment-notes , .logged-in-as"
+                }
+            ]
+        },
+        {
+            "id": "comment_list_style",
+            "label": "Comment List",
+            "tab": "style",
+            "condition": {
+                "show_comment": "yes"
+            },
+            "controls": [
+                {
+                    "id": "comment_item_bg_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Background Color",
+                    "selectors": {
+                        "{{WRAPPER}} .comment-body": "background-color: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "comment_item_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} #comments.comments-area .rkit-post-comment .comment-body": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "comment_item_border_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-post-comment .comment-body": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "avatar_size",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Image Size",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} #comments.comments-area .rkit-post-comment .comment-author img.avatar": "width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "avatar_border_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} #comments.comments-area .rkit-post-comment .comment-author img.avatar": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "avatar_margin",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Margin",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} #comments.comments-area .rkit-post-comment .comment-author img.avatar": "margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "avatar_border_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Border Color",
+                    "selectors": {
+                        "{{WRAPPER}} #comments.comments-area .rkit-post-comment .comment-author img.avatar": "border-color: {{VALUE}};"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "avatar_border_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Border Color",
+                    "selectors": {
+                        "{{WRAPPER}} #comments.comments-area .rkit-post-comment .comment-author img.avatar:hover": "border-color: {{VALUE}};"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "username_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} #comments.comments-area .rkit-post-comment .comment-author .fn": "color: {{VALUE}};"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "username_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} #comments.comments-area .rkit-post-comment .comment-author .fn:hover": "color: {{VALUE}};"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "meta_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} #comments.comments-area .rkit-post-comment .comment-metadata a": "color: {{VALUE}};",
+                        "{{WRAPPER}} #comments.comments-area .rkit-post-comment .comment-metadata time": "color: {{VALUE}};"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "meta_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} #comments.comments-area .rkit-post-comment .comment-metadata a:hover": "color: {{VALUE}};",
+                        "{{WRAPPER}} #comments.comments-area .rkit-post-comment .comment-metadata time:hover": "color: {{VALUE}};"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "message_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} #comments.comments-area .rkit-post-comment .comment-content p": "color: {{VALUE}};"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "message_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} #comments.comments-area .rkit-post-comment .comment-content p:hover": "color: {{VALUE}};"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "reply_alignment",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "options": {
+                        "left": "Left",
+                        "center": "Center",
+                        "right": "Right"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} #comments.comments-area .rkit-post-comment .reply": "text-align: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "padding_reply_button",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} #comments.comments-area .rkit-post-comment .reply .comment-reply-link": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "reply_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} #comments.comments-area .rkit-post-comment .reply .comment-reply-link": "color: {{VALUE}};"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "reply_bg_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Background Color",
+                    "selectors": {
+                        "{{WRAPPER}} #comments.comments-area .rkit-post-comment .reply .comment-reply-link": "background-color: {{VALUE}};"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "reply_border_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Border Color",
+                    "selectors": {
+                        "{{WRAPPER}} #comments.comments-area .rkit-post-comment .reply .comment-reply-link": "border-color: {{VALUE}};"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "reply_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} #comments.comments-area .rkit-post-comment .reply .comment-reply-link:hover": "color: {{VALUE}};"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "reply_bg_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Background Color",
+                    "selectors": {
+                        "{{WRAPPER}} #comments.comments-area .rkit-post-comment .reply .comment-reply-link:hover": "background-color: {{VALUE}};"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "reply_border_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Border Color",
+                    "selectors": {
+                        "{{WRAPPER}} #comments.comments-area .rkit-post-comment .reply .comment-reply-link:hover": "border-color: {{VALUE}};"
+                    },
+                    "state_tab": "Hover"
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "comment_item_border",
+                    "group_type": "border",
+                    "selector": "{{WRAPPER}} #comments.comments-area .rkit-post-comment .comment-body"
+                },
+                {
+                    "name": "avatar_border",
+                    "group_type": "border",
+                    "selector": "{{WRAPPER}} #comments.comments-area .rkit-post-comment .comment-author img.avatar",
+                    "exclude": [
+                        "color"
+                    ]
+                },
+                {
+                    "name": "avatar_box_shadow",
+                    "group_type": "box-shadow",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} #comments.comments-area .rkit-post-comment .comment-author img.avatar"
+                },
+                {
+                    "name": "avatar_box_shadow_hover",
+                    "group_type": "box-shadow",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} #comments.comments-area .rkit-post-comment .comment-author img.avatar:hover"
+                },
+                {
+                    "name": "username_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} #comments.comments-area .rkit-post-comment .comment-author .fn"
+                },
+                {
+                    "name": "meta_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} #comments.comments-area .rkit-post-comment .comment-metadata a, {{WRAPPER}} #comments.comments-area .rkit-post-comment .comment-metadata time"
+                },
+                {
+                    "name": "message_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} #comments.comments-area .rkit-post-comment .comment-content p"
+                },
+                {
+                    "name": "reply_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} #comments.comments-area .rkit-post-comment .reply .comment-reply-link"
+                }
+            ]
+        },
+        {
+            "id": "label_style",
+            "label": "Label",
+            "tab": "style",
+            "condition": {
+                "show_label": "yes"
+            },
+            "controls": [
+                {
+                    "id": "required_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-post-comment .required": "color:{{VALUE}}"
+                    }
+                },
+                {
+                    "id": "required_gap",
+                    "type": "slider",
+                    "responsive": false,
+                    "label": "Spacing",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-post-comment label": "display:inline-flex; gap: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "label_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-post-comment label": "color:{{VALUE}}"
+                    }
+                },
+                {
+                    "id": "label_margin",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Margin",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-post-comment label": "margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "required_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-post-comment .required"
+                },
+                {
+                    "name": "label_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-post-comment label"
+                },
+                {
+                    "name": "label_shadow",
+                    "group_type": "text-shadow",
+                    "selector": "{{WRAPPER}} .rkit-post-comment label"
+                },
+                {
+                    "name": "label_stroke",
+                    "group_type": "text-stroke",
+                    "selector": "{{WRAPPER}} .rkit-post-comment label"
+                }
+            ]
+        },
+        {
+            "id": "input_style",
+            "label": "Input",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "input_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-post-comment textarea ": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "comment_margin",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Margin",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-post-comment .comment-form-comment": "margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "spacing_other_input",
+                    "type": "slider",
+                    "responsive": false,
+                    "label": "Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": 12
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} p.comment-form-author,\r\n                    p.comment-form-email,\r\n                    p.comment-form-url,\r\n                    p.comment-form-cookies-consent\r\n                    ": "margin-bottom: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "input_radius_other_field",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-post-comment input ": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "input_color_normal",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-post-comment input, .rkit-post-comment textarea": "color:{{VALUE}}"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "input_color_focus",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-post-comment input:focus, .rkit-post-comment textarea:focus": "color:{{VALUE}}"
+                    },
+                    "state_tab": "Focus"
+                },
+                {
+                    "id": "input_placeholder_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-post-comment input::placeholder, .rkit-post-comment textarea::placeholder": "color:{{VALUE}}"
+                    },
+                    "state_tab": "Placeholder"
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "input_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-post-comment input, .rkit-post-comment textarea "
+                },
+                {
+                    "name": "input_background_normal",
+                    "group_type": "background",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-post-comment input, .rkit-post-comment textarea ",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "border_input_normal",
+                    "group_type": "border",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-post-comment input, .rkit-post-comment textarea"
+                },
+                {
+                    "name": "input_box_shadow_normal",
+                    "group_type": "box-shadow",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-post-comment input, .rkit-post-comment textarea"
+                },
+                {
+                    "name": "input_background_focus",
+                    "group_type": "background",
+                    "state_tab": "Focus",
+                    "selector": "{{WRAPPER}} .rkit-post-comment input:focus, .rkit-post-comment textarea:focus ",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "border_input_focus",
+                    "group_type": "border",
+                    "state_tab": "Focus",
+                    "selector": "{{WRAPPER}} .rkit-post-comment input:focus, .rkit-post-comment textarea:focus"
+                },
+                {
+                    "name": "input_box_shadow_focus",
+                    "group_type": "box-shadow",
+                    "state_tab": "Focus",
+                    "selector": "{{WRAPPER}} .rkit-post-comment input:focus, .rkit-post-comment textarea:focus"
+                }
+            ]
+        },
+        {
+            "id": "gdpr_style",
+            "label": "Gdpr",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "gdpr_margin",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Margin",
+                    "default": {
+                        "top": 0,
+                        "right": 0,
+                        "bottom": 0,
+                        "left": 8,
+                        "unit": "px",
+                        "isLinked": true
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .comment-form-cookies-consent label": "margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "input_typography_gdpr",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-post-comment .comment-form-cookies-consent label "
+                }
+            ]
+        },
+        {
+            "id": "submit_style",
+            "label": "Submit Button",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "icon_size_submit_button",
+                    "type": "slider",
+                    "responsive": false,
+                    "label": "Icon Size",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "show_submit_icon": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .form-submit button.rkit-post-comment__submit svg": "width: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "gap_icon_submit_button",
+                    "type": "slider",
+                    "responsive": false,
+                    "label": "Icon Spacing",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "show_submit_icon": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .form-submit button.rkit-post-comment__submit": "gap: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "padding_bg_icon",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "show_submit_icon": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .form-submit .rkit-post-comment__submit .bg-icon": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "border_radius_bg_icon",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "show_submit_icon": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .form-submit .rkit-post-comment__submit .bg-icon": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "submit_align",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "default": "start",
+                    "options": {
+                        "start": "Left",
+                        "center": "Center",
+                        "end": "Right"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-post-comment .form-submit ": "justify-content: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "submit_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-post-comment .rkit-post-comment__submit": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "submit_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-post-comment .rkit-post-comment__submit": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "icon_color_submit_button_normal",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Icon Color",
+                    "condition": {
+                        "show_submit_icon": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-post-comment .rkit-post-comment__submit svg": "color:{{VALUE}}; fill:{{VALUE}};",
+                        "{{WRAPPER}} .rkit-post-comment .rkit-post-comment__submit i": "color:{{VALUE}}; fill:{{VALUE}};"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "submit_color_normal",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-post-comment .rkit-post-comment__submit": "color:{{VALUE}}"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "border_submit_normal_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Border Color",
+                    "condition": {
+                        "border_submit_normal_border!": [
+                            "",
+                            "none"
+                        ]
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-post-comment .rkit-post-comment__submit": "border-color: {{VALUE}}"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "icon_color_submit_button_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Icon Color",
+                    "condition": {
+                        "show_submit_icon": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-post-comment .rkit-post-comment__submit:hover svg": "color:{{VALUE}}; fill:{{VALUE}};",
+                        "{{WRAPPER}} .rkit-post-comment .rkit-post-comment__submit:hover i": "color:{{VALUE}}; fill:{{VALUE}};"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "submit_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-post-comment .rkit-post-comment__submit:hover": "color:{{VALUE}}"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "border_submit_hover_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Border Color",
+                    "condition": {
+                        "border_submit_normal_border!": [
+                            "",
+                            "none"
+                        ]
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-post-comment .rkit-post-comment__submit:hover": "border-color: {{VALUE}}"
+                    },
+                    "state_tab": "Hover"
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "submit_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-post-comment .rkit-post-comment__submit"
+                },
+                {
+                    "name": "border_submit_normal",
+                    "group_type": "border",
+                    "selector": "{{WRAPPER}} .rkit-post-comment .rkit-post-comment__submit",
+                    "exclude": [
+                        "color"
+                    ]
+                },
+                {
+                    "name": "icon_bgcolor_submit_button_normal",
+                    "group_type": "background",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-post-comment .rkit-post-comment__submit .bg-icon",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ],
+                    "condition": {
+                        "show_submit_icon": "yes"
+                    }
+                },
+                {
+                    "name": "background_submit_normal",
+                    "group_type": "background",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-post-comment .rkit-post-comment__submit",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "box_shadow_submit_normal",
+                    "group_type": "box-shadow",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-post-comment .rkit-post-comment__submit"
+                },
+                {
+                    "name": "icon_bgcolor_submit_button_hover",
+                    "group_type": "background",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-post-comment .rkit-post-comment__submit:hover .bg-icon",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ],
+                    "condition": {
+                        "show_submit_icon": "yes"
+                    }
+                },
+                {
+                    "name": "background_submit_hover",
+                    "group_type": "background",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-post-comment .rkit-post-comment__submit:hover",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "box_shadow_submit_hover",
+                    "group_type": "box-shadow",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-post-comment .rkit-post-comment__submit:hover"
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,361 @@
+{
+    "widgetType": "rtm_blockquote",
+    "title": "Blockquote",
+    "class": "RTMKit\\Elements\\Blockquote",
+    "source_file": "Inc/Elements/Blockquote.php",
+    "rtm_category": "bussiness",
+    "elementor_categories": [
+        "romethemekit_widgets"
+    ],
+    "keywords": [
+        "rtm",
+        "quote",
+        "blockquote"
+    ],
+    "icon": "rkit-widget-icon rtmicon rtmicon-blockquote",
+    "style_depends": [
+        "rtmkit-element-blockquote"
+    ],
+    "script_depends": [],
+    "docs_url": "https://support.rometheme.net/docs/romethemekit/widgets/how-to-use-ezd_ampersand-customize-blockquote-widget/",
+    "stats": {
+        "sections": 6,
+        "controls": 17,
+        "group_controls": 4
+    },
+    "control_keys": [
+        "select_layout",
+        "text_tag",
+        "quote_author",
+        "quote_text",
+        "quote_icon",
+        "blockquote_border_radius",
+        "text_align",
+        "text_color",
+        "author_color",
+        "icon_align",
+        "icon_position",
+        "icon_size",
+        "icon_color",
+        "icon_margin",
+        "author_gap",
+        "top_margin",
+        "holder_padding"
+    ],
+    "group_control_prefixes": {
+        "background": "background",
+        "blockquote_border": "border",
+        "text_typography": "typography",
+        "author_typography": "typography"
+    },
+    "sections": [
+        {
+            "id": "content_section",
+            "label": "content",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "select_layout",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Layout",
+                    "default": "top",
+                    "options": {
+                        "top": "Top",
+                        "inline": "Inline",
+                        "absolute": "Absolute"
+                    }
+                },
+                {
+                    "id": "text_tag",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "HTML Tag",
+                    "default": "span",
+                    "options": {
+                        "h1": "H1",
+                        "h2": "H2",
+                        "h3": "H3",
+                        "h4": "H4",
+                        "h5": "H5",
+                        "h6": "H6",
+                        "span": "SPAN"
+                    }
+                },
+                {
+                    "id": "quote_author",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Author",
+                    "default": "John Doe"
+                },
+                {
+                    "id": "quote_text",
+                    "type": "textarea",
+                    "responsive": false,
+                    "label": "Text",
+                    "default": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus ultrices erat ut ante fermentum, sed molestie tellus luctus. Donec et dignissim nunc. Morbi aliquet risus eu odio efficitur vehicula. Duis ac scelerisque quam, at placerat diam."
+                },
+                {
+                    "id": "quote_icon",
+                    "type": "icons",
+                    "responsive": false,
+                    "label": "Icon",
+                    "default": {
+                        "value": "rtmicon rtmicon-quote",
+                        "library": "rtmicons"
+                    }
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "style_section",
+            "label": "Style",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "blockquote_border_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-blockquote": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "background",
+                    "group_type": "background",
+                    "selector": "{{WRAPPER}} .rkit-blockquote",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "blockquote_border",
+                    "group_type": "border",
+                    "selector": "{{WRAPPER}} .rkit-blockquote"
+                }
+            ]
+        },
+        {
+            "id": "text_style",
+            "label": "Text Style",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "text_align",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "default": "justify",
+                    "options": {
+                        "left": "Left",
+                        "center": "Center",
+                        "right": "Right",
+                        "justify": "Justify"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-blockquote": "text-align: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "text_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-blockquote": "color:{{VALUE}}"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "text_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-blockquote .rkit-blockquote-text"
+                }
+            ]
+        },
+        {
+            "id": "author_style",
+            "label": "Author",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "author_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-quote-author": "color : {{VALUE}}"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "author_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-quote-author"
+                }
+            ]
+        },
+        {
+            "id": "icon_style",
+            "label": "Icon Style",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "icon_align",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "default": "left",
+                    "options": {
+                        "left": "Left",
+                        "center": "Center",
+                        "right": "Right"
+                    },
+                    "condition": {
+                        "select_layout!": "inline"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-quote-icon": "justify-content: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "icon_position",
+                    "type": "choose",
+                    "responsive": false,
+                    "label": "Position",
+                    "default": "left",
+                    "options": {
+                        "start": "Top",
+                        "center": "Center",
+                        "end": "Bottom"
+                    },
+                    "condition": {
+                        "select_layout": "absolute"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-quote-icon": "align-items: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "icon_size",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Size",
+                    "default": {
+                        "unit": "px",
+                        "size": 50
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-quote-icon": "font-size: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "icon_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-quote-icon .rkit-blockquote__icon": "color:{{VALUE}}"
+                    }
+                },
+                {
+                    "id": "icon_margin",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Margin",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-quote-icon": "margin: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "spacing_section",
+            "label": "Spacing",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "author_gap",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Author Gap",
+                    "default": {
+                        "unit": "px",
+                        "size": 20
+                    },
+                    "size_units": [
+                        "px",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-quote-author": "margin-top: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "top_margin",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Top Margin",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-blockquote": "margin-top: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "holder_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Holder Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-blockquote": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": []
+        }
+    ]
+}

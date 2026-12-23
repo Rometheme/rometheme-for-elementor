@@ -1,0 +1,391 @@
+{
+    "widgetType": "rtm-offcanvas",
+    "title": "Header Offcanvas",
+    "class": "RTMKit\\Widgets\\Offcanvas",
+    "source_file": "Inc/Widgets/Offcanvas.php",
+    "rtm_category": "header",
+    "elementor_categories": [
+        "romethemekit_header_footer"
+    ],
+    "keywords": [
+        "nav menu",
+        "header",
+        "rometheme"
+    ],
+    "icon": "rkit-widget-icon rtmicon rtmicon-header-offcanvas",
+    "style_depends": [
+        "rtmkit-widget-offcanvas"
+    ],
+    "script_depends": [
+        "rtmkit-widget-offcanvas"
+    ],
+    "docs_url": "https://support.rometheme.net/docs/romethemekit/widgets/how-to-use-ezd_ampersand-customize-header-info-widget-2/",
+    "stats": {
+        "sections": 4,
+        "controls": 19,
+        "group_controls": 7
+    },
+    "control_keys": [
+        "menu-select",
+        "icon-select",
+        "btn-position",
+        "menu-icon-size",
+        "padding-icon",
+        "border-radius-icon",
+        "icon-color",
+        "icon-hover-color",
+        "offcanvas-position",
+        "responsive-width-offcanvas",
+        "close-icon",
+        "closeIcon-size",
+        "margin-close",
+        "border-radius-close",
+        "padding-close",
+        "icon-color-close",
+        "close-background",
+        "icon-color-hoverclose",
+        "close-background-hover"
+    ],
+    "group_control_prefixes": {
+        "button-background": "background",
+        "menu-border": "border",
+        "button-hover-background": "background",
+        "menu-border-hover": "border",
+        "background": "background",
+        "border-close-normal": "border",
+        "border-close-hover": "border"
+    },
+    "sections": [
+        {
+            "id": "content-section",
+            "label": "Menu Content",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "menu-select",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Select Template",
+                    "options": []
+                },
+                {
+                    "id": "icon-select",
+                    "type": "icons",
+                    "responsive": false,
+                    "label": "Menu Icon",
+                    "default": {
+                        "value": "rtmicon rtmicon-grid-rounds",
+                        "library": "rtmicons"
+                    }
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "style-section",
+            "label": "Style Setting",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "btn-position",
+                    "type": "choose",
+                    "responsive": false,
+                    "label": "Alignment",
+                    "default": "center",
+                    "options": {
+                        "start": "Left",
+                        "center": "Center",
+                        "end": "Right"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-btn-container": "justify-content: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "menu-icon-size",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Icon Size",
+                    "default": {
+                        "unit": "px",
+                        "size": 24
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .menu-button-rometheme .rkit-offcanvas-icon": "font-size : {{SIZE}}{{UNIT}}; width:{{SIZE}}{{UNIT}} ; height: {{SIZE}}{{UNIT}} "
+                    }
+                },
+                {
+                    "id": "padding-icon",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .menu-button-rometheme": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "border-radius-icon",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .menu-button-rometheme": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "icon-color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Icon Color",
+                    "selectors": {
+                        "{{WRAPPER}} .menu-button-rometheme .rkit-offcanvas-icon": "color: {{VALUE}} ; fill : {{VALUE}}"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "icon-hover-color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Icon Color",
+                    "selectors": {
+                        "{{WRAPPER}} .menu-button-rometheme:hover .rkit-offcanvas-icon": "color: {{VALUE}} ;  fill : {{VALUE}}"
+                    },
+                    "state_tab": "Hover"
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "button-background",
+                    "group_type": "background",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .menu-button-rometheme",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "menu-border",
+                    "group_type": "border",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .menu-button-rometheme"
+                },
+                {
+                    "name": "button-hover-background",
+                    "group_type": "background",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .menu-button-rometheme:hover",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "menu-border-hover",
+                    "group_type": "border",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .menu-button-rometheme:hover"
+                }
+            ]
+        },
+        {
+            "id": "offcanvas_setting",
+            "label": "Offcanvas Setting",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "offcanvas-position",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Offcanvas Position",
+                    "default": "offcanvas-left",
+                    "options": {
+                        "offcanvas-right": "Right",
+                        "offcanvas-left": "Left"
+                    }
+                },
+                {
+                    "id": "responsive-width-offcanvas",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Width Offcanvas Menu",
+                    "size_units": [
+                        "px",
+                        "%"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .menu-offcanvas-rometheme": "width : {{SIZE}}{{UNIT}}"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "background",
+                    "group_type": "background",
+                    "selector": "{{WRAPPER}} .menu-offcanvas-rometheme",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "offcanvas-close",
+            "label": "Offcanvas Close Button",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "close-icon",
+                    "type": "icons",
+                    "responsive": false,
+                    "label": "Icon",
+                    "default": {
+                        "value": "rtmicon rtmicon-xmark",
+                        "library": "rtmicons"
+                    }
+                },
+                {
+                    "id": "closeIcon-size",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Icon Size",
+                    "default": {
+                        "size": 45,
+                        "unit": "px"
+                    },
+                    "size_units": [
+                        "px",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-offcanvas-close .offcanvas-close-icon": "font-size : {{SIZE}}{{UNIT}};",
+                        "{{WRAPPER}} .rkit-offcanvas-close svg.offcanvas-close-icon": "width: {{SIZE}}{{UNIT}} ; height:{{SIZE}}{{UNIT}}"
+                    }
+                },
+                {
+                    "id": "margin-close",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Margin",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-offcanvas-close": "margin : {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "border-radius-close",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "default": {
+                        "size": "0",
+                        "unit": "px"
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-offcanvas-close": "border-radius : {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "padding-close",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-offcanvas-close": "padding : {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "icon-color-close",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Icon Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-offcanvas-close .offcanvas-close-icon": "color: {{VALUE}} ; fill : {{VALUE}}"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "close-background",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Background",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-offcanvas-close": "background-color : {{VALUE}};"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "icon-color-hoverclose",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Icon Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-offcanvas-close:hover .offcanvas-close-icon": "color: {{VALUE}} ; fill:{{VALUE}}"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "close-background-hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Background",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-offcanvas-close:hover": "background-color : {{VALUE}};"
+                    },
+                    "state_tab": "Hover"
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "border-close-normal",
+                    "group_type": "border",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-offcanvas-close"
+                },
+                {
+                    "name": "border-close-hover",
+                    "group_type": "border",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-offcanvas-close:hover"
+                }
+            ]
+        }
+    ]
+}

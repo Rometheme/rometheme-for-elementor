@@ -1,0 +1,29 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) exit;
+?>
+
+
+<div class="px-4 mb-5 scroll-behavior-smooth" data-scrollspy="#widget-category" data-rootMargin="-30% 0px -70% 0px" tabindex="0">
+    <div class="d-flex flex-column gap-3">
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="d-flex flex-column gap-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex flex-column">
+                        <h1>Submission</h1>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    License :
+                    <span class="license-status"><?php echo esc_html(rtmkit_license_label()); ?></span>
+                </div>
+                
+            </div>
+        </div>
+        <div class="divider"></div>
+
+        <div class="scrollspy-content gap-3" style="margin-bottom: 9rem;">
+            <div id="submission" class="submission">
+            </div>
+        </div>
+    </div>
+</div>

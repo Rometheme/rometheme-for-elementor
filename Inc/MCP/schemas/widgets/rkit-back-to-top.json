@@ -1,0 +1,393 @@
+{
+    "widgetType": "rkit-back-to-top",
+    "title": "Back To Top",
+    "class": "RTMKit\\Elements\\BackToTop",
+    "source_file": "Inc/Elements/BackToTop.php",
+    "rtm_category": "header",
+    "elementor_categories": [
+        "romethemekit_header_footer"
+    ],
+    "keywords": [
+        "back",
+        "top",
+        "rometheme"
+    ],
+    "icon": "rkit-widget-icon rtmicon rtmicon-back-to-top-button",
+    "style_depends": [
+        "rtmkit-element-back_to_top"
+    ],
+    "script_depends": [
+        "rtmkit-element-back_to_top"
+    ],
+    "docs_url": "https://support.rometheme.net/docs/romethemekit/widgets/how-to-use-ezd_ampersand-customize-back-to-top-widget/",
+    "stats": {
+        "sections": 3,
+        "controls": 15,
+        "group_controls": 6
+    },
+    "control_keys": [
+        "select_style",
+        "choose_style",
+        "backtop_text",
+        "backtop_icon",
+        "hide_button_on_scroll",
+        "button_align",
+        "button_width",
+        "button_height",
+        "button_size",
+        "icon_size",
+        "border-radius",
+        "foreground_color",
+        "background_color",
+        "text_color_normal",
+        "text_color_hover"
+    ],
+    "group_control_prefixes": {
+        "text_typography": "typography",
+        "border_back_button": "border",
+        "button_background_color_normal": "background",
+        "button_box_shadow_normal": "box-shadow",
+        "button_background_color_hover": "background",
+        "button_box_shadow_hover": "box-shadow"
+    },
+    "sections": [
+        {
+            "id": "content_section",
+            "label": "Content",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "select_style",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Style",
+                    "default": "icon",
+                    "options": {
+                        "icon": "Icon Only",
+                        "text": "Text Only",
+                        "progress": "Progress Indicator"
+                    }
+                },
+                {
+                    "id": "choose_style",
+                    "type": "choose",
+                    "responsive": false,
+                    "label": "Display Type",
+                    "default": "icon",
+                    "options": {
+                        "text": "Text",
+                        "icon": "Icon"
+                    },
+                    "condition": {
+                        "select_style": "progress"
+                    }
+                },
+                {
+                    "id": "backtop_text",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Button Text",
+                    "default": "Top",
+                    "conditions": {
+                        "relation": "or",
+                        "terms": [
+                            {
+                                "name": "select_style",
+                                "operator": "===",
+                                "value": "text"
+                            },
+                            {
+                                "relation": "and",
+                                "terms": [
+                                    {
+                                        "name": "select_style",
+                                        "operator": "===",
+                                        "value": "progress"
+                                    },
+                                    {
+                                        "name": "choose_style",
+                                        "operator": "===",
+                                        "value": "text"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "backtop_icon",
+                    "type": "icons",
+                    "responsive": false,
+                    "label": "Icon",
+                    "default": {
+                        "value": "rtmicon rtmicon-arrow-up",
+                        "library": "rtmicons"
+                    },
+                    "conditions": {
+                        "relation": "or",
+                        "terms": [
+                            {
+                                "name": "select_style",
+                                "operator": "===",
+                                "value": "icon"
+                            },
+                            {
+                                "relation": "and",
+                                "terms": [
+                                    {
+                                        "name": "select_style",
+                                        "operator": "===",
+                                        "value": "progress"
+                                    },
+                                    {
+                                        "name": "choose_style",
+                                        "operator": "===",
+                                        "value": "icon"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "setting_section",
+            "label": "Settings",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "hide_button_on_scroll",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Hide Button on Scroll",
+                    "default": "",
+                    "return_value": "hide-button-on-scroll"
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "button_style",
+            "label": "Button Style",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "button_align",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "default": "left",
+                    "options": {
+                        "left": "Left",
+                        "center": "Center",
+                        "right": "Right"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-back-to-top-container": "justify-content: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "button_width",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Button Width",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "select_style!": "progress"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-back-to-top-button": "width: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "button_height",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Button Height",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "select_style!": "progress"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-back-to-top-button": "height: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "button_size",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Button Size",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "select_style": "progress"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-back-to-top-button , {{WRAPPER}} .scroll-progress": "width: {{SIZE}}{{UNIT}}; height :{{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "icon_size",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Icon Size",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "conditions": {
+                        "relation": "or",
+                        "terms": [
+                            {
+                                "name": "select_style",
+                                "operator": "===",
+                                "value": "icon"
+                            },
+                            {
+                                "name": "choose_style",
+                                "operator": "===",
+                                "value": "icon"
+                            }
+                        ]
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .back-to-top-text i.rkit-back-to-top-icon": "font-size :{{SIZE}}{{UNIT}};",
+                        "{{WRAPPER}} .back-to-top-text svg.rkit-back-to-top-icon": "width: {{SIZE}}{{UNIT}}; height :{{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "border-radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-back-to-top-button": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "foreground_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Line Foreground Color",
+                    "condition": {
+                        "select_style": "progress"
+                    }
+                },
+                {
+                    "id": "background_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Line Background Color",
+                    "condition": {
+                        "select_style": "progress"
+                    }
+                },
+                {
+                    "id": "text_color_normal",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .back-to-top-text": "color:{{VALUE}}",
+                        "{{WRAPPER}} .back-to-top-text i.rkit-back-to-top-icon": "color:{{VALUE}}",
+                        "{{WRAPPER}} .back-to-top-text svg.rkit-back-to-top-icon": "fill:{{VALUE}}"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "text_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-back-to-top-button:hover .back-to-top-text": "color:{{VALUE}}",
+                        "{{WRAPPER}} .rkit-back-to-top-button:hover .back-to-top-text i.rkit-back-to-top-icon": "color:{{VALUE}}",
+                        "{{WRAPPER}} .rkit-back-to-top-button:hover .back-to-top-text svg.rkit-back-to-top-icon": "fill:{{VALUE}}"
+                    },
+                    "state_tab": "Hover"
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "text_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .back-to-top-text"
+                },
+                {
+                    "name": "border_back_button",
+                    "group_type": "border",
+                    "selector": "{{WRAPPER}} .rkit-back-to-top-button",
+                    "condition": {
+                        "select_style!": "progress"
+                    }
+                },
+                {
+                    "name": "button_background_color_normal",
+                    "group_type": "background",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-back-to-top-button",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ],
+                    "exclude": [
+                        "image"
+                    ]
+                },
+                {
+                    "name": "button_box_shadow_normal",
+                    "group_type": "box-shadow",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-back-to-top-button"
+                },
+                {
+                    "name": "button_background_color_hover",
+                    "group_type": "background",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-back-to-top-button:hover",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ],
+                    "exclude": [
+                        "image"
+                    ]
+                },
+                {
+                    "name": "button_box_shadow_hover",
+                    "group_type": "box-shadow",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-back-to-top-button:hover"
+                }
+            ]
+        }
+    ]
+}

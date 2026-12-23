@@ -1,0 +1,463 @@
+{
+    "widgetType": "rkit-bar-chart",
+    "title": "Bar Chart",
+    "class": "RTMKit\\Elements\\BarChart",
+    "source_file": "Inc/Elements/BarChart.php",
+    "rtm_category": "infographic",
+    "elementor_categories": [
+        "romethemekit_widgets"
+    ],
+    "keywords": [],
+    "icon": "rkit-widget-icon rtmicon rtmicon-bar-chart  ",
+    "style_depends": [
+        "rtmkit-element-barchart"
+    ],
+    "script_depends": [
+        "rtmkit-element-bar_chart",
+        "rtmkit-lib-chart.min"
+    ],
+    "docs_url": "https://support.rometheme.net/docs/romethemekit/widgets/how-to-use-ezd_ampersand-customize-bar-chart-widget/",
+    "stats": {
+        "sections": 4,
+        "controls": 32,
+        "group_controls": 0
+    },
+    "control_keys": [
+        "data_name",
+        "item_list",
+        "bar_radius",
+        "bar_bg_normal",
+        "border_width_normal",
+        "bar_border_normal",
+        "bar_bg_hover",
+        "border_width_hover",
+        "bar_border_hover",
+        "show_scale_x",
+        "scale_x_font_size",
+        "scale_x_color",
+        "scale_x_font_family",
+        "scale_x_font_style",
+        "scale_x_font_weight",
+        "show_scale_y",
+        "scale_y_font_size",
+        "scale_y_color",
+        "scale_y_font_family",
+        "scale_y_font_style",
+        "scale_y_font_weight",
+        "show_grid_x",
+        "grid_x_color",
+        "show_grid_y",
+        "grid_y_color",
+        "show_legend",
+        "legend_font_size",
+        "legend_color",
+        "legend_position",
+        "legend_font_family",
+        "legend_font_style",
+        "legend_font_weight"
+    ],
+    "group_control_prefixes": [],
+    "sections": [
+        {
+            "id": "content_section",
+            "label": "Content",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "data_name",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Data Name",
+                    "default": "Data Example"
+                },
+                {
+                    "id": "item_list",
+                    "type": "repeater",
+                    "responsive": false,
+                    "label": "Data List",
+                    "default": [
+                        {
+                            "item_label": "Data 1",
+                            "item_value": 50
+                        },
+                        {
+                            "item_label": "Data 2",
+                            "item_value": 90
+                        },
+                        {
+                            "item_label": "Data 3",
+                            "item_value": 100
+                        },
+                        {
+                            "item_label": "Data 4",
+                            "item_value": 30
+                        },
+                        {
+                            "item_label": "Data 5",
+                            "item_value": 120
+                        }
+                    ],
+                    "fields": [
+                        {
+                            "id": "item_label",
+                            "type": "text",
+                            "responsive": false,
+                            "label": "Label"
+                        },
+                        {
+                            "id": "item_value",
+                            "type": "number",
+                            "responsive": false,
+                            "label": "Label"
+                        }
+                    ]
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "bar_style",
+            "label": "Bar",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "bar_radius",
+                    "type": "slider",
+                    "responsive": false,
+                    "label": "Border Radius"
+                },
+                {
+                    "id": "bar_bg_normal",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Background",
+                    "default": "rgba(75, 192, 192, 0.2)",
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "border_width_normal",
+                    "type": "slider",
+                    "responsive": false,
+                    "label": "Border Width",
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "bar_border_normal",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Border Color",
+                    "default": "rgba(75, 192, 192, 1)",
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "bar_bg_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Background",
+                    "default": "rgba(75, 192, 192, 1)",
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "border_width_hover",
+                    "type": "slider",
+                    "responsive": false,
+                    "label": "Border Width",
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "bar_border_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Border Color",
+                    "default": "rgba(75, 192, 192, 1)",
+                    "state_tab": "Hover"
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "scale_style",
+            "label": "Scale",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "show_scale_x",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Scale X",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "scale_x_font_size",
+                    "type": "slider",
+                    "responsive": false,
+                    "label": "Font Size",
+                    "condition": {
+                        "show_scale_x": "yes"
+                    }
+                },
+                {
+                    "id": "scale_x_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Font Color",
+                    "default": "#000000",
+                    "condition": {
+                        "show_scale_x": "yes"
+                    }
+                },
+                {
+                    "id": "scale_x_font_family",
+                    "type": "font",
+                    "responsive": false,
+                    "label": "Font Family",
+                    "default": "'Open Sans', sans-serif",
+                    "condition": {
+                        "show_scale_x": "yes"
+                    }
+                },
+                {
+                    "id": "scale_x_font_style",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Font Style",
+                    "default": "normal",
+                    "options": {
+                        "normal": "Normal",
+                        "italic": "Italic"
+                    },
+                    "condition": {
+                        "show_scale_x": "yes"
+                    }
+                },
+                {
+                    "id": "scale_x_font_weight",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Font Weight",
+                    "default": "400",
+                    "options": {
+                        "100": "100 (Thin)",
+                        "200": "200 (Extra Light)",
+                        "300": "300 (Light)",
+                        "400": "400 (Normal)",
+                        "500": "500 (Medium)",
+                        "600": "600 (Semi Bold)",
+                        "700": "700 (Bold)",
+                        "800": "800 (Extra Bold)",
+                        "900": "900 (Black)"
+                    },
+                    "condition": {
+                        "show_scale_x": "yes"
+                    }
+                },
+                {
+                    "id": "show_scale_y",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Scale Y",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "scale_y_font_size",
+                    "type": "slider",
+                    "responsive": false,
+                    "label": "Font Size",
+                    "condition": {
+                        "show_scale_y": "yes"
+                    }
+                },
+                {
+                    "id": "scale_y_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Font Color",
+                    "default": "#000000",
+                    "condition": {
+                        "show_scale_y": "yes"
+                    }
+                },
+                {
+                    "id": "scale_y_font_family",
+                    "type": "font",
+                    "responsive": false,
+                    "label": "Font Family",
+                    "default": "'Open Sans', sans-serif",
+                    "condition": {
+                        "show_scale_y": "yes"
+                    }
+                },
+                {
+                    "id": "scale_y_font_style",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Font Style",
+                    "default": "normal",
+                    "options": {
+                        "normal": "Normal",
+                        "italic": "Italic"
+                    },
+                    "condition": {
+                        "show_scale_y": "yes"
+                    }
+                },
+                {
+                    "id": "scale_y_font_weight",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Font Weight",
+                    "default": "400",
+                    "options": {
+                        "100": "100 (Thin)",
+                        "200": "200 (Extra Light)",
+                        "300": "300 (Light)",
+                        "400": "400 (Normal)",
+                        "500": "500 (Medium)",
+                        "600": "600 (Semi Bold)",
+                        "700": "700 (Bold)",
+                        "800": "800 (Extra Bold)",
+                        "900": "900 (Black)"
+                    },
+                    "condition": {
+                        "show_scale_y": "yes"
+                    }
+                },
+                {
+                    "id": "show_grid_x",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Grid X",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "grid_x_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Grid X Color",
+                    "default": "#aaaaaa",
+                    "condition": {
+                        "show_grid_x": "yes"
+                    }
+                },
+                {
+                    "id": "show_grid_y",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Grid Y",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "grid_y_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Grid Y Color",
+                    "default": "#aaaaaa",
+                    "condition": {
+                        "show_grid_y": "yes"
+                    }
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "legend_style",
+            "label": "Legend",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "show_legend",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Show Legend",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "legend_font_size",
+                    "type": "slider",
+                    "responsive": false,
+                    "label": "Font Size",
+                    "condition": {
+                        "show_legend": "yes"
+                    }
+                },
+                {
+                    "id": "legend_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Font Color",
+                    "default": "#000000",
+                    "condition": {
+                        "show_legend": "yes"
+                    }
+                },
+                {
+                    "id": "legend_position",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Position",
+                    "default": "top",
+                    "options": {
+                        "top": "Top",
+                        "left": "Left",
+                        "right": "Right",
+                        "bottom": "Bottom"
+                    },
+                    "condition": {
+                        "show_legend": "yes"
+                    }
+                },
+                {
+                    "id": "legend_font_family",
+                    "type": "font",
+                    "responsive": false,
+                    "label": "Font Family",
+                    "default": "'Open Sans', sans-serif",
+                    "condition": {
+                        "show_legend": "yes"
+                    }
+                },
+                {
+                    "id": "legend_font_style",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Font Style",
+                    "default": "normal",
+                    "options": {
+                        "normal": "Normal",
+                        "italic": "Italic"
+                    },
+                    "condition": {
+                        "show_legend": "yes"
+                    }
+                },
+                {
+                    "id": "legend_font_weight",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Font Weight",
+                    "default": "400",
+                    "options": {
+                        "100": "100 (Thin)",
+                        "200": "200 (Extra Light)",
+                        "300": "300 (Light)",
+                        "400": "400 (Normal)",
+                        "500": "500 (Medium)",
+                        "600": "600 (Semi Bold)",
+                        "700": "700 (Bold)",
+                        "800": "800 (Extra Bold)",
+                        "900": "900 (Black)"
+                    },
+                    "condition": {
+                        "show_legend": "yes"
+                    }
+                }
+            ],
+            "group_controls": []
+        }
+    ]
+}

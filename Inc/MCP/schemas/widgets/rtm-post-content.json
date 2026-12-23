@@ -1,0 +1,84 @@
+{
+    "widgetType": "rtm-post-content",
+    "title": "Post Content",
+    "class": "RTMKit\\Elements\\SinglePost\\PostContent",
+    "source_file": "Inc/Elements/SinglePost/PostContent.php",
+    "rtm_category": "single_post",
+    "elementor_categories": [
+        "romethemekit_single_post"
+    ],
+    "keywords": [
+        "rtm",
+        "content",
+        "post content"
+    ],
+    "icon": "rkit-widget-icon rtmicon rtmicon-post-content",
+    "style_depends": [],
+    "script_depends": [],
+    "docs_url": "https://support.rometheme.net/docs/romethemekit/widgets/",
+    "stats": {
+        "sections": 1,
+        "controls": 2,
+        "group_controls": 3
+    },
+    "control_keys": [
+        "text_align",
+        "text-color"
+    ],
+    "group_control_prefixes": {
+        "content_typography_post_content": "typography",
+        "text_shadow": "text-shadow",
+        "text_stroke": "text-stroke"
+    },
+    "sections": [
+        {
+            "id": "content_style",
+            "label": "Post Content",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "text_align",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "default": "left",
+                    "options": {
+                        "left": "Left",
+                        "center": "Center",
+                        "right": "Right",
+                        "justify": "Right"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-post-content": "text-align: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "text-color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-post-content": "color:{{VALUE}}"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "content_typography_post_content",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-post-content"
+                },
+                {
+                    "name": "text_shadow",
+                    "group_type": "text-shadow",
+                    "selector": "{{WRAPPER}} .rkit-post-content"
+                },
+                {
+                    "name": "text_stroke",
+                    "group_type": "text-stroke",
+                    "selector": "{{WRAPPER}} .rkit-post-content"
+                }
+            ]
+        }
+    ]
+}

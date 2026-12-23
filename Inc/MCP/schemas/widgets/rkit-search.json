@@ -1,0 +1,535 @@
+{
+    "widgetType": "rkit-search",
+    "title": "Search",
+    "class": "RTMKit\\Widgets\\Search",
+    "source_file": "Inc/Widgets/Search.php",
+    "rtm_category": "header",
+    "elementor_categories": [
+        "romethemekit_header_footer"
+    ],
+    "keywords": [
+        "search",
+        "rometheme"
+    ],
+    "icon": "rkit-widget-icon rtmicon rtmicon-search",
+    "style_depends": [
+        "rtmkit-widget-search"
+    ],
+    "script_depends": [],
+    "docs_url": "https://support.rometheme.net/docs/romethemekit/widgets/how-to-use-ezd_ampersand-customize-search-widget/",
+    "stats": {
+        "sections": 5,
+        "controls": 24,
+        "group_controls": 12
+    },
+    "control_keys": [
+        "input-placeholder",
+        "search_text",
+        "autocomplete",
+        "show_icon",
+        "search_icon",
+        "search-position",
+        "direction",
+        "align_button",
+        "full_width_button",
+        "placeholder-color",
+        "search-borderradius",
+        "searchinput-padding",
+        "input_spacing",
+        "input-text-color",
+        "input-text-color-focus",
+        "icon_position",
+        "icon_spacing",
+        "search_icon_size",
+        "searchicon-padding",
+        "search-button-radius",
+        "searchtext-color",
+        "searchicon-color",
+        "searchtext-color-hover",
+        "searchicon-color-hover"
+    ],
+    "group_control_prefixes": {
+        "input_typography": "typography",
+        "input-bgcolor": "background",
+        "box-shadow-field": "box-shadow",
+        "Border": "border",
+        "input-focus-bg": "background",
+        "box-shadow-focus": "box-shadow",
+        "Border_focus": "border",
+        "submit_typography": "typography",
+        "button-background": "background",
+        "button_border": "border",
+        "button-background-hover": "background",
+        "button_border_hover": "border"
+    },
+    "sections": [
+        {
+            "id": "search_field",
+            "label": "Search Field",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "input-placeholder",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Placeholder",
+                    "default": "Type to start searching..."
+                },
+                {
+                    "id": "search_text",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Submit Text",
+                    "default": "Search"
+                },
+                {
+                    "id": "autocomplete",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Autocomplete",
+                    "default": "yes",
+                    "return_value": "yes"
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "search_button",
+            "label": "Search Button",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "show_icon",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Submit Icon",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "search_icon",
+                    "type": "icons",
+                    "responsive": false,
+                    "label": "Search Icon",
+                    "default": {
+                        "value": "rtmicon rtmicon-search",
+                        "library": "rtmicons"
+                    },
+                    "condition": {
+                        "show_icon": "yes"
+                    }
+                },
+                {
+                    "id": "search-position",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Search Button Position",
+                    "default": "row",
+                    "options": {
+                        "-1": "Start",
+                        "1": "End"
+                    },
+                    "condition": {
+                        "direction": "row"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-container-button": "order: {{VALUE}};"
+                    }
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "wrapper",
+            "label": "Wrapper",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "direction",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Direction Button",
+                    "options": {
+                        "row": "Right",
+                        "column": "Bottom"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-search ": "flex-direction:{{VALUE}} "
+                    },
+                    "desktop_default": "row",
+                    "tablet_default": "row",
+                    "mobile_default": "column"
+                },
+                {
+                    "id": "align_button",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "default": "left",
+                    "options": {
+                        "left": "Left",
+                        "center": "Center",
+                        "right": "Right"
+                    },
+                    "condition": {
+                        "direction": "column",
+                        "full_width_button": ""
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-container-button": "width:100%; display:flex; align-items:center; justify-content:{{VALUE}}"
+                    }
+                },
+                {
+                    "id": "full_width_button",
+                    "type": "switcher",
+                    "responsive": true,
+                    "label": "Full Width",
+                    "return_value": "yes",
+                    "condition": {
+                        "direction": "column"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-search-button": "width:100%; display:flex; align-items:center; justify-content:center;"
+                    },
+                    "desktop_default": "no",
+                    "tablet_default": "no",
+                    "mobile_default": "yes"
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "search-style",
+            "label": "Search Field",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "placeholder-color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Placeholder Color",
+                    "default": "#b0b0b0",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-search-input::placeholder": "color:{{VALUE}}"
+                    }
+                },
+                {
+                    "id": "search-borderradius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-search-input": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "searchinput-padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Input Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-search-input": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "input_spacing",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Gap between input and button",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-search": "gap: {{SIZE}}{{UNIT}};"
+                    },
+                    "desktop_default": {
+                        "size": 0,
+                        "unit": "px"
+                    },
+                    "tablet_default": {
+                        "size": 0,
+                        "unit": "px"
+                    },
+                    "mobile_default": {
+                        "size": 4,
+                        "unit": "px"
+                    }
+                },
+                {
+                    "id": "input-text-color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-search-input": "color:{{VALUE}}"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "input-text-color-focus",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-search-input:focus": "color:{{VALUE}}"
+                    },
+                    "state_tab": "Focus"
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "input_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-search-input"
+                },
+                {
+                    "name": "input-bgcolor",
+                    "group_type": "background",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-search-input",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "box-shadow-field",
+                    "group_type": "box-shadow",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-search-input"
+                },
+                {
+                    "name": "Border",
+                    "group_type": "border",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-search-input"
+                },
+                {
+                    "name": "input-focus-bg",
+                    "group_type": "background",
+                    "state_tab": "Focus",
+                    "selector": "{{WRAPPER}} .rkit-search-input:focus",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "box-shadow-focus",
+                    "group_type": "box-shadow",
+                    "state_tab": "Focus",
+                    "selector": "{{WRAPPER}} .rkit-search-input:focus"
+                },
+                {
+                    "name": "Border_focus",
+                    "group_type": "border",
+                    "state_tab": "Focus",
+                    "selector": "{{WRAPPER}} .rkit-search-input:focus"
+                }
+            ]
+        },
+        {
+            "id": "search-submit-setting",
+            "label": "Submit Button",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "icon_position",
+                    "type": "choose",
+                    "responsive": false,
+                    "label": "Icon Position",
+                    "default": "row",
+                    "options": {
+                        "row": "Left",
+                        "row-reverse": "Right"
+                    },
+                    "condition": {
+                        "show_icon": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-search-button": "flex-direction: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "icon_spacing",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Icon Spacing",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "show_icon": "yes",
+                        "search_text!": ""
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-search .rkit-search-button": "gap: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "search_icon_size",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Icon Size",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem",
+                        "custom"
+                    ],
+                    "condition": {
+                        "show_icon": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-search-icon": "font-size: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "searchicon-padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-search-button": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "search-button-radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-search-button": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "searchtext-color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "condition": {
+                        "search_text!": ""
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-search-button": "color : {{VALUE}}"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "searchicon-color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Icon Color",
+                    "condition": {
+                        "show_icon": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-search-button .rkit-search-icon  ": "color : {{VALUE}}"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "searchtext-color-hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "condition": {
+                        "search_text!": ""
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-search-button:hover": "color : {{VALUE}}"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "searchicon-color-hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Icon Color",
+                    "condition": {
+                        "show_icon": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-search-button:hover .rkit-search-icon": "color : {{VALUE}}"
+                    },
+                    "state_tab": "Hover"
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "submit_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .rkit-search-button",
+                    "condition": {
+                        "search_text!": ""
+                    }
+                },
+                {
+                    "name": "button-background",
+                    "group_type": "background",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-search-button",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "button_border",
+                    "group_type": "border",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .rkit-search-button"
+                },
+                {
+                    "name": "button-background-hover",
+                    "group_type": "background",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-search-button:hover",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "button_border_hover",
+                    "group_type": "border",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .rkit-search-button:hover"
+                }
+            ]
+        }
+    ]
+}

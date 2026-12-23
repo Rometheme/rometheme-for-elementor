@@ -1,0 +1,58 @@
+{
+    "typography": {
+        "typography": "'custom' to enable",
+        "font_family": "string (Google Font name)",
+        "font_size": "responsive slider {unit, size, sizes}",
+        "font_weight": "string (100-900)",
+        "text_transform": "uppercase|lowercase|capitalize|none",
+        "font_style": "normal|italic|oblique",
+        "text_decoration": "underline|overline|line-through|none",
+        "line_height": "responsive slider {unit, size, sizes}",
+        "letter_spacing": "responsive slider {unit, size, sizes}",
+        "word_spacing": "responsive slider {unit, size, sizes}"
+    },
+    "background": {
+        "background": "classic|gradient|video|slideshow",
+        "color": "hex/rgba color (classic & gradient start)",
+        "color_stop": "slider % (gradient)",
+        "color_b": "hex/rgba color (gradient end)",
+        "color_b_stop": "slider % (gradient)",
+        "gradient_type": "linear|radial",
+        "gradient_angle": "slider deg (linear)",
+        "image": "media {url, id, size, alt, source}",
+        "position": "background-position string",
+        "repeat": "no-repeat|repeat|repeat-x|repeat-y",
+        "size": "auto|cover|contain|initial"
+    },
+    "border": {
+        "border": "none|solid|double|dotted|dashed|groove",
+        "width": "responsive dimensions {top, right, bottom, left, unit, isLinked}",
+        "color": "hex/rgba color"
+    },
+    "box-shadow": {
+        "box_shadow_type": "'yes' to enable",
+        "box_shadow": "{horizontal, vertical, blur, spread, color}",
+        "box_shadow_position": "'' (outline) | 'inset'"
+    },
+    "text-shadow": {
+        "text_shadow_type": "'yes' to enable",
+        "text_shadow": "{horizontal, vertical, blur, color}"
+    },
+    "text-stroke": {
+        "text_stroke_type": "'yes' to enable",
+        "text_stroke": "slider {unit, size, sizes}",
+        "stroke_color": "hex/rgba color"
+    },
+    "image-size": {
+        "size": "thumbnail|medium|medium_large|large|full|custom",
+        "custom_dimension": "{width, height}"
+    },
+    "css-filter": {
+        "css_filter": "'custom' to enable",
+        "blur": "slider",
+        "brightness": "slider",
+        "contrast": "slider",
+        "saturate": "slider",
+        "hue": "slider"
+    }
+}

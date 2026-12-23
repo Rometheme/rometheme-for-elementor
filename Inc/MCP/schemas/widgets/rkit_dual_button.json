@@ -1,0 +1,1123 @@
+{
+    "widgetType": "rkit_dual_button",
+    "title": "Dual Button",
+    "class": "RTMKit\\Elements\\DualButton",
+    "source_file": "Inc/Elements/DualButton.php",
+    "rtm_category": "bussiness",
+    "elementor_categories": [
+        "romethemekit_widgets"
+    ],
+    "keywords": [
+        "rometheme",
+        "button",
+        "dual-button"
+    ],
+    "icon": "rkit-widget-icon rtmicon rtmicon-dual-button",
+    "style_depends": [
+        "rtmkit-element-dual_button"
+    ],
+    "script_depends": [],
+    "docs_url": "https://support.rometheme.net/docs/romethemekit/widgets/how-to-use-ezd_ampersand-customize-dual-button-widget/",
+    "stats": {
+        "sections": 8,
+        "controls": 55,
+        "group_controls": 17
+    },
+    "control_keys": [
+        "width",
+        "layout_db",
+        "left_button_text",
+        "left_button_link",
+        "button_left_icon_spacing",
+        "left_button_icon",
+        "left_icon_readmore",
+        "left_button_icon_position",
+        "right_button_text",
+        "right_button_link",
+        "button_right_icon_spacing",
+        "right_button_icon",
+        "right_icon_readmore",
+        "right_button_icon_position",
+        "middle_button",
+        "middle_button_text",
+        "midle_button_icon",
+        "midle_icon_readmore",
+        "middle_button_effect",
+        "button_align",
+        "spacebetween",
+        "spacebetween_column",
+        "button_border_radius",
+        "padding_button",
+        "button_align_left_left",
+        "button_padding",
+        "button_text_color_normal",
+        "left_db_icon_size",
+        "button_icon_color_normal",
+        "button_text_color_hover",
+        "left_db_icon_size_hover",
+        "button_icon_color_hover",
+        "button_1_border_color_hover",
+        "button_1_transition_duration",
+        "button_border_radius_left",
+        "button_border_radius_left_vertical",
+        "button_align_right_right",
+        "button_padding_right",
+        "button_text_color_normal_right",
+        "right_db_icon_size",
+        "button_icon_color_normal_right",
+        "button_text_color_hover_right",
+        "right_db_icon_size_hover",
+        "button_icon_color_hover_right",
+        "button_2_border_color_hover",
+        "button_2_transition_duration",
+        "button_border_radius_right",
+        "button_border_radius_right_vertical",
+        "middle_width",
+        "middle_width_icon",
+        "button_icon_color_normal_middle",
+        "button_text_color_normal_middle",
+        "button_border_radius_middle",
+        "ripple_color",
+        "ripple_delay_animation"
+    ],
+    "group_control_prefixes": {
+        "container_box_shadow": "box-shadow",
+        "button_typography": "typography",
+        "btn_background_normal": "background",
+        "button_border_left": "border",
+        "btn_box_shadow_normal": "box-shadow",
+        "btn_background_hover": "background",
+        "btn_box_shadow_hover": "box-shadow",
+        "button_typography_right": "typography",
+        "btn_background_normal_right": "background",
+        "button_border_right": "border",
+        "btn_box_shadow_normal_right": "box-shadow",
+        "btn_background_hover_right": "background",
+        "btn_box_shadow_hover_right": "box-shadow",
+        "button_typography_middle": "typography",
+        "btn_background_hover_middle": "background",
+        "button_border_middle": "border",
+        "btn_box_shadow_normal_middle": "box-shadow"
+    },
+    "sections": [
+        {
+            "id": "general_section",
+            "label": "General",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "width",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Button Width",
+                    "default": {
+                        "unit": "px",
+                        "size": 200
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .dual-left, {{WRAPPER}} .dual-right": "width: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "layout_db",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Layout",
+                    "default": "row",
+                    "options": {
+                        "column": "vertical",
+                        "row": "Horizontal"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .dual-button-inner-wrapper": "flex-direction: {{VALUE}};"
+                    },
+                    "tablet_default": "row",
+                    "mobile_default": "column"
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "button_left",
+            "label": "Button 1",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "left_button_text",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Button 1",
+                    "default": "Rometheme "
+                },
+                {
+                    "id": "left_button_link",
+                    "type": "url",
+                    "responsive": false,
+                    "label": "Link",
+                    "options": [
+                        "url",
+                        "is_external",
+                        "nofollow"
+                    ]
+                },
+                {
+                    "id": "button_left_icon_spacing",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Spacing",
+                    "selectors": {
+                        "{{WRAPPER}} .left_button": "gap: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "left_button_icon",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Add Icon ?",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "left_icon_readmore",
+                    "type": "icons",
+                    "responsive": false,
+                    "label": "Icon",
+                    "default": {
+                        "value": "rtmicon rtmicon-arrow-right",
+                        "library": "rtmicons"
+                    },
+                    "condition": {
+                        "left_button_icon": "yes"
+                    }
+                },
+                {
+                    "id": "left_button_icon_position",
+                    "type": "choose",
+                    "responsive": false,
+                    "label": "Icon Position",
+                    "default": "row-reverse",
+                    "options": {
+                        "row": "Left",
+                        "row-reverse": "Right"
+                    },
+                    "condition": {
+                        "left_button_icon": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .left_button": "flex-direction: {{VALUE}};"
+                    }
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "button_right",
+            "label": "Button 2",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "right_button_text",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Button 2",
+                    "default": "Studio "
+                },
+                {
+                    "id": "right_button_link",
+                    "type": "url",
+                    "responsive": false,
+                    "label": "Link",
+                    "options": [
+                        "url",
+                        "is_external",
+                        "nofollow"
+                    ]
+                },
+                {
+                    "id": "button_right_icon_spacing",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Spacing",
+                    "selectors": {
+                        "{{WRAPPER}} .right_button": "gap: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "right_button_icon",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Add Icon ?",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "right_icon_readmore",
+                    "type": "icons",
+                    "responsive": false,
+                    "label": "Icon",
+                    "default": {
+                        "value": "rtmicon rtmicon-arrow-right",
+                        "library": "rtmicons"
+                    },
+                    "condition": {
+                        "right_button_icon": "yes"
+                    }
+                },
+                {
+                    "id": "right_button_icon_position",
+                    "type": "choose",
+                    "responsive": false,
+                    "label": "Icon Position",
+                    "default": "row-reverse",
+                    "options": {
+                        "row": "Left",
+                        "row-reverse": "Right"
+                    },
+                    "condition": {
+                        "right_button_icon": "yes"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .right_button": "flex-direction: {{VALUE}};"
+                    }
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "separator",
+            "label": "Separator",
+            "tab": "content",
+            "controls": [
+                {
+                    "id": "middle_button",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Middle Button",
+                    "default": "yes",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "middle_button_text",
+                    "type": "text",
+                    "responsive": false,
+                    "label": "Middle Text Button",
+                    "default": "or ",
+                    "condition": {
+                        "middle_button": "yes",
+                        "midle_button_icon!": "yes"
+                    }
+                },
+                {
+                    "id": "midle_button_icon",
+                    "type": "switcher",
+                    "responsive": false,
+                    "label": "Add Icon ?",
+                    "default": "no",
+                    "return_value": "yes"
+                },
+                {
+                    "id": "midle_icon_readmore",
+                    "type": "icons",
+                    "responsive": false,
+                    "label": "Icon",
+                    "default": {
+                        "value": "rtmicon rtmicon-play",
+                        "library": "rtmicons"
+                    },
+                    "condition": {
+                        "midle_button_icon": "yes"
+                    }
+                },
+                {
+                    "id": "middle_button_effect",
+                    "type": "select",
+                    "responsive": false,
+                    "label": "Effect",
+                    "default": "",
+                    "options": {
+                        "": "None",
+                        "ripple-effect": "Ripple",
+                        "pulse-effect": "Pulse"
+                    }
+                }
+            ],
+            "group_controls": []
+        },
+        {
+            "id": "wrapper_style",
+            "label": "Wrapper",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "button_align",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": " Alignment",
+                    "default": "center",
+                    "options": {
+                        "flex-start": "Left",
+                        "center": "Center",
+                        "flex-end": "Right"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .dual-button-outer-wrapper": "justify-content: {{VALUE}} ;"
+                    }
+                },
+                {
+                    "id": "spacebetween",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": 0
+                    },
+                    "condition": {
+                        "layout_db": "row"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .dual-button-inner-wrapper": "gap: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "spacebetween_column",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Spacing",
+                    "default": {
+                        "unit": "px",
+                        "size": 1
+                    },
+                    "condition": {
+                        "layout_db": "column"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .dual-button-inner-wrapper": "gap: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "button_border_radius",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .dual-button-inner-wrapper ": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};",
+                        "{{WRAPPER}} .left_button, {{WRAPPER}} .dual-left": "border-radius: {{TOP}}{{UNIT}} 0{{UNIT}} 0{{UNIT}} {{LEFT}}{{UNIT}};",
+                        "{{WRAPPER}} .right_button, {{WRAPPER}} .dual-right": "border-radius: 0{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} 0{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "padding_button",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "default": {
+                        "top": 0,
+                        "right": 0,
+                        "bottom": 0,
+                        "left": 0,
+                        "unit": "px",
+                        "isLinked": true
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}}  .dual-button-inner-wrapper": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "container_box_shadow",
+                    "group_type": "box-shadow",
+                    "selector": "{{WRAPPER}} .dual-button-inner-wrapper"
+                }
+            ]
+        },
+        {
+            "id": "button_left_style_section",
+            "label": "Button 1",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "button_align_left_left",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "default": "center",
+                    "options": {
+                        "start": "Left",
+                        "center": "Center",
+                        "end": "Right"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .left_button": "justify-content: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "button_padding",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "default": {
+                        "top": 0,
+                        "right": 0,
+                        "bottom": 0,
+                        "left": 0,
+                        "unit": "px",
+                        "isLinked": true
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .dual-left": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "button_text_color_normal",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} .left_button": "color : {{VALUE}}"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "left_db_icon_size",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Icon Size",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-icon-left-button ": "font-size: {{SIZE}}{{UNIT}}; width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "button_icon_color_normal",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Icon Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-icon-left-button": "color : {{VALUE}}"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "button_text_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} a:hover  .left_button  ": "color : {{VALUE}}"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "left_db_icon_size_hover",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Icon Size",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} a:hover .rkit-icon-left-button ": "font-size: {{SIZE}}{{UNIT}}; width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "button_icon_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Icon Color",
+                    "selectors": {
+                        "{{WRAPPER}} a:hover .rkit-icon-left-button ": "color : {{VALUE}}"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "button_1_border_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Border Color",
+                    "condition": {
+                        "button_border_left_border!": ""
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .dual-left:hover": "border-color: {{VALUE}}"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "button_1_transition_duration",
+                    "type": "slider",
+                    "responsive": false,
+                    "label": "Transition Duration",
+                    "default": {
+                        "unit": "s",
+                        "size": 0.3
+                    },
+                    "size_units": [
+                        "s",
+                        "ms"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .dual-left": "transition: all {{SIZE}}{{UNIT}} ease-in-out;",
+                        "{{WRAPPER}} .dual-left .dual-text": "transition: all {{SIZE}}{{UNIT}} ease-in-out;",
+                        "{{WRAPPER}} .dual-left .rkit-icon-left-button": "transition: all {{SIZE}}{{UNIT}} ease-in-out;"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "button_border_radius_left",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "default": {
+                        "top": 30,
+                        "right": 0,
+                        "bottom": 0,
+                        "left": 30,
+                        "unit": "px",
+                        "isLinked": false
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "layout_db": "row"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .left_button, {{WRAPPER}} .dual-left, {{WRAPPER}} .dual-left::before": "border-radius:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "button_border_radius_left_vertical",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "default": {
+                        "top": 30,
+                        "right": 30,
+                        "bottom": 30,
+                        "left": 30,
+                        "unit": "px",
+                        "isLinked": true
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "layout_db": "column"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .left_button, {{WRAPPER}} .dual-left, {{WRAPPER}} .dual-left::before": "border-radius:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    },
+                    "tablet_default": {
+                        "top": 30,
+                        "right": 30,
+                        "bottom": 30,
+                        "left": 30,
+                        "unit": "px",
+                        "isLinked": true
+                    },
+                    "mobile_default": {
+                        "top": 30,
+                        "right": 30,
+                        "bottom": 30,
+                        "left": 30,
+                        "unit": "px",
+                        "isLinked": true
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "button_typography",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .left_button"
+                },
+                {
+                    "name": "btn_background_normal",
+                    "group_type": "background",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .dual-left ",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "button_border_left",
+                    "group_type": "border",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .dual-left"
+                },
+                {
+                    "name": "btn_box_shadow_normal",
+                    "group_type": "box-shadow",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .dual-left::before"
+                },
+                {
+                    "name": "btn_background_hover",
+                    "group_type": "background",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .dual-left:hover",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "btn_box_shadow_hover",
+                    "group_type": "box-shadow",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .dual-left:hover"
+                }
+            ]
+        },
+        {
+            "id": "button_right_style_section",
+            "label": "Button 2",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "button_align_right_right",
+                    "type": "choose",
+                    "responsive": true,
+                    "label": "Alignment",
+                    "default": "center",
+                    "options": {
+                        "start": "Left",
+                        "center": "Center",
+                        "end": "Right"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .right_button": "justify-content: {{VALUE}};"
+                    }
+                },
+                {
+                    "id": "button_padding_right",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Padding",
+                    "default": {
+                        "top": 0,
+                        "right": 0,
+                        "bottom": 0,
+                        "left": 0,
+                        "unit": "px",
+                        "isLinked": true
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .dual-right": "padding: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "button_text_color_normal_right",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} .right_button": "color : {{VALUE}}"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "right_db_icon_size",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Icon Size",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-icon-right-button ": "font-size: {{SIZE}}{{UNIT}}; width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "button_icon_color_normal_right",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Icon Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-icon-right-button": "color : {{VALUE}}"
+                    },
+                    "state_tab": "Normal"
+                },
+                {
+                    "id": "button_text_color_hover_right",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} a:hover  .right_button  ": "color : {{VALUE}}"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "right_db_icon_size_hover",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Icon Size",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} a:hover     .rkit-icon-right-button ": "font-size: {{SIZE}}{{UNIT}}; width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "button_icon_color_hover_right",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Icon Color",
+                    "selectors": {
+                        "{{WRAPPER}} a:hover .rkit-icon-right-button ": "color : {{VALUE}}"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "button_2_border_color_hover",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Border Color",
+                    "condition": {
+                        "button_border_right_border!": ""
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .dual-right:hover": "border-color: {{VALUE}};"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "button_2_transition_duration",
+                    "type": "slider",
+                    "responsive": false,
+                    "label": "Transition Duration",
+                    "default": {
+                        "unit": "s",
+                        "size": 0.3
+                    },
+                    "size_units": [
+                        "s",
+                        "ms"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .dual-right": "transition: all {{SIZE}}{{UNIT}} ease-in-out;",
+                        "{{WRAPPER}} .dual-right .dual-text": "transition: all {{SIZE}}{{UNIT}} ease-in-out;",
+                        "{{WRAPPER}} .dual-right .rkit-icon-right-button": "transition: all {{SIZE}}{{UNIT}} ease-in-out;"
+                    },
+                    "state_tab": "Hover"
+                },
+                {
+                    "id": "button_border_radius_right",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "default": {
+                        "top": 0,
+                        "right": 30,
+                        "bottom": 30,
+                        "left": 0,
+                        "unit": "px",
+                        "isLinked": false
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "layout_db": "row"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .right_button, {{WRAPPER}} .dual-right, {{WRAPPER}} .dual-right::before": "border-radius:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    },
+                    "tablet_default": {
+                        "top": 0,
+                        "right": 30,
+                        "bottom": 30,
+                        "left": 0,
+                        "unit": "px",
+                        "isLinked": false
+                    },
+                    "mobile_default": {
+                        "top": 30,
+                        "right": 30,
+                        "bottom": 30,
+                        "left": 30,
+                        "unit": "px",
+                        "isLinked": true
+                    }
+                },
+                {
+                    "id": "button_border_radius_right_vertical",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "default": {
+                        "top": 30,
+                        "right": 30,
+                        "bottom": 30,
+                        "left": 30,
+                        "unit": "px",
+                        "isLinked": true
+                    },
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "condition": {
+                        "layout_db": "column"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .right_button, {{WRAPPER}} .dual-right, {{WRAPPER}} .dual-right::before": "border-radius:{{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    },
+                    "tablet_default": {
+                        "top": 30,
+                        "right": 30,
+                        "bottom": 30,
+                        "left": 30,
+                        "unit": "px",
+                        "isLinked": true
+                    },
+                    "mobile_default": {
+                        "top": 30,
+                        "right": 30,
+                        "bottom": 30,
+                        "left": 30,
+                        "unit": "px",
+                        "isLinked": true
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "button_typography_right",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .right_button"
+                },
+                {
+                    "name": "btn_background_normal_right",
+                    "group_type": "background",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .dual-right ",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "button_border_right",
+                    "group_type": "border",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .dual-right"
+                },
+                {
+                    "name": "btn_box_shadow_normal_right",
+                    "group_type": "box-shadow",
+                    "state_tab": "Normal",
+                    "selector": "{{WRAPPER}} .dual-right::before"
+                },
+                {
+                    "name": "btn_background_hover_right",
+                    "group_type": "background",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .dual-right:hover",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "btn_box_shadow_hover_right",
+                    "group_type": "box-shadow",
+                    "state_tab": "Hover",
+                    "selector": "{{WRAPPER}} .dual-right:hover"
+                }
+            ]
+        },
+        {
+            "id": "button_middle_style_section",
+            "label": "Separator",
+            "tab": "style",
+            "controls": [
+                {
+                    "id": "middle_width",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Width",
+                    "default": {
+                        "unit": "px",
+                        "size": 25
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .middle": "width: {{SIZE}}{{UNIT}}; height: {{SIZE}}{{UNIT}};",
+                        "{{WRAPPER}} .middle-button.ripple-effect": "width: calc( 5px + {{SIZE}}{{UNIT}}); height: calc(5px + {{SIZE}}{{UNIT}});"
+                    }
+                },
+                {
+                    "id": "middle_width_icon",
+                    "type": "slider",
+                    "responsive": true,
+                    "label": "Icon Size",
+                    "default": {
+                        "unit": "px",
+                        "size": 12
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-icon-middle-button": "font-size: {{SIZE}}{{UNIT}}; width: {{SIZE}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "button_icon_color_normal_middle",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Icon Color",
+                    "selectors": {
+                        "{{WRAPPER}} .rkit-icon-middle-button": "color : {{VALUE}}"
+                    }
+                },
+                {
+                    "id": "button_text_color_normal_middle",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Text Color",
+                    "selectors": {
+                        "{{WRAPPER}} .middle": "color : {{VALUE}}"
+                    }
+                },
+                {
+                    "id": "button_border_radius_middle",
+                    "type": "dimensions",
+                    "responsive": true,
+                    "label": "Border Radius",
+                    "size_units": [
+                        "px",
+                        "%",
+                        "em",
+                        "rem"
+                    ],
+                    "selectors": {
+                        "{{WRAPPER}} .middle, {{WRAPPER}} .middle-button.ripple-effect, {{WRAPPER}} .middle-button.ripple-effect:before, {{WRAPPER}} .middle-button.ripple-effect:after": "border-radius: {{TOP}}{{UNIT}} {{RIGHT}}{{UNIT}} {{BOTTOM}}{{UNIT}} {{LEFT}}{{UNIT}};"
+                    }
+                },
+                {
+                    "id": "ripple_color",
+                    "type": "color",
+                    "responsive": false,
+                    "label": "Ripple Color",
+                    "condition": {
+                        "middle_button_effect": "ripple-effect"
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .ripple-effect, {{WRAPPER}} .ripple-effect:before, {{WRAPPER}} .ripple-effect:after": "background-color : {{VALUE}}"
+                    }
+                },
+                {
+                    "id": "ripple_delay_animation",
+                    "type": "slider",
+                    "responsive": false,
+                    "label": "Delay Time",
+                    "default": {
+                        "unit": "s",
+                        "size": 2
+                    },
+                    "size_units": [
+                        "s"
+                    ],
+                    "condition": {
+                        "middle_button_effect": [
+                            "ripple-effect",
+                            "pulse-effect"
+                        ]
+                    },
+                    "selectors": {
+                        "{{WRAPPER}} .ripple-effect, {{WRAPPER}} .pulse-effect": "--default-delay-time: {{SIZE}}{{UNIT}}"
+                    }
+                }
+            ],
+            "group_controls": [
+                {
+                    "name": "button_typography_middle",
+                    "group_type": "typography",
+                    "selector": "{{WRAPPER}} .middle, {{WRAPPER}} .middle-button "
+                },
+                {
+                    "name": "btn_background_hover_middle",
+                    "group_type": "background",
+                    "selector": "{{WRAPPER}} .middle",
+                    "types": [
+                        "classic",
+                        "gradient"
+                    ]
+                },
+                {
+                    "name": "button_border_middle",
+                    "group_type": "border",
+                    "selector": "  {{WRAPPER}} .middle"
+                },
+                {
+                    "name": "btn_box_shadow_normal_middle",
+                    "group_type": "box-shadow",
+                    "selector": "{{WRAPPER}} .middle"
+                }
+            ]
+        }
+    ]
+}
