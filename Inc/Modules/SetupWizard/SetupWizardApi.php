@@ -20,7 +20,6 @@ class SetupWizardApi
     {
         if (wp_doing_ajax()) {
             add_action('wp_ajax_rtmkit_plugin_status_check', [$this, 'plugin_status_check']);
-            add_action('wp_ajax_rtmkit_newsletter_subscribe', [$this, 'newsletter_subscribe']);
             add_action('wp_ajax_rtmkit_rtm_wizard_finish', [$this, 'rtm_wizard_finish']);
         }
     }

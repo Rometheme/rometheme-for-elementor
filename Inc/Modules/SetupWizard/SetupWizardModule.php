@@ -90,6 +90,7 @@ class SetupWizardModule
             return;
         }
 
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin page slug check after manage_options capability guard.
         $current_page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
         // Do not redirect unless currently on the setup wizard page.
         if ($current_page === 'rtmkit-setup-wizard') {

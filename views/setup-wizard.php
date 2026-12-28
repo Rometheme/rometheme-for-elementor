@@ -2,7 +2,8 @@
 
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-$current_step = isset($_GET['step']) ? intval($_GET['step']) : 1;
+// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only setup wizard step indicator.
+$current_step = isset($_GET['step']) ? absint(wp_unslash($_GET['step'])) : 1;
 $proCurrentVersion = get_plugin_data(WP_PLUGIN_DIR . '/romethemekit-pro/RomeTheme_pro.php')['Version'] ?? null;
 $formCurrentVersion = get_plugin_data(WP_PLUGIN_DIR . '/romethemeform/rometheme-form.php')['Version'] ?? null;
 $showModules = [

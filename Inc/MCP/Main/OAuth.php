@@ -293,6 +293,20 @@ final class OAuth
      */
     public static function register_client(\WP_REST_Request $request)
     {
+        $remote_ip = isset($_SERVER['REMOTE_ADDR'])
+            ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR']))
+            : 'unknown';
+        $rate_key   = 'rtmkit_oauth_dcr_' . md5($remote_ip);
+        $rate_count = (int) get_transient($rate_key);
+        if ($rate_count >= 10) {
+            return self::error('too_many_requests', 'Too many client registrations. Please try again later.', 429);
+        }
+
+        $clients = self::get_clients();
+        if (count($clients) >= 50) {
+            return self::error('too_many_requests', 'Maximum registered OAuth clients limit reached.', 429);
+        }
+
         $body = $request->get_json_params();
         if (!is_array($body)) {
             $body = $request->get_body_params();
@@ -341,9 +355,9 @@ final class OAuth
             $response['client_secret_expires_at'] = 0;
         }
 
-        $clients = self::get_clients();
         $clients[$client_id] = $client;
         self::save_clients($clients);
+        set_transient($rate_key, $rate_count + 1, HOUR_IN_SECONDS);
 
         return self::json($response, 201);
     }

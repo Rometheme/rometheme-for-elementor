@@ -59,6 +59,7 @@ class SubmissionModule
     {
         $submissionTable = new \RTMKit\Modules\Submission\SubmissionTable();
         $submissionTable->prepare_items();
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin page slug for form hidden field; AJAX caller verifies nonce.
         $request_page = isset($_REQUEST['page']) ? sanitize_key(wp_unslash($_REQUEST['page'])) : '';
 ?>
         <div class="card rounded-4">

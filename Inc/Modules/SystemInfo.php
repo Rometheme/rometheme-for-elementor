@@ -2,6 +2,10 @@
 
 namespace RTMKit\Modules;
 
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 /**
  * Collects WordPress, PHP, theme, plugin, and database environment details.
  */

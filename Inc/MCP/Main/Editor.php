@@ -26,7 +26,8 @@ final class Editor
             ]) . ';', 'before');
         }
 
-        $post_id = isset($_GET['post']) ? (int) $_GET['post'] : (int) get_the_ID();
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only Elementor editor post ID; capability checked on the next line.
+        $post_id = isset($_GET['post']) ? absint(wp_unslash($_GET['post'])) : (int) get_the_ID();
         if ($post_id > 0 && current_user_can('edit_post', $post_id)) {
             self::enqueue_live_sync($post_id, 'editor');
         }
@@ -38,6 +39,7 @@ final class Editor
             return;
         }
         // Do not double-inject inside Elementor's own preview iframe (the editor shell handles it).
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only Elementor preview detection flag.
         if (isset($_GET['elementor-preview'])) {
             return;
         }

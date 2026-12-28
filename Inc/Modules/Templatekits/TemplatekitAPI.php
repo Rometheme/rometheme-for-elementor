@@ -47,18 +47,26 @@ class TemplatekitAPI
         }
 
         if (isset($_POST['template'])) {
-            $template = sanitize_text_field(wp_unslash($_POST['template']));
+            $template = sanitize_key(wp_unslash($_POST['template']));
             ob_start();
             $datas = $this->get_template_data($template);
 
             // Allow addons (e.g. Template Kit Pro) to override the view file.
-            $view = apply_filters('rtmkit_templatekit_view', $template, $template, $datas);
+            $view = sanitize_key((string) apply_filters('rtmkit_templatekit_view', $template, $template, $datas));
 
             if ($template === 'all') {
                 $view = 'templatekits';
             }
 
-            require_once RTM_KIT_DIR . 'views/' . $view . '_templates.php';
+            $views_base = realpath(RTM_KIT_DIR . 'views');
+            $view_file  = realpath(RTM_KIT_DIR . 'views/' . $view . '_templates.php');
+
+            if (false === $views_base || false === $view_file || 0 !== strpos($view_file, $views_base . DIRECTORY_SEPARATOR)) {
+                ob_end_clean();
+                wp_send_json_error('Invalid template view.', 400);
+            }
+
+            require_once $view_file;
             $render = ob_get_clean();
             wp_send_json_success($render);
         } else {
@@ -639,22 +647,33 @@ class TemplatekitAPI
         require_once ABSPATH . '/wp-admin/includes/class-wp-filesystem-direct.php';
         $file_system_direct = new \WP_Filesystem_Direct(false);
 
-        // $template = $_GET['template'];
         $template = sanitize_text_field(
             wp_unslash($_GET['template'] ?? '')
         );
 
-        $upload_dir = wp_upload_dir();
-        $custom_dir = $upload_dir['basedir'] . '/rometheme_template';
-        $template_dir = $custom_dir . '/' . $template;
-        if ($file_system_direct->rmdir($template_dir, true)) {
+        if ('' === $template || !preg_match('/\A[A-Za-z0-9_-]+\z/', $template)) {
+            wp_send_json_error('Invalid template identifier.', 400);
+        }
+
+        $upload_dir   = wp_upload_dir();
+        $custom_dir   = $upload_dir['basedir'] . '/rometheme_template';
+        $base_real    = realpath($custom_dir);
+        $target_real  = realpath($custom_dir . '/' . $template);
+
+        if (false === $base_real || false === $target_real || 0 !== strpos($target_real, $base_real . DIRECTORY_SEPARATOR)) {
+            wp_send_json_error('Invalid template path.', 400);
+        }
+
+        if ($file_system_direct->rmdir($target_real, true)) {
             $option = get_option('rtm_template_installed');
-            unset($option[$template]);
-            update_option('rtm_template_installed', $option);
+            if (is_array($option)) {
+                unset($option[$template]);
+                update_option('rtm_template_installed', $option);
+            }
             delete_option('rtm_import_template_' . $template);
             wp_send_json_success('Delete Success');
         } else {
-            wp_send_json_error('Failed to Delete Template directory' . $template_dir);
+            wp_send_json_error('Failed to delete template directory.');
         }
     }
 
@@ -669,9 +688,14 @@ class TemplatekitAPI
         $template       = isset($_POST['template']) ? sanitize_text_field(wp_unslash($_POST['template'])) : '';
         $path           = isset($_POST['path']) ? sanitize_text_field(wp_unslash($_POST['path'])) : '';
         $template_name  = isset($_POST['template_name']) ? sanitize_text_field(wp_unslash($_POST['template_name'])) : '';
+
+        if ('' === $template || !preg_match('/\A[A-Za-z0-9_-]+\z/', $template)) {
+            wp_send_json_error('Invalid template identifier.', 400);
+        }
+
         $upload_dir     = wp_upload_dir();
         $template_dir   = $upload_dir['basedir'] . '/rometheme_template';
-        $fullPath       = $template_dir . '/' . $template . '/' . $path;
+        $fullPath       = $template_dir . '/' . $template . '/' . ltrim($path, '/\\');
         $transient_id   = 'rtm_import_progress_' . $template . '_' . $template_name;
 
         switch ($step) {
@@ -687,16 +711,29 @@ class TemplatekitAPI
             // STEP 2: VALIDATE FILE
             // ------------------------------------------------
             case 'validate':
-                if (!file_exists($fullPath)) {
-                    set_transient($transient_id, ['progress' => 100, 'message' => 'File not found!'], 60);
-                    wp_send_json_error('File tidak ditemukan');
+                if ('' === $path || false !== strpos($path, '..') || !preg_match('/\.json\z/i', $path)) {
+                    set_transient($transient_id, ['progress' => 100, 'message' => 'Invalid template file path!'], 60);
+                    wp_send_json_error('Invalid template file path.', 400);
                 }
 
-                $json_data = file_get_contents($fullPath);
+                $base_real   = realpath($template_dir . '/' . $template);
+                $target_real = realpath($fullPath);
+
+                if (
+                    false === $base_real
+                    || false === $target_real
+                    || 0 !== strpos($target_real, $base_real . DIRECTORY_SEPARATOR)
+                    || !is_file($target_real)
+                ) {
+                    set_transient($transient_id, ['progress' => 100, 'message' => 'File not found!'], 60);
+                    wp_send_json_error('File not found.', 404);
+                }
+
+                $json_data = file_get_contents($target_real);
                 $template_data = json_decode($json_data, true);
                 if (json_last_error() !== JSON_ERROR_NONE) {
                     set_transient($transient_id, ['progress' => 100, 'message' => 'Invalid JSON file!'], 60);
-                    wp_send_json_error('File JSON tidak valid.');
+                    wp_send_json_error('Invalid JSON file.');
                 }
 
                 set_transient($transient_id, ['progress' => 25, 'message' => 'Validated successfully...'], 60);
@@ -923,10 +960,13 @@ class TemplatekitAPI
             wp_unslash($_POST['template'] ?? '')
         );
         $op = get_option('rtm_import_template_' . $template, []);
+        $keyTemplate = null;
 
-        foreach ($op as $k => $v) {
-            if ($id == $v) {
-                $keyTemplate  = $k;
+        if (is_array($op)) {
+            foreach ($op as $k => $v) {
+                if ($id == $v) {
+                    $keyTemplate = $k;
+                }
             }
         }
 
@@ -938,8 +978,10 @@ class TemplatekitAPI
         }
 
         if (wp_delete_post($id, true)) {
-            unset($op[$keyTemplate]);
-            update_option('rtm_import_template_' . $template, $op);
+            if (null !== $keyTemplate && is_array($op)) {
+                unset($op[$keyTemplate]);
+                update_option('rtm_import_template_' . $template, $op);
+            }
             wp_send_json_success('success');
         }
     }
@@ -970,7 +1012,15 @@ class TemplatekitAPI
         foreach ($data as &$item) {
             if (is_array($item)) {
                 if (isset($item['_mask_image']['url'])) {
-                    $url = $item['_mask_image']['url'];
+                    $url = esc_url_raw((string) $item['_mask_image']['url']);
+
+                    if (
+                        '' === $url
+                        || !wp_http_validate_url($url)
+                        || !preg_match('/\.(jpe?g|png|gif|webp|svg)(\?.*)?$/i', $url)
+                    ) {
+                        continue;
+                    }
 
                     $attachment_id = media_sideload_image($url, 0, null, 'id');
 

@@ -72,28 +72,49 @@ class EditorCanvas
 
     public function get_installed_templates()
     {
+        check_ajax_referer('rtm_template_nonce', 'wpnonce');
+
         // SECURITY FIX: Add capability check to prevent IDOR vulnerability
         if (!current_user_can('manage_options')) {
-            wp_send_json_error('Access Denied: Insufficient permissions');
+            wp_send_json_error('Access Denied: Insufficient permissions', 403);
             wp_die();
         }
 
         $templates = get_option('rtm_template_installed', []);
         $upload_dir = wp_upload_dir();
         $rtmTemplateDir = $upload_dir['basedir'] . '/rometheme_template';
+        $base_real = realpath($rtmTemplateDir);
         $data = [];
 
+        if (false === $base_real || !is_array($templates)) {
+            wp_send_json_success($data);
+        }
+
         foreach ($templates as $template => $v) {
-            $id = $v['template_id'];
-            $manifest = json_decode(file_get_contents($rtmTemplateDir . '/' . $template . '/manifest.json'));
-            foreach ($manifest->templates as $i => $v) {
-                if (stripos($v->name, 'home') !== false) {
-                    $preview = $v->preview_url;
+            if (!is_string($template) || !preg_match('/\A[A-Za-z0-9_-]+\z/', $template)) {
+                continue;
+            }
+
+            $manifest_path = realpath($rtmTemplateDir . '/' . $template . '/manifest.json');
+            if (false === $manifest_path || 0 !== strpos($manifest_path, $base_real . DIRECTORY_SEPARATOR) || !is_file($manifest_path)) {
+                continue;
+            }
+
+            $id = $v['template_id'] ?? '';
+            $manifest = json_decode(file_get_contents($manifest_path));
+            if (!$manifest || empty($manifest->templates) || !is_array($manifest->templates)) {
+                continue;
+            }
+
+            $preview = '';
+            foreach ($manifest->templates as $item) {
+                if (isset($item->name) && stripos($item->name, 'home') !== false) {
+                    $preview = $item->preview_url ?? '';
                 }
             }
             $data[$template] = [
                 'id' => $id,
-                'name' => $manifest->title,
+                'name' => $manifest->title ?? '',
                 'image_preview_url' =>  \RTMKit\Modules\Templatekits\TemplatekitModule::instance()->get_template_image_preview_url($id),
                 'preview_url' => $preview
             ];
@@ -104,33 +125,37 @@ class EditorCanvas
 
     public function get_installed_template()
     {
+        check_ajax_referer('rtm_template_nonce', 'wpnonce');
+
         // SECURITY FIX: Add capability check to prevent IDOR vulnerability
         if (!current_user_can('manage_options')) {
-            wp_send_json_error('Access Denied: Insufficient permissions');
+            wp_send_json_error('Access Denied: Insufficient permissions', 403);
             wp_die();
         }
 
-        $nonce = isset($_POST['wpnonce'])
-            ? sanitize_key(wp_unslash($_POST['wpnonce']))
-            : '';
-            
-        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        if (!wp_verify_nonce($nonce, 'rtm_template_nonce')) {
-            wp_send_json_error('Access Denied');
-            wp_die();
-        }
-
-        // $hashId = $_POST['template'];
         $hashId = isset($_POST['template'])
             ? sanitize_text_field(wp_unslash($_POST['template']))
             : '';
 
+        if ('' === $hashId || !preg_match('/\A[A-Za-z0-9_-]+\z/', $hashId)) {
+            wp_send_json_error('Invalid template identifier.', 400);
+        }
+
         $upload_dir = wp_upload_dir();
         $rtmTemplateDir = $upload_dir['basedir'] . '/rometheme_template';
+        $base_real = realpath($rtmTemplateDir);
+        $manifest_path = realpath($rtmTemplateDir . '/' . $hashId . '/manifest.json');
+
+        if (false === $base_real || false === $manifest_path || 0 !== strpos($manifest_path, $base_real . DIRECTORY_SEPARATOR) || !is_file($manifest_path)) {
+            wp_send_json_error('Template manifest not found.', 404);
+        }
+
         $imported = get_option('rtm_import_template_' . $hashId, []);
-        $manifest = json_decode(file_get_contents($rtmTemplateDir . '/' . $hashId . '/manifest.json'), true);
+        $manifest = json_decode(file_get_contents($manifest_path), true);
         $rtmTemplateUrl = $upload_dir['baseurl'] . '/rometheme_template/' . $hashId;
-        $manifest['path_url'] = $rtmTemplateUrl;
+        if (is_array($manifest)) {
+            $manifest['path_url'] = $rtmTemplateUrl;
+        }
 
         $data = [
             "imported" => $imported,
@@ -311,44 +336,6 @@ class EditorCanvas
 <?php
     }
 
-    // public function fetch_layout_lib()
-    // {
-
-    //     if (!isset($_GET['wpnonce']) || !wp_verify_nonce($_GET['wpnonce'], 'rtm_template_nonce')) {
-    //         wp_send_json_error('Access Denied');
-    //         wp_die();
-    //     }
-
-    //     $url = "https://api.rometheme.pro/wp-json/public/get_layout_api/";
-    //     $ck = 'ck_p2ke51ckfmb42kefnw67krk93wwjawj6';
-    //     $cs = 'cs_djg1rrp51rn6hvj5ck76x75u99ec8e19';
-
-    //     if (isset($_GET['id'])) {
-    //         $url .= '?id=' . $_GET['id'];
-    //     }
-
-    //     $ch = curl_init();
-    //     // Header requesting a JSON response
-    //     $headers = [
-    //         'Accept: application/json'
-    //     ];
-    //     // Configure cURL options
-    //     curl_setopt($ch, CURLOPT_URL, $url);
-    //     curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-    //     curl_setopt($ch, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
-    //     curl_setopt($ch, CURLOPT_USERPWD, "$ck:$cs");
-    //     curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
-
-    //     // Execute request
-    //     $response = json_decode(curl_exec($ch), true);
-
-    //     if (curl_errno($ch)) {
-    //         wp_send_json_error('Error:' . curl_error($ch));
-    //     } else {
-    //         wp_send_json($response);
-    //     }
-    // }
-
     public function fetch_layout_lib()
     {
         if (
@@ -379,16 +366,12 @@ class EditorCanvas
             );
         }
 
-        $ck = 'ck_p2ke51ckfmb42kefnw67krk93wwjawj6';
-        $cs = 'cs_djg1rrp51rn6hvj5ck76x75u99ec8e19';
-
         $response = wp_remote_get(
             $url,
             [
                 'timeout' => 30,
                 'headers' => [
                     'Accept' => 'application/json',
-                    'Authorization' => 'Basic ' . base64_encode($ck . ':' . $cs),
                 ],
             ]
         );
@@ -409,7 +392,7 @@ class EditorCanvas
 
         $include_pro = (bool) apply_filters('rtmkit_include_pro_templatekits', false);
 
-        if (empty($id) && !$include_pro && is_array($data)) {
+        if (!$include_pro && is_array($data)) {
             $is_pro_entry = static function ($item): bool {
                 if (!is_array($item)) {
                     return false;
@@ -419,7 +402,23 @@ class EditorCanvas
                 return $type === 'pro' || $plan === 'pro' || !empty($item['is_pro']);
             };
 
-            if (isset($data['template']) && is_array($data['template'])) {
+            if (!empty($id)) {
+                if ($is_pro_entry($data)) {
+                    wp_send_json_error('This template requires RTMKit Pro.', 403);
+                }
+                if (isset($data['template']) && is_array($data['template'])) {
+                    if ($is_pro_entry($data['template'])) {
+                        wp_send_json_error('This template requires RTMKit Pro.', 403);
+                    }
+                    if (array_is_list($data['template'])) {
+                        $filtered = array_values(array_filter($data['template'], static fn ($item) => !$is_pro_entry($item)));
+                        if (empty($filtered) && !empty($data['template'])) {
+                            wp_send_json_error('This template requires RTMKit Pro.', 403);
+                        }
+                        $data['template'] = $filtered;
+                    }
+                }
+            } elseif (isset($data['template']) && is_array($data['template'])) {
                 $data['template'] = array_values(array_filter($data['template'], static fn ($item) => !$is_pro_entry($item)));
             } elseif (array_is_list($data)) {
                 $data = array_values(array_filter($data, static fn ($item) => !$is_pro_entry($item)));
