@@ -235,6 +235,13 @@ final class TemplateKitService {
 			return new WP_Error( 'rtmkit_dashboard_kit_download', __( 'Downloaded template kit is not a valid ZIP archive.', 'rometheme-for-elementor' ), array( 'status' => 502 ) );
 		}
 
+		if ( method_exists( $api, 'validate_zip_buffer' ) ) {
+			$zip_check = $api->validate_zip_buffer( $zip );
+			if ( is_wp_error( $zip_check ) ) {
+				return $zip_check;
+			}
+		}
+
 		$upload_dir = wp_upload_dir();
 		$tmp_dir    = trailingslashit( $upload_dir['basedir'] ) . 'rometheme_template/tmp/';
 		if ( ! file_exists( $tmp_dir ) ) {

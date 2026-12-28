@@ -373,6 +373,11 @@ class TemplatekitAPI
             return $return ? false : wp_send_json_error($file_content->get_error_message(), 502);
         }
 
+        $zip_check = $this->validate_zip_buffer($file_content);
+        if (is_wp_error($zip_check)) {
+            return $return ? false : wp_send_json_error($zip_check->get_error_message(), 400);
+        }
+
         if (false === file_put_contents($tempFile, $file_content)) {
             return $return ? false : wp_send_json_error('Failed to save template file.', 500);
         }
@@ -395,6 +400,86 @@ class TemplatekitAPI
                 wp_send_json_error('Failed to extract template.', 400);
             }
         }
+    }
+
+    /**
+     * Inspects a ZIP archive purely in memory (via its Central Directory) before
+     * any bytes are persisted to disk, rejecting path traversal or executable/code files.
+     *
+     * @param string $zip_bytes Raw ZIP archive bytes.
+     * @return true|\WP_Error True if all entries are safe, or WP_Error on violation.
+     */
+    public function validate_zip_buffer($zip_bytes)
+    {
+        if (!is_string($zip_bytes) || strlen($zip_bytes) < 22 || substr($zip_bytes, 0, 2) !== 'PK') {
+            return new \WP_Error('rtmkit_invalid_zip', __('Downloaded template kit is not a valid ZIP archive.', 'rometheme-for-elementor'), ['status' => 400]);
+        }
+
+        // Locate End of Central Directory (EOCD) record (PK\x05\x06) within the trailing 65KB.
+        $len         = strlen($zip_bytes);
+        $search_from = max(0, $len - 65557);
+        $eocd_pos    = strrpos(substr($zip_bytes, $search_from), "PK\x05\x06");
+        if (false === $eocd_pos) {
+            return new \WP_Error('rtmkit_invalid_zip', __('Template kit archive is corrupted or incomplete.', 'rometheme-for-elementor'), ['status' => 400]);
+        }
+        $eocd_pos += $search_from;
+
+        $eocd = unpack('ventries/Vcd_size/Vcd_offset', substr($zip_bytes, $eocd_pos + 10, 10));
+        if (!is_array($eocd) || $eocd['cd_offset'] + $eocd['cd_size'] > $eocd_pos) {
+            return new \WP_Error('rtmkit_invalid_zip', __('Template kit archive directory is invalid.', 'rometheme-for-elementor'), ['status' => 400]);
+        }
+
+        // Non-code allowlist (no PHP, JS, shell scripts, executables, or .htaccess allowed).
+        $allowed_ext = ['jpg', 'jpeg', 'png', 'gif', 'svg', 'webp', 'json', 'css', 'txt', 'md', 'html', 'htm', 'xml', 'woff', 'woff2', 'ttf', 'otf', 'eot'];
+
+        $offset  = (int) $eocd['cd_offset'];
+        $cd_end  = $offset + (int) $eocd['cd_size'];
+        $entries = (int) $eocd['entries'];
+
+        for ($i = 0; $i < $entries && $offset + 46 <= $cd_end; $i++) {
+            if (substr($zip_bytes, $offset, 4) !== "PK\x01\x02") {
+                return new \WP_Error('rtmkit_invalid_zip', __('Template kit archive header is invalid.', 'rometheme-for-elementor'), ['status' => 400]);
+            }
+
+            $lens      = unpack('vname_len/vextra_len/vcomment_len', substr($zip_bytes, $offset + 28, 6));
+            $name_len  = (int) $lens['name_len'];
+            $entry_end = $offset + 46 + $name_len + (int) $lens['extra_len'] + (int) $lens['comment_len'];
+            if ($entry_end > $cd_end) {
+                return new \WP_Error('rtmkit_invalid_zip', __('Template kit archive entry is truncated.', 'rometheme-for-elementor'), ['status' => 400]);
+            }
+
+            $entry_name = substr($zip_bytes, $offset + 46, $name_len);
+            $offset     = $entry_end;
+
+            if ('' === $entry_name || substr($entry_name, -1) === '/') {
+                continue;
+            }
+
+            if (false !== strpos($entry_name, "\0")) {
+                return new \WP_Error('rtmkit_invalid_zip', __('Template kit archive contains invalid filenames.', 'rometheme-for-elementor'), ['status' => 400]);
+            }
+
+            $normalized = str_replace('\\', '/', $entry_name);
+            if (false !== strpos($normalized, '../') || substr($normalized, 0, 1) === '/' || preg_match('/^[A-Za-z]:/', $normalized)) {
+                return new \WP_Error('rtmkit_invalid_zip', __('Template kit archive contains unsafe paths.', 'rometheme-for-elementor'), ['status' => 400]);
+            }
+
+            $basename = basename($normalized);
+            // Allow macOS metadata entries that are skipped during extraction, reject dotfiles like .htaccess.
+            if (0 === strpos($normalized, '__MACOSX/')) {
+                continue;
+            }
+            if ('' !== $basename && '.' === $basename[0]) {
+                return new \WP_Error('rtmkit_disallowed_file', __('Template kit archive contains disallowed hidden files.', 'rometheme-for-elementor'), ['status' => 400]);
+            }
+
+            $ext = strtolower(pathinfo($basename, PATHINFO_EXTENSION));
+            if ('' === $ext || !in_array($ext, $allowed_ext, true)) {
+                return new \WP_Error('rtmkit_disallowed_file', __('Template kit archive contains disallowed file types.', 'rometheme-for-elementor'), ['status' => 400]);
+            }
+        }
+
+        return true;
     }
 
     /**
@@ -469,6 +554,11 @@ class TemplatekitAPI
         if (! file_exists($targetDir)) {
             wp_mkdir_p($targetDir);
             @file_put_contents($targetDir . 'index.html', '<!-- protected -->');
+        }
+
+        if (!class_exists('ZipArchive')) {
+            $this->last_extract_error = __('The PHP ZipArchive extension is required to extract template kits.', 'rometheme-for-elementor');
+            return $return ? false : wp_send_json_error(['message' => $this->last_extract_error], 500);
         }
 
         $zip = new \ZipArchive();

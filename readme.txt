@@ -276,12 +276,11 @@ This plugin connects to the following external services when you explicitly use 
 
 == Source Code ==
 
-All custom widget and admin JavaScript files under `assets/js/`, `Inc/Elements/assets/js/`, and `Inc/Widgets/assets/js/` are distributed in human-readable form.
+All human-readable source code for this plugin—including the TypeScript/React/SCSS dashboard and editor source (`src/`) as well as the unminified custom widget, extension, and admin JavaScript and CSS files (`assets/js/`, `assets/css/`, `Inc/Elements/assets/`, `Inc/Widgets/assets/`, and `Inc/Extensions/assets/`)—is publicly available in our maintained repository.
 
-The React dashboard and editor bundles in `build/app.js`, `build/app.css`, `build/editor.js`, and `build/editor.css` are compiled from TypeScript/React/SCSS source code using Webpack, Babel, and Sass.
-
-* **Build tools:** Node.js, npm, Webpack (`webpack --mode production`), Babel, TypeScript, Sass.
-* **Build instructions:** Run `npm install` followed by `npm run build` in the root directory of the public source repository to regenerate `build/app.js`, `build/app.css`, `build/editor.js`, and `build/editor.css`.
+* **React dashboard & editor bundles (`build/app.js`, `build/app.css`, `build/editor.js`, `build/editor.css`):** Compiled from `src/` using Node.js, npm, Webpack (`webpack --mode production`), Babel, TypeScript, and Sass.
+* **Widget, extension, and admin JS/CSS assets:** Minified in the release package from the unminified source files in the repository using `esbuild` (see `.github/workflows/release.yml`).
+* **Build instructions:** Run `npm install` followed by `npm run build` in the root directory of the public source repository to regenerate `build/`. To reproduce the full release package, follow the steps in `.github/workflows/release.yml`.
 * **Public source repository:** https://github.com/Rometheme/rometheme-for-elementor
 
 ---

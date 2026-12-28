@@ -1181,8 +1181,14 @@ final class Writer
                 return $bad("control display-only ('$type') tidak dapat diatur");
 
             case 'color':
-                return (is_string($v) && preg_match('/^(#[0-9a-f]{3,8}|(rgb|hsl)a?\(\s*[0-9.%\s,\/-]+\)|var\(--[a-z0-9_-]+\))$/i', $v))
-                    ? $v : $bad('warna tidak valid (hex, rgb[a], hsl[a], atau var(--x))');
+                $color_pattern = '/^(?:'
+                    . '#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})'
+                    . '|rgba?\(\s*(?:\d{1,3}%?\s*,\s*\d{1,3}%?\s*,\s*\d{1,3}%?(?:\s*,\s*(?:0|1|0?\.\d+|\d{1,3}%))?|\d{1,3}%?\s+\d{1,3}%?\s+\d{1,3}%?(?:\s*\/\s*(?:0|1|0?\.\d+|\d{1,3}%))?)\s*\)'
+                    . '|hsla?\(\s*(?:\d{1,3}(?:\.\d+)?(?:deg|rad|grad|turn)?\s*,\s*\d{1,3}(?:\.\d+)?%\s*,\s*\d{1,3}(?:\.\d+)?%(?:\s*,\s*(?:0|1|0?\.\d+|\d{1,3}%))?|\d{1,3}(?:\.\d+)?(?:deg|rad|grad|turn)?\s+\d{1,3}(?:\.\d+)?%\s+\d{1,3}(?:\.\d+)?%(?:\s*\/\s*(?:0|1|0?\.\d+|\d{1,3}%))?)\s*\)'
+                    . '|var\(--[a-z0-9_-]+\)'
+                    . ')$/i';
+                return (is_string($v) && preg_match($color_pattern, trim($v)))
+                    ? trim($v) : $bad('invalid color (hex, rgb[a], hsl[a], or var(--x))');
 
             case 'url':
                 $arr = is_array($v) ? $v : ['url' => $v];

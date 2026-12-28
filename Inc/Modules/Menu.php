@@ -544,11 +544,34 @@ class Menu
     }
 
     /**
-     * Render drawer placeholder only
+     * Check whether the current wp-admin screen belongs to RTMKit.
+     *
+     * @return bool
+     */
+    private function is_rtmkit_admin_screen(): bool
+    {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only admin screen check.
+        $page = isset($_GET['page']) ? sanitize_key(wp_unslash($_GET['page'])) : '';
+        if ('' !== $page && (0 === strpos($page, 'rtmkit') || 0 === strpos($page, 'rometheme'))) {
+            return true;
+        }
+
+        if (function_exists('get_current_screen')) {
+            $screen = get_current_screen();
+            if ($screen && (false !== strpos((string) $screen->id, 'rtmkit') || false !== strpos((string) $screen->id, 'rometheme'))) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Render drawer placeholder only on RTMKit admin screens.
      */
     public function render_drawer_placeholder()
     {
-        if (current_user_can('edit_posts')) {
+        if (current_user_can('edit_posts') && $this->is_rtmkit_admin_screen()) {
             echo '<div id="custom-drawer-overlay"></div>';
             echo '<div id="custom-admin-drawer">';
             echo '<div class="drawer-header">What\'s new on RTMKit</div>';
@@ -558,108 +581,34 @@ class Menu
     }
 
     /**
-     * AJAX handler to load drawer content with RSS data
+     * AJAX handler to load drawer content.
      */
     public function ajax_load_drawer()
     {
         check_ajax_referer('rtmkit_nonce', 'nonce');
 
         if (!current_user_can('edit_posts')) {
-            wp_send_json_error(['message' => 'Unauthorized']);
+            wp_send_json_error(['message' => 'Unauthorized'], 403);
         }
 
-        // Disabled: External API calls prohibited for WordPress.org plugin.
+        // Disabled: External promotional feed calls are omitted in the WordPress.org release.
         wp_send_json_success(['items' => []]);
-        return;
-
-        $newsRSS = $this->get_rss_data('');
-        $upsaleRSS = $this->get_rss_data('');
-
-        $items = [];
-        $upsaleKeys = array_keys($upsaleRSS);
-
-        // Interleave news and upsale items
-        if (isset($newsRSS[0])) {
-            $items[] = $newsRSS[0];
-        }
-        if (isset($newsRSS[1])) {
-            $items[] = $newsRSS[1];
-        }
-        if (isset($upsaleRSS[0])) {
-            $items[] = $upsaleRSS[0];
-        }
-        if (isset($newsRSS[2])) {
-            $items[] = $newsRSS[2];
-        }
-        if (isset($upsaleRSS[1])) {
-            $items[] = $upsaleRSS[1];
-        }
-        if (isset($newsRSS[3])) {
-            $items[] = $newsRSS[3];
-        }
-        if (isset($newsRSS[4])) {
-            $items[] = $newsRSS[4];
-        }
-
-        $html = '';
-        $structuredItems = [];
-        foreach ($items as $item) {
-            // Check whether the item comes from the upsale RSS feed.
-            $isUpsale = in_array($item, $upsaleRSS, true);
-            $buttonLink = $item['link'];
-            $buttonClass = $isUpsale ? 'upgrade-btn' : 'read-more';
-            $buttonText = 'Learn More';
-            $buttonIcon = $isUpsale ? '<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M3.49698 9.00236L4.78398 19.9374H19.227L20.513 9.00236L16.503 11.6754L12.005 5.37836L7.50698 11.6754L3.49698 9.00236ZM2.80598 6.13736L7.00498 8.93736L11.191 3.07636C11.2835 2.94673 11.4056 2.84107 11.5472 2.76816C11.6888 2.69526 11.8457 2.65723 12.005 2.65723C12.1642 2.65723 12.3212 2.69526 12.4628 2.76816C12.6044 2.84107 12.7265 2.94673 12.819 3.07636L17.005 8.93636L21.205 6.13736C21.3639 6.03169 21.5497 5.97368 21.7404 5.97019C21.9312 5.96669 22.119 6.01785 22.2817 6.11762C22.4443 6.2174 22.575 6.36163 22.6584 6.53328C22.7417 6.70493 22.7742 6.89684 22.752 7.08636L21.11 21.0534C21.0816 21.2968 20.9647 21.5213 20.7817 21.6843C20.5986 21.8472 20.3621 21.9373 20.117 21.9374H3.89398C3.6489 21.9373 3.41236 21.8472 3.22931 21.6843C3.04625 21.5213 2.92941 21.2968 2.90098 21.0534L1.25798 7.08736C1.2354 6.89761 1.26767 6.70536 1.35095 6.53337C1.43424 6.36138 1.56506 6.21686 1.72792 6.11691C1.89079 6.01696 2.07889 5.96576 2.26995 5.96939C2.461 5.97301 2.64702 6.0313 2.80598 6.13736ZM12.006 15.9374C11.7433 15.9374 11.4833 15.8858 11.2406 15.7853C10.9979 15.6849 10.7774 15.5376 10.5916 15.3519C10.4059 15.1663 10.2585 14.9458 10.1579 14.7032C10.0573 14.4606 10.0055 14.2005 10.0055 13.9379C10.0054 13.6752 10.0571 13.4151 10.1575 13.1725C10.258 12.9298 10.4052 12.7093 10.5909 12.5235C10.7766 12.3377 10.997 12.1904 11.2397 12.0898C11.4823 11.9892 11.7423 11.9374 12.005 11.9374C12.5354 11.9374 13.0441 12.1481 13.4192 12.5231C13.7943 12.8982 14.005 13.4069 14.005 13.9374C14.005 14.4678 13.7943 14.9765 13.4192 15.3516C13.0441 15.7266 12.5364 15.9374 12.006 15.9374Z" fill="#121416"></path></svg>' : '';
-
-            $html .= '<div class="news-item">';
-            $html .= '<h4 class="news-title">' . esc_html($item['title']) . '</h4>';
-            $html .= '<div class="featured-image">';
-            $html .= '<img src="' . esc_url($item['image']) . '" alt="">';
-            $html .= '<span class="news-category">' . esc_html($item['category']) . '</span>';
-            $html .= '</div>';
-            $html .= '<div class="news-description">' . esc_html($item['excerpt']) . '</div>';
-            $html .= '<div>';
-            $html .= '<a href="' . esc_url($buttonLink) . '" target="_blank" class="' . esc_attr($buttonClass) . '">' . wp_kses_post($buttonIcon) . esc_html($buttonText) . '</a>';
-            $html .= '</div>';
-            $html .= '</div>';
-
-            // Structured data to be stored in localStorage by JS.
-            $structuredItems[] = [
-                'title' => $item['title'],
-                'link' => $item['link'],
-                'image' => $item['image'],
-                'excerpt' => $item['excerpt'],
-                'date' => $item['date'],
-                'category' => $item['category'],
-                'isUpsale' => $isUpsale,
-            ];
-        }
-
-        wp_send_json_success([
-            'html' => $html,
-            'items' => $structuredItems,
-        ]);
     }
 
     /**
-     * Enqueue scripts and styles for the What's New feature drawer.
+     * Enqueue scripts and styles for the What's New feature drawer on RTMKit screens only.
      *
      * @return void
      */
     public function feature_drawer_script()
     {
-        if (current_user_can('edit_posts')) {
+        if (current_user_can('edit_posts') && $this->is_rtmkit_admin_screen()) {
             wp_enqueue_style('rtmkit-new-features', RTM_KIT_URL . 'assets/css/rtmkit-new-feature.css', [], RTM_KIT_VERSION);
             wp_enqueue_script('rtmkit-new-features', RTM_KIT_URL . 'assets/js/rtmkit-new-feature.js', [], RTM_KIT_VERSION, true);
 
-            // Localize data needed by rtmkit-new-feature.js for AJAX fallback.
-            // (rtmkit_ajax is already localized in enqueue_scripts(), but that only
-            // runs on 'rtmkit' pages; this drawer appears on all admin pages,
-            // so it must be localized here as well.)
             wp_localize_script('rtmkit-new-features', 'rtmkit_ajax', [
                 'ajax_url' => admin_url('admin-ajax.php'),
                 'nonce' => wp_create_nonce('rtmkit_nonce'),
-                // URL is built in PHP because it includes the site code and plugin version.
                 'upgrade_url' => rtmkit_upgrade_url('new_feature.upsell'),
             ]);
         }

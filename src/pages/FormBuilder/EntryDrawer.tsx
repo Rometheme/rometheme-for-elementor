@@ -69,7 +69,7 @@ function buildLocations(
   return groups;
 }
 
-function getMapUrls(loc: LocationData): { embed: string; open: string } | null {
+function getMapUrl(loc: LocationData): string | null {
   const hasCoords =
     !!loc.lat &&
     !!loc.lng &&
@@ -79,12 +79,10 @@ function getMapUrls(loc: LocationData): { embed: string; open: string } | null {
 
   if (!query) return null;
 
-  return {
-    embed: `https://www.google.com/maps?q=${encodeURIComponent(query)}&z=16&output=embed`,
-    open:
-      `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}` +
-      (loc.placeId ? `&query_place_id=${encodeURIComponent(loc.placeId)}` : ""),
-  };
+  return (
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}` +
+    (loc.placeId ? `&query_place_id=${encodeURIComponent(loc.placeId)}` : "")
+  );
 }
 
 /* ---------- Field value helpers ---------- */
@@ -364,29 +362,21 @@ export default function EntryDrawer({
                 const nodes: JSX.Element[] = [];
                 const base = getLocationBase(field.key);
 
-                // Render the map once, directly before the first location subfield.
+                // Render an external Google Maps link once, directly before the first location subfield.
                 if (base && !renderedMaps.has(base)) {
                   renderedMaps.add(base);
-                  const urls = getMapUrls(locations.get(base) ?? {});
+                  const mapUrl = getMapUrl(locations.get(base) ?? {});
 
-                  if (urls) {
+                  if (mapUrl) {
                     nodes.push(
                       <div
                         key={`map-${base}`}
                         className="rtm-entry-drawer__field rtm-entry-drawer__field--map"
                       >
-                        <dt>{__("Location Map", "my-plugin")}</dt>
+                        <dt>{__("Location Map", "rometheme-for-elementor")}</dt>
                         <dd>
-                          <iframe
-                            className="rtm-entry-drawer__map"
-                            src={urls.embed}
-                            title={__("Location map", "my-plugin")}
-                            loading="lazy"
-                            referrerPolicy="no-referrer-when-downgrade"
-                            allowFullScreen
-                          />
-                          <a href={urls.open} target="_blank" rel="noreferrer">
-                            {__("Open in Google Maps", "my-plugin")}
+                          <a href={mapUrl} target="_blank" rel="noopener noreferrer">
+                            {__("Open in Google Maps", "rometheme-for-elementor")}
                           </a>
                         </dd>
                       </div>,
