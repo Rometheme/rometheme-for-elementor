@@ -1,0 +1,99 @@
+name: Build RTMKit Plugin ZIP
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup PHP & Composer
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+
+      - name: Install Composer production dependencies
+        run: composer install --no-dev --optimize-autoloader --no-interaction --prefer-dist
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Build frontend assets
+        run: |
+          npm ci
+          npm run typecheck
+          npm run build
+
+      - name: Stage distributable plugin files
+        run: |
+          mkdir -p ../dist-build/rometheme-for-elementor
+          cp -r . ../dist-build/rometheme-for-elementor/
+          cd ../dist-build/rometheme-for-elementor
+          rm -rf .git .github .gitignore .gitattributes .distignore .babelrc .env .env.example
+          rm -f composer.lock package.json package-lock.json yarn.lock
+          rm -f webpack.config.js babel.config.js babel.config.json tsconfig.json phpunit.xml.dist debug.log
+          rm -rf node_modules src scripts tools tests test-results artifacts examples dist
+          find . -type f \( -name "*.md" -o -name "*.map" -o -name "*.scss" -o -name "*.bak" \) -delete
+          rm -f assets/js/bootstrap/bootstrap.js assets/js/bootstrap/bootstrap.min.js assets/js/bootstrap/bootstrap.bundle.js assets/js/bootstrap/bootstrap.esm.js assets/js/bootstrap/bootstrap.esm.min.js
+          rm -f assets/css/fontawesome/all.css assets/css/fontawesome/brands.css assets/css/fontawesome/regular.css assets/css/fontawesome/solid.css assets/css/fontawesome/v4-font-face.css assets/css/fontawesome/v5-font-face.css
+
+      # Minify CSS & JS in the release copy only (filenames stay unchanged;
+      # the public repository keeps the human-readable source files).
+      - name: Minify widget and extension assets
+        run: |
+          npm install --no-save --silent --prefix "$RUNNER_TEMP/esbuild" esbuild@0.24.2
+          ESBUILD="$RUNNER_TEMP/esbuild/node_modules/.bin/esbuild"
+          cd ../dist-build/rometheme-for-elementor
+          FILES=$(find assets/css assets/js \
+            Inc/Elements/assets/css Inc/Elements/assets/js \
+            Inc/Widgets/assets/css Inc/Widgets/assets/js \
+            Inc/Extensions/assets/css Inc/Extensions/assets/js \
+            -maxdepth 1 -type f \( -name '*.css' -o -name '*.js' \) ! -name '*.min.*')
+          if [ -f assets/css/rtmkit.min.css ]; then
+            FILES="$FILES assets/css/rtmkit.min.css"
+          fi
+          BEFORE=$(cat $FILES | wc -c)
+          for f in $FILES; do
+            case "$f" in
+              *.js)
+                "$ESBUILD" "$f" --minify --drop:console --log-level=warning --allow-overwrite --outfile="$f"
+                node --check "$f"
+                ;;
+              *)
+                "$ESBUILD" "$f" --minify --log-level=warning --allow-overwrite --outfile="$f"
+                ;;
+            esac
+          done
+          AFTER=$(cat $FILES | wc -c)
+          echo "Minified $(echo "$FILES" | wc -l) files: $BEFORE -> $AFTER bytes"
+
+      - name: Zip plugin
+        run: |
+          cd ../dist-build
+          zip -r rometheme-for-elementor.zip rometheme-for-elementor/
+          mv rometheme-for-elementor.zip "$GITHUB_WORKSPACE/"
+
+      - name: Upload GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: rometheme-for-elementor.zip
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rometheme-for-elementor-zip
+          path: rometheme-for-elementor.zip
