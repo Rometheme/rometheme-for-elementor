@@ -378,15 +378,13 @@ class Menu
                 'rtmkit-bootstrap',
                 RTM_KIT_URL . 'assets/css/' . (is_rtl() ? 'bootstrap.rtl.min.css' : 'bootstrap.min.css'),
                 [],
-                '5.2.2'
+                '5.3.9'
             );
             wp_enqueue_style('rtmkit-style', RTM_KIT_URL . 'assets/css/rtmkit.min.css', ['rtmkit-bootstrap'], RTM_KIT_VERSION);
             wp_enqueue_style('rtmkit-select2', RTM_KIT_URL . 'assets/css/select2.min.css', [], RTM_KIT_VERSION);
             wp_enqueue_script('rtmkit-select2', RTM_KIT_URL . 'assets/js/select2.min.js', ['jquery'], RTM_KIT_VERSION, false);
-            wp_enqueue_script('rtmkit-bootstrap', RTM_KIT_URL . 'assets/js/bootstrap/bootstrap.bundle.min.js', [], '5.2.2', false);
+            wp_enqueue_script('rtmkit-bootstrap', RTM_KIT_URL . 'assets/js/bootstrap/bootstrap.bundle.min.js', [], '5.3.9', false);
             wp_enqueue_script('rtmkit-scripts', RTM_KIT_URL . 'assets/js/scripts.js', ['jquery'], RTM_KIT_VERSION, true);
-            wp_enqueue_script('rtmkit-account', RTM_KIT_URL . 'assets/js/account.js', ['jquery'], RTM_KIT_VERSION, true);
-            wp_enqueue_script('rtmkit-addons', RTM_KIT_URL . 'assets/js/addons.js', ['jquery'], RTM_KIT_VERSION, true);
             wp_enqueue_script('rtmkit-scrollspy', RTM_KIT_URL . 'assets/js/Scrollspy.js', [], RTM_KIT_VERSION, true);
             wp_localize_script('rtmkit-scripts', 'rtmkit_ajax', [
                 'ajax_url' => admin_url('admin-ajax.php'),

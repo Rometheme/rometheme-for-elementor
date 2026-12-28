@@ -403,6 +403,42 @@ class TemplatekitAPI
     }
 
     /**
+     * File extensions allowed to be extracted to the uploads directory.
+     *
+     * @var string[]
+     */
+    private const EXTRACTABLE_ARCHIVE_EXTENSIONS = [
+        'jpg',
+        'jpeg',
+        'png',
+        'gif',
+        'svg',
+        'webp',
+        'json',
+        'css',
+        'txt',
+        'md',
+    ];
+
+    /**
+     * Harmless non-code extensions occasionally bundled in Elementor template kits
+     * (e.g., preview HTML or font metadata). Accepted during pre-write validation
+     * and intentionally skipped during extraction.
+     *
+     * @var string[]
+     */
+    private const SKIPPED_HARMLESS_ARCHIVE_EXTENSIONS = [
+        'html',
+        'htm',
+        'xml',
+        'woff',
+        'woff2',
+        'ttf',
+        'otf',
+        'eot',
+    ];
+
+    /**
      * Inspects a ZIP archive purely in memory (via its Central Directory) before
      * any bytes are persisted to disk, rejecting path traversal or executable/code files.
      *
@@ -429,8 +465,11 @@ class TemplatekitAPI
             return new \WP_Error('rtmkit_invalid_zip', __('Template kit archive directory is invalid.', 'rometheme-for-elementor'), ['status' => 400]);
         }
 
-        // Non-code allowlist (no PHP, JS, shell scripts, executables, or .htaccess allowed).
-        $allowed_ext = ['jpg', 'jpeg', 'png', 'gif', 'svg', 'webp', 'json', 'css', 'txt', 'md', 'html', 'htm', 'xml', 'woff', 'woff2', 'ttf', 'otf', 'eot'];
+        // Shared non-code allowlist (no PHP, JS, shell scripts, executables, or .htaccess allowed).
+        $allowed_ext = array_merge(
+            self::EXTRACTABLE_ARCHIVE_EXTENSIONS,
+            self::SKIPPED_HARMLESS_ARCHIVE_EXTENSIONS
+        );
 
         $offset  = (int) $eocd['cd_offset'];
         $cd_end  = $offset + (int) $eocd['cd_size'];
@@ -567,8 +606,8 @@ class TemplatekitAPI
             return $return ? false : wp_send_json_error(['message' => $this->last_extract_error], 400);
         }
 
-        // Allowed extensions whitelist (no executable or script files allowed)
-        $allowed_ext = ['jpg', 'jpeg', 'png', 'gif', 'svg', 'webp', 'json', 'css', 'txt', 'md'];
+        // Shared extraction allowlist (only non-code template assets are written to disk).
+        $allowed_ext = self::EXTRACTABLE_ARCHIVE_EXTENSIONS;
 
         // Inspect ZIP entries
         for ($i = 0; $i < $zip->numFiles; $i++) {
