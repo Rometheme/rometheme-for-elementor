@@ -281,7 +281,7 @@ All custom widget and admin JavaScript files under `assets/js/`, `Inc/Elements/a
 The React dashboard and editor bundles in `build/app.js`, `build/app.css`, `build/editor.js`, and `build/editor.css` are compiled from TypeScript/React/SCSS source code using Webpack, Babel, and Sass.
 
 * **Build tools:** Node.js, npm, Webpack (`webpack --mode production`), Babel, TypeScript, Sass.
-* **Build instructions:** In the `frontend/` directory of the public source repository, run `npm install` followed by `npm run build` to regenerate `build/app.js`, `build/app.css`, `build/editor.js`, and `build/editor.css`.
+* **Build instructions:** Run `npm install` followed by `npm run build` in the root directory of the public source repository to regenerate `build/app.js`, `build/app.css`, `build/editor.js`, and `build/editor.css`.
 * **Public source repository:** https://github.com/Rometheme/rometheme-for-elementor
 
 ---
