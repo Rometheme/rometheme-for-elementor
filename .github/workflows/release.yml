@@ -44,7 +44,7 @@ jobs:
           cd ../dist-build/rometheme-for-elementor
           rm -rf .git .github .gitignore .gitattributes .distignore .babelrc .env .env.example
           rm -f composer.lock package.json package-lock.json yarn.lock
-          rm -f webpack.config.js babel.config.js babel.config.json tsconfig.json phpunit.xml.dist debug.log
+          rm -f webpack.config.js babel.config.js babel.config.json tsconfig.json phpunit.xml.dist phpcs.xml.dist debug.log
           rm -rf node_modules src scripts tools tests test-results artifacts examples dist
           find . -type f \( -name "*.md" -o -name "*.map" -o -name "*.scss" -o -name "*.bak" \) -delete
           rm -f assets/js/bootstrap/bootstrap.js assets/js/bootstrap/bootstrap.min.js assets/js/bootstrap/bootstrap.bundle.js assets/js/bootstrap/bootstrap.esm.js assets/js/bootstrap/bootstrap.esm.min.js

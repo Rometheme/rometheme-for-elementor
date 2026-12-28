@@ -58,10 +58,13 @@ class SubmissionTable extends \WP_List_Table
      */
     public function prepare_items()
     {
-        $paged    = isset($_POST['paged']) ? absint($_POST['paged']) : 1;
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Read-only WP_List_Table pagination/filter; nonce verified by AJAX caller.
+        $paged    = isset($_POST['paged']) ? absint(wp_unslash($_POST['paged'])) : 1;
         $per_page = get_option('posts_per_page');
 
-        $status = isset($_POST['status']) && $_POST['status'] === 'trash'
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Read-only WP_List_Table status filter; nonce verified by AJAX caller.
+        $raw_status = isset($_POST['status']) ? sanitize_key(wp_unslash($_POST['status'])) : '';
+        $status     = 'trash' === $raw_status
             ? 'trash'
             : ['publish', 'draft', 'pending', 'private'];
 
@@ -74,10 +77,12 @@ class SubmissionTable extends \WP_List_Table
         ];
 
 
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Read-only WP_List_Table form filter; nonce verified by AJAX caller.
         if (!empty($_POST['rform_id'])) {
             $args['meta_query'] = [
                 [
                     'key'   => 'rform-entri-form-id',
+                    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Read-only WP_List_Table form filter; nonce verified by AJAX caller.
                     'value' => sanitize_text_field(wp_unslash($_POST['rform_id'])),
                 ]
             ];
@@ -136,6 +141,7 @@ class SubmissionTable extends \WP_List_Table
 
     protected function get_views()
     {
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Read-only WP_List_Table view filter; nonce verified by AJAX caller.
         $current = isset($_POST['status']) ? sanitize_text_field(wp_unslash($_POST['status'])) : 'all';
 
         $counts = wp_count_posts('romethemeform_entry');

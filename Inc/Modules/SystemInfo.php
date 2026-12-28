@@ -72,13 +72,8 @@ class SystemInfo
             // $query = "SELECT version() as version, @@version_comment as comment";
             // $mysql_info = $wpdb->get_results($query, ARRAY_A);
 
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-            $query = $wpdb->prepare(
-                "SELECT VERSION() as version, @@version_comment as comment",
-                []
-            );
-            // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-            $mysql_info = $wpdb->get_results($query, ARRAY_A);
+            // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Cached immediately below via wp_cache_set().
+            $mysql_info = $wpdb->get_results('SELECT VERSION() as version, @@version_comment as comment', ARRAY_A);
 
             // Store result in cache.
             wp_cache_set('mysql_info_cached', $mysql_info);

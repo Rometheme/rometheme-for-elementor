@@ -213,21 +213,15 @@ final class FormService
 					"SELECT ID
                 FROM {$wpdb->posts}
                 WHERE post_type = %s
-                AND post_status IN (
-                    " . implode(
-						',',
-						array_fill(
-							0,
-							count($statuses),
-							'%s'
-						)
-					) . "
-                )
+                AND post_status IN (%s, %s, %s, %s, %s, %s)
                 ORDER BY post_date DESC, ID DESC",
-					array_merge(
-						array('romethemeform_form'),
-						$statuses
-					)
+					'romethemeform_form',
+					'publish',
+					'draft',
+					'pending',
+					'private',
+					'future',
+					'trash'
 				)
 			)
 		);

@@ -11,8 +11,11 @@ $isProActive = \RTMKit\Core\Plugin::instance()->pro_is_active();
 ?>
 
 
-<?php if (isset($_POST['installed_template'])) :
-    $hashId = sanitize_text_field($_POST['installed_template']);
+<?php
+// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Read-only view; nonce verified by parent AJAX handler.
+if (isset($_POST['installed_template'])) :
+    // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Read-only view; nonce verified by parent AJAX handler.
+    $hashId = sanitize_text_field(wp_unslash($_POST['installed_template']));
     $imported = get_option('rtm_import_template_' . $hashId, []);
     $manifest = json_decode(file_get_contents($rtmTemplateDir . '/' . $hashId . '/manifest.json'));
 

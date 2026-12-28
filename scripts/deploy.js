@@ -84,6 +84,7 @@ const EXCLUDED_ROOT_ENTRIES = new Set([
   'babel.config.js',
   'tsconfig.json',
   'phpunit.xml.dist',
+  'phpcs.xml.dist',
 ]);
 
 /**

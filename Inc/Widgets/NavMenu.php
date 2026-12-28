@@ -137,7 +137,10 @@ class NavMenu extends \Elementor\Widget_Base
 
     function check_active_menu($menu_item, $class = '')
     {
-        $actual_link = esc_url((isset($_SERVER['HTTPS']) ? "https" : "http") . "://$_SERVER[HTTP_HOST]$_SERVER[REQUEST_URI]");
+        $scheme      = is_ssl() ? 'https' : 'http';
+        $host        = isset($_SERVER['HTTP_HOST']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST'])) : '';
+        $request_uri = isset($_SERVER['REQUEST_URI']) ? esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])) : '';
+        $actual_link = esc_url($scheme . '://' . $host . $request_uri);
         if ($actual_link == $menu_item['url']) {
             return $class . '-active';
         }

@@ -1,7 +1,8 @@
 <?php
 if (!defined('ABSPATH'))
     exit;
-$template = isset($_POST['template']) ? sanitize_text_field($_POST['template']) : 'premium';
+// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Read-only view; nonce verified by parent AJAX handler.
+$template = isset($_POST['template']) ? sanitize_text_field(wp_unslash($_POST['template'])) : 'premium';
 $freeTemplateCategories = \RTMKit\Modules\Templatekits\TemplatekitAPI::instance()->get_template_categories();
 
 ?>

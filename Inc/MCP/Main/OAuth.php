@@ -126,7 +126,8 @@ final class OAuth
      */
     public static function serve_well_known(): void
     {
-        $path = (string) wp_parse_url(isset($_SERVER['REQUEST_URI']) ? wp_unslash($_SERVER['REQUEST_URI']) : '', PHP_URL_PATH);
+        $request_uri = isset($_SERVER['REQUEST_URI']) ? esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])) : '';
+        $path = (string) wp_parse_url($request_uri, PHP_URL_PATH);
 
         if (!preg_match('#/\.well-known/(oauth-protected-resource|oauth-authorization-server|openid-configuration)(/|$)#', $path, $m)) {
             return;
@@ -519,13 +520,23 @@ final class OAuth
         $params = [];
         foreach (['response_type', 'client_id', 'redirect_uri', 'state', 'code_challenge', 'code_challenge_method', 'scope', 'resource'] as $key) {
             // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- OAuth parameters from client.
-            $params[$key] = isset($_GET[$key]) ? (string) wp_unslash($_GET[$key]) : '';
+            if (!isset($_GET[$key])) {
+                $params[$key] = '';
+            } elseif ('redirect_uri' === $key || 'resource' === $key) {
+                // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- OAuth URL parameter from client.
+                $params[$key] = esc_url_raw(wp_unslash($_GET[$key]));
+            } else {
+                // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- OAuth parameter from client.
+                $params[$key] = sanitize_text_field(wp_unslash($_GET[$key]));
+            }
         }
 
         $self_url = self::authorize_url() . '&' . http_build_query(array_filter($params, 'strlen'));
         $client = self::get_clients()[$params['client_id']] ?? null;
+        $request_method = isset($_SERVER['REQUEST_METHOD']) ? sanitize_text_field(wp_unslash($_SERVER['REQUEST_METHOD'])) : '';
 
-        $step = 'POST' === ($_SERVER['REQUEST_METHOD'] ?? '') ? (empty($_POST['approve']) ? 'deny' : 'allow') : 'open';
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Logging step only; nonce is verified via check_admin_referer() before state changes below.
+        $step = 'POST' === $request_method ? (empty($_POST['approve']) ? 'deny' : 'allow') : 'open';
         self::add_log(
             'AUTHORIZE ' . $step,
             200,
@@ -563,7 +574,7 @@ final class OAuth
             self::render_error(__('Your account is not allowed to connect AI assistants to this site. An account that can edit posts is required.', 'rometheme-for-elementor'));
         }
 
-        if ('POST' === ($_SERVER['REQUEST_METHOD'] ?? '')) {
+        if ('POST' === $request_method) {
             check_admin_referer('rtmkit_mcp_authorize_' . $params['client_id']);
 
             if (empty($_POST['approve'])) {
@@ -754,7 +765,7 @@ final class OAuth
         check_admin_referer('rtmkit_mcp_create_client');
 
         $name = isset($_POST['client_name']) ? sanitize_text_field(wp_unslash($_POST['client_name'])) : '';
-        $redirect_uri = isset($_POST['redirect_uri']) ? trim((string) wp_unslash($_POST['redirect_uri'])) : '';
+        $redirect_uri = isset($_POST['redirect_uri']) ? trim(esc_url_raw(wp_unslash($_POST['redirect_uri']))) : '';
         $key = 'rtmkit_mcp_new_client_' . get_current_user_id();
 
         if (!self::is_valid_redirect_uri($redirect_uri)) {
@@ -928,15 +939,15 @@ final class OAuth
     private static function is_rest_request_to(string $route_prefix): bool
     {
         $route_prefix = '/' . ltrim($route_prefix, '/');
-        $uri = isset($_SERVER['REQUEST_URI']) ? wp_unslash($_SERVER['REQUEST_URI']) : '';
+        $uri = isset($_SERVER['REQUEST_URI']) ? esc_url_raw(wp_unslash($_SERVER['REQUEST_URI'])) : '';
         $path = (string) wp_parse_url($uri, PHP_URL_PATH);
 
         if (false !== strpos($path, '/' . trim(rest_get_url_prefix(), '/') . $route_prefix)) {
             return true;
         }
 
-        // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-        $route = isset($_GET['rest_route']) ? '/' . ltrim((string) wp_unslash($_GET['rest_route']), '/') : '';
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Checking REST route prefix only.
+        $route = isset($_GET['rest_route']) ? '/' . ltrim(sanitize_text_field(wp_unslash($_GET['rest_route'])), '/') : '';
         return '' !== $route && 0 === strpos($route, $route_prefix);
     }
 
@@ -961,7 +972,7 @@ final class OAuth
     {
         foreach (['HTTP_AUTHORIZATION', 'REDIRECT_HTTP_AUTHORIZATION'] as $key) {
             if (!empty($_SERVER[$key])) {
-                return trim((string) wp_unslash($_SERVER[$key]));
+                return trim(sanitize_text_field(wp_unslash($_SERVER[$key])));
             }
         }
 

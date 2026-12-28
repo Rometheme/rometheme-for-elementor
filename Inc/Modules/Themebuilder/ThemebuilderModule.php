@@ -93,19 +93,22 @@ class ThemebuilderModule
 
     function render_themebuilder_table_page()
     {
-
-        if($_POST['themebuilder'] === 'form' && !class_exists('RomeThemeForm')){
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Read-only view selector; nonce verified by parent AJAX handler.
+        $themebuilder = isset($_POST['themebuilder']) ? sanitize_key(wp_unslash($_POST['themebuilder'])) : '';
+        if ('form' === $themebuilder && !class_exists('RomeThemeForm')) {
             require_once RTM_KIT_DIR . 'views/rtmform-not-active.php';
             return;
         }
         
         $themebuilderTable = new Themebuilder_List_Table();
         $themebuilderTable->prepare_items();
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Admin menu page slug for form hidden field.
+        $current_page = isset($_REQUEST['page']) ? sanitize_key(wp_unslash($_REQUEST['page'])) : '';
 ?>
         <div class="card rounded-4">
             <div id="rtmtable">
                 <form method="post">
-                    <input type="hidden" name="page" value="<?php echo esc_attr($_REQUEST['page']); ?>" />
+                    <input type="hidden" name="page" value="<?php echo esc_attr($current_page); ?>" />
                     <div class="d-flex flex-row justify-content-between mb-3">
                         <?php
                         $themebuilderTable->views();

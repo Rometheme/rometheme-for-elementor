@@ -10,9 +10,18 @@
   "require": {
     "wordpress/mcp-adapter": "^0.6.1"
   },
+  "require-dev": {
+    "wp-coding-standards/wpcs": "^3.1",
+    "dealerdirect/phpcodesniffer-composer-installer": "^1.0"
+  },
+  "scripts": {
+    "lint": "phpcs --standard=phpcs.xml.dist",
+    "lint:security": "phpcs --standard=WordPress --sniffs=WordPress.Security.NonceVerification,WordPress.Security.ValidatedSanitizedInput,WordPress.Security.EscapeOutput,WordPress.DB.PreparedSQL,WordPress.DB.PreparedSQLPlaceholders --extensions=php -s Inc views RomeTheme.php uninstall.php"
+  },
   "config": {
     "allow-plugins": {
-      "automattic/jetpack-autoloader": true
+      "automattic/jetpack-autoloader": true,
+      "dealerdirect/phpcodesniffer-composer-installer": true
     }
   }
 }

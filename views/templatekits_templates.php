@@ -3,7 +3,9 @@ if (!defined('ABSPATH'))
     exit;
 ?>
 <?php
-$current_page = max(1, intval($datas['pagination']['current_page'] ?? ($_POST['paged'] ?? 1)));
+// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Read-only pagination view; nonce verified by parent AJAX handler.
+$posted_page  = isset($_POST['paged']) ? absint(wp_unslash($_POST['paged'])) : 1;
+$current_page = max(1, intval($datas['pagination']['current_page'] ?? $posted_page));
 $total_pages = max(1, intval($datas['pagination']['total_pages'] ?? 1));
 $has_more = $current_page < $total_pages;
 ?>

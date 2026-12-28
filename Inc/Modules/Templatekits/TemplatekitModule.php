@@ -82,7 +82,7 @@ class TemplatekitModule
             wp_die();
         }
 
-        $id = absint($_POST['template']);
+        $id = isset($_POST['template']) ? absint(wp_unslash($_POST['template'])) : 0;
 
         $elementorData = get_post_meta($id, '_elementor_data', true);
 
