@@ -29,30 +29,30 @@ final class Writer
         // "settings" object is still accepted by settings_input().
         $settings = [
             'type' => 'string',
-            'description' => 'Widget settings encoded as a JSON object string. Keys must come from rtmkit-get-widget-schema (including group control keys "<prefix>_<subkey>" and responsive keys "<key>_tablet" / "<key>_mobile"). Examples: {"text":"Hello {{World}}","html_tag":"h2","alignment":"center","icon":{"value":"rtmicon rtmicon-arrow-right","library":"rtmicons"},"padding":{"top":16,"right":24,"bottom":16,"left":24,"unit":"px","isLinked":false}}.',
+            'description' => 'Widget settings encoded as a JSON object string. Keys must come from rtmkit-get-widget-schema (including group control keys "<prefix>_<subkey>", responsive keys "<key>_tablet" / "<key>_mobile", and optional "__globals__" object binding color/typography controls to the active Global Kit, e.g. {"__globals__":{"text_color":"globals/colors?id=primary","typography_typography":"globals/typography?id=primary"}}). Examples: {"text":"Hello {{World}}","html_tag":"h2","alignment":"center","icon":{"value":"rtmicon rtmicon-arrow-right","library":"rtmicons"},"padding":{"top":16,"right":24,"bottom":16,"left":24,"unit":"px","isLinked":false}}.',
         ];
         $pid = [
             'type' => 'integer',
             'minimum' => 1,
-            'description' => 'WordPress page or post ID (the page must already be edited with Elementor).',
+            'description' => 'WordPress page, post, or RTMKit Header/Footer Builder template (rometheme_template) post ID already enabled for Elementor.',
         ];
         $widget_slugs = Abilities::available_widget_slugs(false);
         $widget_prop = [
             'type' => 'string',
-            'description' => 'Exact widgetType slug from rtmkit-list-widgets (RTMKit widget like "rkit_advanced_heading", "rkit-accordion", or Elementor core widget like "heading", "text-editor", "image", "button", "icon", "html").',
+            'description' => 'EXACT widgetType slug from rtmkit-list-widgets or rtmkit-recommend-widgets (watch underscores vs hyphens: e.g. "rkit_advanced_heading", "rkit_image_box", "rkit_image_accordion", "rkit_dual_button", "rkit-accordion", "rkit-running_text", "rtm-navmenu", "rtm-social_icon", "site-logo", "header-info"; or fallback Elementor core widget like "heading", "text-editor", "image", "button", "icon", "html").',
         ];
         if ($widget_slugs) {
             $widget_prop['enum'] = $widget_slugs;
         }
         $container_settings = [
             'type' => 'string',
-            'description' => 'Elementor Flexbox Container settings encoded as a JSON object string (e.g. {"content_width":"boxed","boxed_width":{"unit":"px","size":1200},"flex_direction":"row","flex_justify_content":"space-between","flex_align_items":"center","flex_gap":{"column":"24","row":"24","unit":"px","size":24,"isLinked":true},"padding":{"top":"96","right":"24","bottom":"96","left":"24","unit":"px","isLinked":false},"background_background":"classic","background_color":"#F3F0E8","_title":"Hero Section"}). Responsive suffixes "_tablet" and "_mobile" are supported.',
+            'description' => 'Elementor Flexbox Container settings encoded as a JSON object string (e.g. {"content_width":"boxed","boxed_width":{"unit":"px","size":1200},"flex_direction":"row","flex_justify_content":"space-between","flex_align_items":"center","flex_gap":{"column":"24","row":"24","unit":"px","size":24,"isLinked":true},"padding":{"top":"96","right":"24","bottom":"96","left":"24","unit":"px","isLinked":false},"background_background":"classic","background_color":"#F3F0E8","__globals__":{"background_color":"globals/colors?id=surface"},"_title":"Hero Section"}). Responsive suffixes "_tablet" and "_mobile" and "__globals__" bindings are supported.',
         ];
 
         wp_register_ability('rtmkit/add-widget', [
             'label' => 'Tambah widget RTMKit / Elementor',
             'category' => 'rtmkit',
-            'description' => 'Add a widget to an Elementor page (post_id) and save it. PRIORITY RULE: Always check RTMKit widgets FIRST (source="rtmkit") and prefer a matching RTMKit widget (e.g. rkit_advanced_heading, rkit_image_accordion, rkit_image_box, rkit-accordion, rtm-team, rkit-clientgrid, rkit-testimonial-carousel, rkit-counter, rkit-running_text, rtm_video_button); only use Elementor core widgets as fallback when no RTMKit widget fits. "settings_json" uses keys from rtmkit-get-widget-schema and is strictly validated. Without parent_id the widget is wrapped in a new top-level container; with parent_id it is inserted inside that container. Creates an undo snapshot before saving.',
+            'description' => 'Add a widget to an Elementor page or RTMKit Header/Footer template (post_id) and save it. PRIORITY RULE: Always check RTMKit widgets FIRST via rtmkit-recommend-widgets or rtmkit-list-widgets (source="rtmkit") and use the EXACT RTMKit slug (e.g. site-logo, rtm-navmenu, header-info, rkit_advanced_heading, rkit_image_accordion, rkit_image_box, rkit_dual_button, rkit-accordion, rtm-team, rkit-clientgrid, rkit-testimonial-carousel, rkit-counter, rkit-running_text, rtm_video_button); only use Elementor core widgets as fallback when no RTMKit widget fits. "settings_json" uses keys from rtmkit-get-widget-schema and is strictly validated. Without parent_id the widget is wrapped in a new top-level container; with parent_id it is inserted inside that container. Creates an undo snapshot before saving.',
             'input_schema' => [
                 'type' => 'object',
                 'additionalProperties' => false,
@@ -82,7 +82,7 @@ final class Writer
         wp_register_ability('rtmkit/update-widget-settings', [
             'label' => 'Ubah setting widget RTMKit',
             'category' => 'rtmkit',
-            'description' => 'Partially update settings of an existing RTMKit widget on an Elementor page (texts, colors, typography, links, icons, repeaters, spacing, etc.). Only the keys provided in settings_json are changed; all other settings remain intact. Get element_id from rtmkit-get-page-structure and valid keys from rtmkit-get-widget-schema. Creates an undo snapshot before saving.',
+            'description' => 'Partially update settings of an existing RTMKit or allowed Elementor core widget on an Elementor page or Header/Footer template (texts, colors, typography, links, icons, repeaters, spacing, etc.). Only the keys provided in settings_json are changed; all other settings remain intact. Get element_id from rtmkit-get-page-structure and valid keys from rtmkit-get-widget-schema. Creates an undo snapshot before saving.',
             'input_schema' => [
                 'type' => 'object',
                 'additionalProperties' => false,
@@ -106,7 +106,7 @@ final class Writer
         wp_register_ability('rtmkit/move-widget', [
             'label' => 'Pindahkan widget RTMKit',
             'category' => 'rtmkit',
-            'description' => 'Move an existing RTMKit widget on an Elementor page into another container (parent_id) and/or to a specific zero-based position inside it. Only RTMKit widgets can be moved; parent_id must be a container element ID from rtmkit-get-page-structure. Creates an undo snapshot before saving.',
+            'description' => 'Move an existing RTMKit or allowed Elementor core widget on an Elementor page or Header/Footer template into another container (parent_id) and/or to a specific zero-based position inside it. parent_id must be a container element ID from rtmkit-get-page-structure. Creates an undo snapshot before saving.',
             'input_schema' => [
                 'type' => 'object',
                 'additionalProperties' => false,
@@ -139,7 +139,7 @@ final class Writer
         wp_register_ability('rtmkit/remove-widget', [
             'label' => 'Hapus widget RTMKit',
             'category' => 'rtmkit',
-            'description' => 'Remove a single RTMKit widget (never a container or non-RTMKit widget) from an Elementor page. A snapshot is automatically created before deletion so the action can be undone with rtmkit-restore-snapshot.',
+            'description' => 'Remove a single RTMKit or allowed Elementor core widget (never a container) from an Elementor page or Header/Footer template. A snapshot is automatically created before deletion so the action can be undone with rtmkit-restore-snapshot.',
             'input_schema' => [
                 'type' => 'object',
                 'additionalProperties' => false,
@@ -322,7 +322,7 @@ final class Writer
         wp_register_ability('rtmkit/apply-section-tree', [
             'label' => 'Terapkan struktur section Elementor',
             'category' => 'rtmkit',
-            'description' => 'Insert a complete nested Elementor Flexbox Container + widgets section tree onto a page in one atomic validated call. MANDATORY PRIORITY RULE: Use Elementor Flexbox Containers (elType="container") for layout structure, and ALWAYS check RTMKit widgets FIRST for every section/component (e.g. rkit_image_accordion for expanding/asymmetric image cards, rkit-running_text for marquees, rkit-counter for KPI stats, rtm-team for team grids, rkit-clientgrid for partner logos, rkit-testimonial-carousel for reviews, rkit-accordion for FAQs, rtm_video_button for video play buttons, rkit_advanced_heading for styled headings). Only fall back to Elementor core widgets (heading, text-editor, image, button, icon, html) when no RTMKit widget matches. Set replace_all=true to replace the entire page content.',
+            'description' => 'Insert a complete nested Elementor Flexbox Container + widgets section tree onto an Elementor page or RTMKit Header/Footer template (post_id) in one atomic validated call. MANDATORY PRIORITY RULE: Use Elementor Flexbox Containers (elType="container") for layout structure, and ALWAYS check RTMKit widgets FIRST via rtmkit-recommend-widgets or rtmkit-list-widgets (source="rtmkit") using exact slugs (header/footer: site-logo, rtm-navmenu, header-info, rkit-search, rtm-offcanvas, rtm-social_icon, rkit-back-to-top; page: rkit_advanced_heading, rkit_image_accordion, rkit_image_box, rkit_dual_button, rkit-running_text, rkit-counter, rtm-team, rkit-clientgrid, rkit-testimonial-carousel, rkit-accordion, rtm_video_button, rkit-pricelisttable, rkit-tabs). Only fall back to Elementor core widgets when no RTMKit widget matches. Set replace_all=true to replace the entire page/template content.',
             'input_schema' => [
                 'type' => 'object',
                 'additionalProperties' => false,
@@ -363,7 +363,7 @@ final class Writer
     {
         $slug = sanitize_key($in['widget']);
         if (!self::is_allowed_widget($slug)) {
-            return new WP_Error('rtmkit_unavailable', "Widget tidak tersedia atau tidak diizinkan: $slug");
+            return self::unknown_widget_error($slug);
         }
         $controls = self::widget_controls($slug);
         if (is_wp_error($controls)) {
@@ -378,6 +378,7 @@ final class Writer
             return $clean;
         }
 
+        $hint = WidgetCatalog::core_counterpart_hint($slug);
         $el = [
             'id' => \Elementor\Utils::generate_random_string(),
             'elType' => 'widget',
@@ -388,7 +389,7 @@ final class Writer
         $parent = (string) ($in['parent_id'] ?? '');
         $pos = isset($in['position']) ? (int) $in['position'] : null;
 
-        return self::mutate((int) $in['post_id'], static function (array &$tree) use ($el, $parent, $pos) {
+        return self::mutate((int) $in['post_id'], static function (array &$tree) use ($el, $parent, $pos, $hint) {
             if ($parent === '') {
                 $at = $pos === null ? count($tree) : max(0, min($pos, count($tree)));
                 array_splice($tree, $at, 0, [
@@ -401,9 +402,13 @@ final class Writer
                     ]
                 ]);
             } elseif (!self::attach($tree, $parent, $el, $pos)) {
-                return new WP_Error('rtmkit_bad_parent', 'parent_id tidak ditemukan atau bukan container.');
+                return new WP_Error('rtmkit_bad_parent', 'parent_id not found or is not a container.');
             }
-            return ['element_id' => $el['id'], 'widget' => $el['widgetType'], 'settings' => $el['settings']];
+            $out = ['element_id' => $el['id'], 'widget' => $el['widgetType'], 'settings' => $el['settings']];
+            if ($hint !== null) {
+                $out['warnings'] = [$hint];
+            }
+            return $out;
         }, 'add-widget', ['widget' => $slug], !empty($in['dry_run']));
     }
 
@@ -591,40 +596,67 @@ final class Writer
         return ['ok' => true, 'revision' => $rev, 'page_settings' => $merged];
     }
 
-    public static function apply_section_tree($in)
+    /**
+     * Parse and validate a section_json payload without touching any WordPress post.
+     * Reused by ThemeBuilder::create_template() for dry_run and pre-flight validation.
+     *
+     * @param string $section_json  JSON string representing a container node or list of container nodes.
+     * @param bool   $is_inner_root Whether the root nodes are nested inside another container.
+     * @return array{nodes: array, stats: array, warnings: string[]}|WP_Error
+     */
+    public static function parse_and_validate_section_tree(string $section_json, bool $is_inner_root = false)
     {
-        $raw = json_decode((string) ($in['section_json'] ?? ''), true);
+        $raw = json_decode($section_json, true);
         if (!is_array($raw)) {
-            return new WP_Error('rtmkit_bad_json', 'section_json bukan JSON object/array yang valid.');
+            return new WP_Error('rtmkit_bad_json', 'section_json is not a valid JSON object or array.');
         }
-
-        $parent = (string) ($in['parent_id'] ?? '');
-        $pos = isset($in['position']) ? (int) $in['position'] : null;
-        $replace_all = !empty($in['replace_all']);
 
         // Accept either a single container object or a list of top-level section container objects.
         $nodes_in = isset($raw['elType']) ? [$raw] : (array_is_list($raw) ? $raw : []);
         if (!$nodes_in) {
-            return new WP_Error('rtmkit_bad_section', 'section_json harus berupa node Elementor {elType, settings, elements} atau array node.');
+            return new WP_Error('rtmkit_bad_section', 'section_json must be an Elementor node {elType, settings, elements} or an array of nodes.');
         }
 
         $clean_nodes = [];
         $stats = ['containers' => 0, 'widgets' => 0];
+        $warnings = [];
         foreach ($nodes_in as $i => $node) {
             if (!is_array($node)) {
-                return new WP_Error('rtmkit_bad_section', "Node #$i tidak valid.");
+                return new WP_Error('rtmkit_bad_section', "Node #$i is invalid.");
             }
-            $built = self::sanitize_tree_node($node, !$replace_all && $parent !== '', 0, $stats);
+            $built = self::sanitize_tree_node($node, $is_inner_root, 0, $stats, $warnings);
             if (is_wp_error($built)) {
                 return $built;
             }
             $clean_nodes[] = $built;
         }
 
+        return [
+            'nodes' => $clean_nodes,
+            'stats' => $stats,
+            'warnings' => array_values(array_unique($warnings)),
+        ];
+    }
+
+    public static function apply_section_tree($in)
+    {
+        $parent = (string) ($in['parent_id'] ?? '');
+        $pos = isset($in['position']) ? (int) $in['position'] : null;
+        $replace_all = !empty($in['replace_all']);
+
+        $parsed = self::parse_and_validate_section_tree((string) ($in['section_json'] ?? ''), !$replace_all && $parent !== '');
+        if (is_wp_error($parsed)) {
+            return $parsed;
+        }
+
+        $clean_nodes = $parsed['nodes'];
+        $stats = $parsed['stats'];
+        $warnings = $parsed['warnings'];
+
         $first_id = $clean_nodes[0]['id'] ?? '';
         $first_title = (string) ($clean_nodes[0]['settings']['_title'] ?? 'Section');
 
-        return self::mutate((int) $in['post_id'], static function (array &$tree) use ($clean_nodes, $parent, $pos, $replace_all, $stats, $first_id) {
+        return self::mutate((int) $in['post_id'], static function (array &$tree) use ($clean_nodes, $parent, $pos, $replace_all, $stats, $warnings, $first_id) {
             if ($replace_all) {
                 $tree = $clean_nodes;
             } elseif ($parent === '') {
@@ -634,22 +666,26 @@ final class Writer
                 foreach ($clean_nodes as $offset => $n) {
                     $target_pos = $pos === null ? null : $pos + $offset;
                     if (!self::attach($tree, $parent, $n, $target_pos)) {
-                        return new WP_Error('rtmkit_bad_parent', 'parent_id tidak ditemukan atau bukan container.');
+                        return new WP_Error('rtmkit_bad_parent', 'parent_id not found or is not a container.');
                     }
                 }
             }
-            return [
+            $out = [
                 'element_id' => $first_id,
                 'inserted_ids' => array_column($clean_nodes, 'id'),
                 'stats' => $stats,
             ];
+            if ($warnings) {
+                $out['warnings'] = $warnings;
+            }
+            return $out;
         }, 'apply-section-tree', ['widget' => $first_title, 'element_id' => $first_id], !empty($in['dry_run']));
     }
 
-    private static function sanitize_tree_node(array $node, bool $is_inner, int $depth, array &$stats)
+    private static function sanitize_tree_node(array $node, bool $is_inner, int $depth, array &$stats, array &$warnings = [])
     {
         if ($depth > 12) {
-            return new WP_Error('rtmkit_max_depth', 'Kedalaman nested container melebihi batas (12).');
+            return new WP_Error('rtmkit_max_depth', 'Nested container depth exceeds maximum limit (12).');
         }
 
         $elType = (string) ($node['elType'] ?? '');
@@ -672,7 +708,7 @@ final class Writer
                 if (!is_array($child)) {
                     continue;
                 }
-                $c = self::sanitize_tree_node($child, true, $depth + 1, $stats);
+                $c = self::sanitize_tree_node($child, true, $depth + 1, $stats, $warnings);
                 if (is_wp_error($c)) {
                     return $c;
                 }
@@ -692,7 +728,7 @@ final class Writer
         if ($elType === 'widget') {
             $slug = sanitize_key((string) ($node['widgetType'] ?? ''));
             if (!self::is_allowed_widget($slug)) {
-                return new WP_Error('rtmkit_unavailable', "Widget tidak diizinkan dalam section tree: $slug");
+                return self::unknown_widget_error($slug, "Widget not allowed or not found in section tree ($id)");
             }
             $controls = self::widget_controls($slug);
             if (is_wp_error($controls)) {
@@ -701,6 +737,11 @@ final class Writer
             $clean_settings = self::validate($controls, $raw_settings);
             if (is_wp_error($clean_settings)) {
                 return new WP_Error('rtmkit_invalid_widget', "Widget $slug ($id): " . $clean_settings->get_error_message());
+            }
+
+            $hint = WidgetCatalog::core_counterpart_hint($slug);
+            if ($hint !== null) {
+                $warnings[] = $hint;
             }
 
             $stats['widgets']++;
@@ -714,7 +755,7 @@ final class Writer
             ];
         }
 
-        return new WP_Error('rtmkit_bad_eltype', "elType tidak didukung: '$elType' (hanya 'container' atau 'widget').");
+        return new WP_Error('rtmkit_bad_eltype', "Unsupported elType: '$elType' (only 'container' or 'widget' is allowed).");
     }
 
     public static function restore($in)
@@ -922,6 +963,15 @@ final class Writer
                 $clean['_title'] = is_string($value) ? sanitize_text_field($value) : '';
                 continue;
             }
+            if ($key === '__globals__') {
+                $globals = self::validate_globals($controls, $value);
+                if (is_wp_error($globals)) {
+                    $errors[] = '__globals__: ' . $globals->get_error_message();
+                    continue;
+                }
+                $clean['__globals__'] = $globals;
+                continue;
+            }
             $control = $controls[$key] ?? null;
             if ($control === null && preg_match('/^(.+)_(tablet|mobile)$/', (string) $key, $m)) {
                 $base = $controls[$m[1]] ?? null;
@@ -930,7 +980,9 @@ final class Writer
                 }
             }
             if ($control === null) {
-                $errors[] = "Setting tidak dikenal: $key";
+                $suggestions = WidgetCatalog::suggest_control_keys((string) $key, array_keys($controls));
+                $hint = $suggestions ? ' (did you mean: ' . implode(', ', $suggestions) . '?)' : '';
+                $errors[] = "Unknown setting '$key'$hint";
                 continue;
             }
             $r = self::coerce($control, $value);
@@ -943,6 +995,52 @@ final class Writer
         return $errors
             ? new WP_Error('rtmkit_invalid_settings', implode('; ', $errors), ['errors' => $errors])
             : $clean;
+    }
+
+    /**
+     * Validate Elementor native __globals__ bindings (e.g. {"title_color":"globals/colors?id=primary"}).
+     *
+     * @param array $controls Elementor controls map.
+     * @param mixed $value    Raw __globals__ value.
+     * @return array|WP_Error
+     */
+    private static function validate_globals(array $controls, $value)
+    {
+        if (!is_array($value)) {
+            return new WP_Error('rtmkit_bad_globals', 'must be an object mapping control keys to "globals/colors?id=<id>" or "globals/typography?id=<id>".');
+        }
+
+        $clean = [];
+        $errs = [];
+        foreach ($value as $gkey => $gval) {
+            $k = (string) $gkey;
+            $control = $controls[$k] ?? null;
+            if ($control === null && preg_match('/^(.+)_(tablet|mobile)$/', $k, $m)) {
+                $control = $controls[$m[1]] ?? null;
+            }
+            if ($control === null) {
+                $suggestions = WidgetCatalog::suggest_control_keys($k, array_keys($controls));
+                $hint = $suggestions ? ' (did you mean: ' . implode(', ', $suggestions) . '?)' : '';
+                $errs[] = "unknown control '$k'$hint";
+                continue;
+            }
+            if (!is_string($gval)) {
+                $errs[] = "'$k' value must be a string";
+                continue;
+            }
+            $trimmed = trim($gval);
+            if ($trimmed === '') {
+                $clean[$k] = '';
+                continue;
+            }
+            if (!preg_match('/^globals\/(colors|typography)\?id=[a-zA-Z0-9_-]+$/', $trimmed)) {
+                $errs[] = "'$k' must match 'globals/colors?id=<token_id>' or 'globals/typography?id=<token_id>' (got '$trimmed')";
+                continue;
+            }
+            $clean[$k] = $trimmed;
+        }
+
+        return $errs ? new WP_Error('rtmkit_bad_globals', implode('; ', $errs)) : $clean;
     }
 
     private static function coerce(array $c, $v)
@@ -1131,9 +1229,15 @@ final class Writer
                     if (!isset($arr['url']) || !is_string($arr['url'])) {
                         return $bad("item #$i harus string URL atau {id, url}");
                     }
+                    $gid = (int) ($arr['id'] ?? 0);
+                    $gurl = esc_url_raw($arr['url']);
+                    $forbidden = Media::check_forbidden_url($gurl, $gid);
+                    if ($forbidden !== null) {
+                        return $bad("item #$i: $forbidden");
+                    }
                     $gallery[] = [
-                        'id' => (int) ($arr['id'] ?? 0),
-                        'url' => esc_url_raw($arr['url']),
+                        'id' => $gid,
+                        'url' => $gurl,
                     ];
                 }
                 return $gallery;
@@ -1205,9 +1309,15 @@ final class Writer
                 if (!isset($arr['url']) || !is_string($arr['url'])) {
                     return $bad('harus string URL atau {url, id}');
                 }
+                $mid = (int) ($arr['id'] ?? 0);
+                $murl = esc_url_raw($arr['url']);
+                $forbidden = Media::check_forbidden_url($murl, $mid);
+                if ($forbidden !== null) {
+                    return $bad($forbidden);
+                }
                 $media = [
-                    'url' => esc_url_raw($arr['url']),
-                    'id' => (int) ($arr['id'] ?? 0),
+                    'url' => $murl,
+                    'id' => $mid,
                 ];
                 if (isset($arr['alt']) && is_string($arr['alt'])) {
                     $media['alt'] = sanitize_text_field($arr['alt']);
@@ -1321,7 +1431,7 @@ final class Writer
     {
         $slug = sanitize_key($in['widget'] ?? '');
         if ($slug !== 'container' && !self::is_allowed_widget($slug)) {
-            return new WP_Error('rtmkit_unavailable', "Widget tidak tersedia atau tidak diizinkan: $slug");
+            return self::unknown_widget_error($slug);
         }
         $controls = self::widget_controls($slug);
         if (is_wp_error($controls)) {
@@ -1332,6 +1442,32 @@ final class Writer
             return $raw;
         }
         $clean = self::validate($controls, $raw);
-        return is_wp_error($clean) ? $clean : ['valid' => true, 'widget' => $slug, 'settings' => $clean];
+        if (is_wp_error($clean)) {
+            return $clean;
+        }
+        $out = ['valid' => true, 'widget' => $slug, 'settings' => $clean];
+        $hint = WidgetCatalog::core_counterpart_hint($slug);
+        if ($hint !== null) {
+            $out['warnings'] = [$hint];
+        }
+        return $out;
+    }
+
+    /**
+     * Build a self-correcting WP_Error when an unknown or misspelled widget slug is passed.
+     *
+     * @param string $slug   Invalid widget slug.
+     * @param string $prefix Optional error message prefix.
+     * @return WP_Error
+     */
+    private static function unknown_widget_error(string $slug, string $prefix = 'Widget is unavailable or not allowed'): WP_Error
+    {
+        $suggestions = WidgetCatalog::suggest_slugs($slug, Abilities::available_widget_slugs(false));
+        $hint = $suggestions
+            ? ' Did you mean: ' . implode(', ', $suggestions) . '?'
+            : ' Call rtmkit-recommend-widgets or rtmkit-list-widgets to get exact widget slugs.';
+        return new WP_Error('rtmkit_unavailable', "$prefix: '$slug'.$hint", [
+            'suggestions' => $suggestions,
+        ]);
     }
 }
