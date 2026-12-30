@@ -14,8 +14,12 @@ if (!defined('ABSPATH')) {
 
 use RTMKit\MCP\Main\Abilities;
 use RTMKit\MCP\Main\Editor;
+use RTMKit\MCP\Main\GlobalKit;
 use RTMKit\MCP\Main\LiveSync;
+use RTMKit\MCP\Main\Media;
+use RTMKit\MCP\Main\Pages;
 use RTMKit\MCP\Main\Settings;
+use RTMKit\MCP\Main\ThemeBuilder;
 use RTMKit\MCP\Main\Writer;
 
 class RtmkitMcp
@@ -41,8 +45,16 @@ class RtmkitMcp
             add_action('wp_abilities_api_categories_init', [Abilities::class, 'register_category']);
             add_action('wp_abilities_api_init', static function () {
                 Abilities::register_read();
+                GlobalKit::register_read();
+                ThemeBuilder::register_read();
+                Pages::register_read();
+                Media::register_read();
                 if (get_option(RTMKIT_OPT_WRITE)) {
-                    Writer::register(); // previously: Abilities::register_write()
+                    Writer::register();
+                    GlobalKit::register_write();
+                    ThemeBuilder::register_write();
+                    Pages::register_write();
+                    Media::register_write();
                 }
             });
         }
