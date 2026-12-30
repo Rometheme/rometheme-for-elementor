@@ -84,7 +84,7 @@ final class WidgetCatalog
                 'aliases' => ['heading', 'title', 'headline', 'dual color heading', 'advanced heading', 'hero title', 'section title', 'highlighted text'],
                 'replaces_core' => ['heading'],
                 'template_roles' => ['page'],
-                'usage_notes' => 'Wrap emphasized/accent words inside double curly braces like "Build {{Faster}} Websites" in the "text" control so the secondary/highlight typography and color apply automatically.',
+                'usage_notes' => 'Wrap accent words in {{...}} inside "text" (e.g. "A Legacy Built {{Around The Sea}}"). CRITICAL FOR COLORS: this widget uses Background Group Controls (background-clip: text), NOT plain color controls! You MUST explicitly set wrap_headingtext_background_background="classic" + wrap_headingtext_background_color="<hex>" for main text AND headline_background_background="classic" + headline_background_color="<hex>" for {{highlighted}} text (otherwise it falls back to black + default teal!). Set fonts via wrap_head_typography_* and head_typography_*.',
             ],
             'rkit-animated-heading' => [
                 'summary' => 'Animated headline with rotating, typing, highlighted, or SVG-underlined dynamic text.',

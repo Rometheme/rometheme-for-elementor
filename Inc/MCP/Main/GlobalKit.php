@@ -311,7 +311,7 @@ final class GlobalKit
             'custom_colors' => self::annotate_colors((array) ($merged['custom_colors'] ?? [])),
             'css_variables' => $css_vars,
             'global_refs' => $global_refs,
-            'next_step_hint' => 'Global Kit is active. Bind widget/container colors and typography natively via settings.__globals__ using global_refs (e.g. {"__globals__":{"background_color":"globals/colors?id=primary"}}) or CSS variables (var(--e-global-color-*)).',
+            'next_step_hint' => 'Global Kit is active. IMPORTANT: Always ALSO pass explicit Figma hex colors and explicit typography settings directly on every RTMKit/Elementor widget and container (especially background-clip widgets like rkit_advanced_heading) so colors never fall back to widget defaults.',
         ];
     }
 
@@ -426,7 +426,7 @@ final class GlobalKit
             'page_title_selector' => 'h1.entry-title',
             'active_breakpoints' => ['viewport_mobile', 'viewport_tablet'],
             'container_width' => ['unit' => 'px', 'size' => 1280, 'sizes' => []],
-            'space_between_widgets' => ['column' => '20', 'row' => '20', 'isLinked' => true, 'unit' => 'px', 'size' => 20],
+            'space_between_widgets' => ['column' => '0', 'row' => '0', 'isLinked' => true, 'unit' => 'px', 'size' => 0],
         ];
     }
 
@@ -881,6 +881,13 @@ final class GlobalKit
     {
         if (!class_exists('\Elementor\Plugin')) {
             return;
+        }
+        if (!empty(\Elementor\Plugin::$instance->documents)) {
+            $doc = \Elementor\Plugin::$instance->documents->get($kit_id, false);
+            if ($doc && method_exists($doc, 'save')) {
+                $settings = (array) get_post_meta($kit_id, '_elementor_page_settings', true);
+                $doc->save(['settings' => $settings]);
+            }
         }
         if (!empty(\Elementor\Plugin::$instance->files_manager)) {
             \Elementor\Plugin::$instance->files_manager->clear_cache();

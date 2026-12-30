@@ -146,7 +146,7 @@ final class Media
                     ],
                     'placement_json' => [
                         'type' => 'string',
-                        'description' => 'Optional JSON object specifying the image\'s EXACT Figma placement so this tool returns a ready-to-apply elementor_settings_preset: {"role":"inline_widget"|"container_background"|"absolute_overlay"|"widget_media","width":540,"height":620,"fit":"cover"|"contain"|"fill"|"none","position":"center center"|"top center"|"bottom center"|"center left"|"center right"|"50% 20%","border_radius":16 or {"top":16,"right":16,"bottom":16,"left":16},"x":120,"y":40,"x_anchor":"start"|"end","y_anchor":"start"|"end","z_index":2,"align":"left"|"center"|"right"}.',
+                        'description' => 'Optional JSON object specifying the image\'s EXACT Figma placement so this tool returns a ready-to-apply elementor_settings_preset: {"role":"inline_widget"|"container_background"|"absolute_overlay"|"widget_media","full_width":true|false,"width":540,"width_unit":"%"|"px","height":620,"fit":"cover"|"contain"|"fill"|"none","position":"center center"|"top center"|"bottom center"|"center left"|"center right"|"50% 20%","border_radius":16 or {"top":16,"right":16,"bottom":16,"left":16},"x":120,"y":40,"x_anchor":"start"|"end","y_anchor":"start"|"end","z_index":2,"align":"left"|"center"|"right"}. Set full_width=true (or width_unit="%" with width=100) for full-bleed edge-to-edge banners or images filling their column width.',
                     ],
                     'dry_run' => [
                         'type' => 'boolean',
@@ -468,12 +468,23 @@ final class Media
         $settings['image'] = $media;
         $settings['image_size'] = 'full';
 
+        $is_full_width = !empty($placement['full_width'])
+            || (isset($placement['width']) && is_numeric($placement['width']) && (float) $placement['width'] >= 1200 && empty($placement['width_unit']));
+
         if (isset($placement['align']) && in_array($placement['align'], ['left', 'center', 'right'], true)) {
             $settings['align'] = $placement['align'];
         }
-        if (isset($placement['width']) && is_numeric($placement['width'])) {
-            $settings['width'] = ['unit' => 'px', 'size' => (float) $placement['width'], 'sizes' => []];
+        if ($is_full_width) {
+            $settings['width'] = ['unit' => '%', 'size' => 100, 'sizes' => []];
+        } elseif (isset($placement['width']) && is_numeric($placement['width'])) {
+            $raw_unit = (string) ($placement['width_unit'] ?? 'px');
+            $w_unit = in_array($raw_unit, ['px', '%', 'vw'], true) ? $raw_unit : 'px';
+            $settings['width'] = ['unit' => $w_unit, 'size' => (float) $placement['width'], 'sizes' => []];
+        } else {
+            // Default to 100% of its parent flex column so images never shrink unexpectedly to a tiny box.
+            $settings['width'] = ['unit' => '%', 'size' => 100, 'sizes' => []];
         }
+
         if (isset($placement['height']) && is_numeric($placement['height'])) {
             $settings['height'] = ['unit' => 'px', 'size' => (float) $placement['height'], 'sizes' => []];
             $settings['object-fit'] = $object_fit;
@@ -503,13 +514,24 @@ final class Media
             }
         }
 
-        return [
+        $out = [
             'target_elType' => $role === 'widget_media' ? 'rtmkit_widget' : 'widget:image',
             'settings' => $settings,
             'note' => $role === 'absolute_overlay'
                 ? 'Ensure the parent container has clean relative sizing (min_height/width) so absolute x/y offsets match Figma coordinates 1:1.'
-                : 'Apply these exact dimensions, object-fit, object-position, and border_radius so image framing matches Figma 1:1.',
+                : ($is_full_width
+                    ? 'Full-bleed image: place this widget inside a top-level container with content_width="full" and padding={"top":"0","right":"0","bottom":"0","left":"0","unit":"px","isLinked":true} so it spans 100% edge-to-edge like Figma.'
+                    : 'Apply these exact dimensions, object-fit, object-position, and border_radius so image framing matches Figma 1:1.'),
         ];
+
+        if ($is_full_width && $role === 'inline_widget') {
+            $out['parent_container_preset'] = [
+                'content_width' => 'full',
+                'padding' => ['top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'unit' => 'px', 'isLinked' => true],
+            ];
+        }
+
+        return $out;
     }
 
     /**
