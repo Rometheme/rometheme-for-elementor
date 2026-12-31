@@ -54,6 +54,7 @@ module.exports = (env, argv) => {
     entry: {
       app: './src/index.tsx',
       editor: './src/editor.tsx',
+      'ai-panel': './src/ai-panel.tsx',
     },
     output: {
       path: BUILD_OUTPUT,

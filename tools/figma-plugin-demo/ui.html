@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>RTMKit Figma UI Kit & Bridge (Demo)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 14px;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
+      color: #18212f;
+      background: #f8f9fb;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .brand h1 {
+      font-size: 14px;
+      margin: 0;
+      font-weight: 700;
+      color: #0f2033;
+    }
+    .badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #e6f4ee;
+      color: #0f6e4b;
+    }
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+      background: #ebeff4;
+      padding: 4px;
+      border-radius: 8px;
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      padding: 7px 6px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #526074;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #ffffff;
+      color: #0f2033;
+      box-shadow: 0 1px 2px rgba(15, 32, 51, 0.08);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e3e8ef;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .card h2 {
+      font-size: 12px;
+      margin: 0 0 6px 0;
+      color: #0f2033;
+    }
+    .muted {
+      color: #64748b;
+      font-size: 11px;
+      line-height: 1.45;
+      margin: 0 0 10px 0;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    button.btn {
+      width: 100%;
+      border: 1px solid #d5dce6;
+      background: #ffffff;
+      color: #0f2033;
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button.btn:hover { background: #f2f5f9; border-color: #94a3b8; }
+    button.btn-primary {
+      background: #0f2033;
+      border-color: #0f2033;
+      color: #ffffff;
+      text-align: center;
+    }
+    button.btn-primary:hover { background: #1c344f; }
+    button.btn-accent {
+      background: #c7ae83;
+      border-color: #c7ae83;
+      color: #0f2033;
+      text-align: center;
+    }
+    button.btn-accent:hover { background: #b89c6f; }
+    .btn small {
+      display: block;
+      font-weight: 400;
+      font-size: 10px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+    .row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    select, input {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid #d5dce6;
+      border-radius: 7px;
+      font-size: 11px;
+      background: #fff;
+      color: #0f2033;
+    }
+    .status {
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 11px;
+      margin-bottom: 10px;
+      display: none;
+    }
+    .status.ok { display: block; background: #e6f4ee; color: #0f6e4b; border: 1px solid #b7e2ce; }
+    .status.err { display: block; background: #fdecec; color: #a61d24; border: 1px solid #f5bcbc; }
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin: 6px 0 8px 0;
+    }
+    .pill {
+      font-size: 10px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .pill-rtm { background: #e6f4ee; color: #0f6e4b; }
+    .pill-core { background: #eef2f6; color: #475569; }
+    .pill-hf { background: #fef3c7; color: #92400e; }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 10px;
+      line-height: 1.4;
+      max-height: 190px;
+      overflow: auto;
+      margin: 6px 0 8px 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      margin: 8px 0 4px 0;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+  <div class="brand">
+    <h1>RTMKit Figma UI Kit &amp; Bridge</h1>
+    <span class="badge">DEMO v0.1</span>
+  </div>
+
+  <div id="status" class="status"></div>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="uikit">1. UI Kit Demo</button>
+    <button class="tab-btn" data-tab="scan">2. Translate 1:1</button>
+    <button class="tab-btn" data-tab="push">3. Push to WP</button>
+  </div>
+
+  <!-- TAB 1: UI KIT DEMO -->
+  <div id="tab-uikit" class="panel active">
+    <div class="card">
+      <h2>Generate Full Demo Page</h2>
+      <p class="muted">
+        1-click insert a full Figma page built with RTMKit UI Kit components (Header, Dual-Color Heading, KPI Counters, Image Boxes, FAQ Accordion, CTA). Edit any text/color on canvas, then translate!
+      </p>
+      <button class="btn btn-primary" id="btn-demo-page">Generate Full RTMKit Demo Page</button>
+    </div>
+
+    <div class="card">
+      <h2>Insert Individual RTMKit UI Kit Widgets</h2>
+      <p class="muted">Each component carries standardized <code>slot:*</code> layers and hidden <code>rtmkit_widget</code> metadata.</p>
+      <div class="grid-2">
+        <button class="btn" data-insert="header">
+          Header Navbar
+          <small>site-logo + rtm-navmenu</small>
+        </button>
+        <button class="btn" data-insert="rkit_advanced_heading">
+          Advanced Heading
+          <small>rkit_advanced_heading</small>
+        </button>
+        <button class="btn" data-insert="rkit_image_box">
+          Image Box Card
+          <small>rkit_image_box</small>
+        </button>
+        <button class="btn" data-insert="rkit-counter">
+          KPI Counter
+          <small>rkit-counter</small>
+        </button>
+        <button class="btn" data-insert="rkit-accordion">
+          FAQ Accordion
+          <small>rkit-accordion</small>
+        </button>
+        <button class="btn" data-insert="rkit-cta">
+          CTA Banner
+          <small>rkit-cta</small>
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Tag Your Own Frame as RTMKit Widget</h2>
+      <p class="muted">Select any frame on your canvas and bind it to an exact RTMKit widget slug.</p>
+      <div class="row">
+        <select id="tag-slug">
+          <option value="rkit_advanced_heading">rkit_advanced_heading</option>
+          <option value="rkit_image_box">rkit_image_box</option>
+          <option value="rkit_image_accordion">rkit_image_accordion</option>
+          <option value="rkit-accordion">rkit-accordion</option>
+          <option value="rkit-counter">rkit-counter</option>
+          <option value="rkit-cta">rkit-cta</option>
+          <option value="rtm-team">rtm-team</option>
+          <option value="rkit-testimonial-carousel">rkit-testimonial-carousel</option>
+          <option value="rtm-navmenu">rtm-navmenu</option>
+          <option value="site-logo">site-logo</option>
+        </select>
+        <button class="btn btn-accent" id="btn-tag" style="width:auto; white-space:nowrap;">Tag Frame</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: SCAN & TRANSLATE -->
+  <div id="tab-scan" class="panel">
+    <div class="card">
+      <h2>Deterministic 1:1 Translator (Zero AI Cost)</h2>
+      <p class="muted">Select a generated demo page or any RTMKit component on your Figma canvas, then click Scan.</p>
+      <button class="btn btn-primary" id="btn-scan">Scan &amp; Translate Selection</button>
+    </div>
+
+    <div id="scan-output" style="display:none;">
+      <div class="card">
+        <h2 id="scan-title">Detected Components</h2>
+        <div id="hf-pills" class="pill-list"></div>
+        <div id="widget-pills" class="pill-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="row" style="justify-content:space-between;">
+          <h2 style="margin:0;">Global Kit JSON</h2>
+          <button class="btn" id="copy-kit" style="width:auto; padding:4px 8px;">Copy</button>
+        </div>
+        <pre id="kit-json"></pre>
+      </div>
+
+      <div class="card">
+        <div class="row" style="justify-content:space-between;">
+          <h2 style="margin:0;">Elementor Section Tree JSON</h2>
+          <button class="btn" id="copy-tree" style="width:auto; padding:4px 8px;">Copy</button>
+        </div>
+        <pre id="tree-json"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: PUSH TO WP -->
+  <div id="tab-push" class="panel">
+    <div class="card">
+      <h2>Push Directly to WordPress (RTMKit MCP)</h2>
+      <p class="muted">
+        Uses your existing WordPress RTMKit MCP endpoint &amp; Personal Access Token (from WP Admin &rarr; RTMKit &rarr; MCP).
+      </p>
+      <label for="wp-url">WordPress Site URL</label>
+      <input id="wp-url" type="url" placeholder="https://yoursite.local" />
+
+      <label for="wp-token">RTMKit MCP Access Token</label>
+      <input id="wp-token" type="password" placeholder="Paste Bearer token from RTMKit MCP settings" />
+
+      <label for="wp-page-title">New Page Title</label>
+      <input id="wp-page-title" type="text" value="RTMKit Figma Demo Page" />
+
+      <div style="margin-top:12px;">
+        <button class="btn btn-primary" id="btn-push">Push Global Kit + Header + Page to WordPress</button>
+      </div>
+      <pre id="push-log" style="display:none; margin-top:10px;"></pre>
+    </div>
+  </div>
+
+  <script>
+    let lastScan = null;
+
+    function showStatus(msg, isError) {
+      const el = document.getElementById('status');
+      el.textContent = msg;
+      el.className = 'status ' + (isError ? 'err' : 'ok');
+    }
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Tab 1 actions
+    document.getElementById('btn-demo-page').addEventListener('click', () => {
+      parent.postMessage({ pluginMessage: { type: 'insert-demo-page' } }, '*');
+    });
+
+    document.querySelectorAll('[data-insert]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        parent.postMessage({ pluginMessage: { type: 'insert-widget', widget: btn.dataset.insert } }, '*');
+      });
+    });
+
+    document.getElementById('btn-tag').addEventListener('click', () => {
+      const slug = document.getElementById('tag-slug').value;
+      parent.postMessage({ pluginMessage: { type: 'tag-selection', slug } }, '*');
+    });
+
+    // Tab 2 actions
+    document.getElementById('btn-scan').addEventListener('click', () => {
+      parent.postMessage({ pluginMessage: { type: 'scan' } }, '*');
+    });
+
+    document.getElementById('copy-kit').addEventListener('click', () => {
+      if (!lastScan) return;
+      navigator.clipboard.writeText(JSON.stringify(lastScan.globalKit, null, 2));
+      showStatus('Copied Global Kit JSON to clipboard!', false);
+    });
+
+    document.getElementById('copy-tree').addEventListener('click', () => {
+      if (!lastScan) return;
+      navigator.clipboard.writeText(JSON.stringify(lastScan.pageTree, null, 2));
+      showStatus('Copied Elementor Section Tree JSON to clipboard!', false);
+    });
+
+    // Tab 3: Push directly to WordPress via MCP JSON-RPC endpoint
+    async function callMcpTool(endpoint, token, name, args) {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + token,
+        },
+        body: JSON.stringify({
+          jsonrpc: '2.0',
+          id: Date.now(),
+          method: 'tools/call',
+          params: { name, arguments: args },
+        }),
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status + ' calling ' + name);
+      return res.json();
+    }
+
+    document.getElementById('btn-push').addEventListener('click', async () => {
+      const logEl = document.getElementById('push-log');
+      if (!lastScan) {
+        showStatus('Please run "Scan & Translate Selection" in Tab 2 first.', true);
+        return;
+      }
+      const baseUrl = document.getElementById('wp-url').value.trim().replace(/\/+$/, '');
+      const token = document.getElementById('wp-token').value.trim();
+      const pageTitle = document.getElementById('wp-page-title').value.trim() || lastScan.selectionName;
+
+      if (!baseUrl || !token) {
+        showStatus('Enter both WordPress Site URL and RTMKit MCP Access Token.', true);
+        return;
+      }
+
+      const endpoint = baseUrl + '/wp-json/mcp/mcp-adapter-default-server';
+      const logs = [];
+      const log = (line) => {
+        logs.push(line);
+        logEl.style.display = 'block';
+        logEl.textContent = logs.join('\n');
+      };
+
+      try {
+        log('1/3 Creating & activating Global Kit...');
+        await callMcpTool(endpoint, token, 'rtmkit-create-global-kit', {
+          title: lastScan.globalKit.title,
+          system_colors_json: JSON.stringify(lastScan.globalKit.system_colors),
+          custom_colors_json: JSON.stringify(lastScan.globalKit.custom_colors),
+          system_typography_json: JSON.stringify(lastScan.globalKit.system_typography),
+          set_active: true,
+        });
+        log('    ✓ Global Kit active');
+
+        if (lastScan.hasHeader && lastScan.headerTree) {
+          log('2/3 Creating & activating Header template...');
+          await callMcpTool(endpoint, token, 'rtmkit-create-header-footer-template', {
+            type: 'header',
+            title: pageTitle + ' Header',
+            active: true,
+            section_json: JSON.stringify(lastScan.headerTree),
+          });
+          log('    ✓ Header template active');
+        } else {
+          log('2/3 No Header detected — skipped');
+        }
+
+        log('3/3 Creating page & applying Elementor tree...');
+        const pageRes = await callMcpTool(endpoint, token, 'rtmkit-create-page', {
+          title: pageTitle,
+          status: 'draft',
+          template: lastScan.hasHeader || lastScan.hasFooter ? 'elementor_header_footer' : 'elementor_canvas',
+        });
+        const textPayload = pageRes?.result?.content?.[0]?.text;
+        const parsedPage = textPayload ? JSON.parse(textPayload) : pageRes?.result?.structuredContent;
+        const postId = parsedPage?.post_id;
+        if (!postId) throw new Error('Could not read post_id from rtmkit-create-page response.');
+
+        await callMcpTool(endpoint, token, 'rtmkit-apply-section-tree', {
+          post_id: postId,
+          replace_all: true,
+          section_json: JSON.stringify(lastScan.pageTree),
+        });
+        log('    ✓ Done! Page ID: ' + postId);
+        if (parsedPage?.elementor_url) log('    Open in Elementor: ' + parsedPage.elementor_url);
+        showStatus('Pushed to WordPress successfully (Page ID ' + postId + ')!', false);
+      } catch (err) {
+        log('ERROR: ' + (err.message || err));
+        showStatus('Push failed: ' + (err.message || err), true);
+      }
+    });
+
+    // Messages from code.js
+    window.onmessage = (event) => {
+      const msg = event.data && event.data.pluginMessage;
+      if (!msg) return;
+      if (msg.type === 'status') {
+        showStatus(msg.message, false);
+      } else if (msg.type === 'error') {
+        showStatus(msg.message, true);
+      } else if (msg.type === 'scan-result') {
+        lastScan = msg;
+        document.getElementById('scan-output').style.display = 'block';
+        document.getElementById('scan-title').textContent = 'Scanned: ' + msg.selectionName + ' (' + msg.widgets.length + ' widgets)';
+
+        const hfEl = document.getElementById('hf-pills');
+        hfEl.innerHTML = '';
+        hfEl.innerHTML += '<span class="pill pill-hf">Header: ' + (msg.hasHeader ? 'DETECTED (Separate Template)' : 'None (Skip)') + '</span>';
+        hfEl.innerHTML += '<span class="pill pill-hf">Footer: ' + (msg.hasFooter ? 'DETECTED (Separate Template)' : 'None (Skip)') + '</span>';
+
+        const wpEl = document.getElementById('widget-pills');
+        wpEl.innerHTML = '';
+        msg.widgets.forEach((w) => {
+          const cls = w.mode === 'ui-kit-1:1' ? 'pill pill-rtm' : 'pill pill-core';
+          wpEl.innerHTML += '<span class="' + cls + '">' + w.slug + '</span>';
+        });
+
+        document.getElementById('kit-json').textContent = JSON.stringify(msg.globalKit, null, 2);
+        document.getElementById('tree-json').textContent = JSON.stringify(msg.pageTree, null, 2);
+        showStatus('Translated 1:1 in <10ms (0 AI tokens used)!', false);
+      }
+    };
+  </script>
+</body>
+</html>

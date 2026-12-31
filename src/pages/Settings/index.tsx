@@ -10,6 +10,7 @@ import { useToast } from "../../hooks/useToast";
 import { useReveal } from "../../motion/useReveal";
 import { SETTINGS_TABS } from "../../constants/manager";
 import RecaptchaSettingsForm from "./RecaptchaSettingsForm";
+import AiSettingsForm from "./AiSettingsForm";
 import CacheManagementCard from "./CacheManagementCard";
 import type { SettingsTab } from "../../types/manager";
 import { rtmkit } from "@/rtmkit";
@@ -137,6 +138,11 @@ export default function Settings(_props: SettingsProps) {
         <>
           {tab === "integrations" ? (
             <Fragment>
+              <PanelCard
+                title={__("RTMKit AI Assistant", "rometheme-for-elementor")}
+              >
+                <AiSettingsForm />
+              </PanelCard>
               {data.recaptcha?.available && (
                 <PanelCard
                   title={__("Google reCAPTCHA", "rometheme-for-elementor")}

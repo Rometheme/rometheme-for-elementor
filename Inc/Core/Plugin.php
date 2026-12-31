@@ -197,6 +197,7 @@ class Plugin
             'submission' => \RTMKit\Modules\Submission\SubmissionModule::class,
             'editor_canvas' => \RTMKit\Modules\Helper\EditorCanvas::class,
             'mcp' => \RTMKit\MCP\RtmkitMcp::class,
+            'ai' => \RTMKit\AI\RtmkitAi::class,
             'dashboard' => \RTMKit\Dashboard\EntryPoint::class
         ];
 

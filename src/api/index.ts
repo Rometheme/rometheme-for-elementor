@@ -37,6 +37,59 @@ import type { ReviewStatePayload } from "../types/review";
 
 const NAMESPACE = "/rtmkit/v1";
 
+export interface AiProviderModel {
+  value: string;
+  label: string;
+}
+
+export interface AiProviderInfo {
+  label: string;
+  default_model: string;
+  models: AiProviderModel[];
+}
+
+export interface AiSettingsData {
+  enabled: boolean;
+  provider: string;
+  model: string;
+  hasApiKey: boolean;
+  maskedApiKey: string;
+  allowEdit: boolean;
+  providers: Record<string, AiProviderInfo>;
+}
+
+export interface AiSettingsPayload {
+  enabled?: boolean;
+  provider?: string;
+  model?: string;
+  apiKey?: string;
+  clearApiKey?: boolean;
+  allowEdit?: boolean;
+}
+
+export const getAiSettings = (): Promise<AiSettingsData> =>
+  apiFetch({ path: `${NAMESPACE}/ai/settings` });
+
+export const saveAiSettings = (
+  data: AiSettingsPayload,
+): Promise<AiSettingsData> =>
+  apiFetch({
+    path: `${NAMESPACE}/ai/settings`,
+    method: "POST",
+    data,
+  });
+
+export const testAiConnection = (data: {
+  provider: string;
+  model: string;
+  apiKey?: string;
+}): Promise<{ ok: boolean; provider: string; model: string; reply: string }> =>
+  apiFetch({
+    path: `${NAMESPACE}/ai/test`,
+    method: "POST",
+    data,
+  });
+
 export const getDashboard = (): Promise<DashboardData> =>
   apiFetch({ path: `${NAMESPACE}/dashboard` });
 

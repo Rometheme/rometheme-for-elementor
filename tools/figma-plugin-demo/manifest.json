@@ -1,0 +1,13 @@
+{
+  "name": "RTMKit Figma UI Kit & Bridge (Demo)",
+  "id": "rtmkit-figma-bridge-demo",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["*"],
+    "reasoning": "Connects to the user's own WordPress site running RTMKit MCP to push Global Kits, Header/Footer templates, and Elementor pages."
+  }
+}
