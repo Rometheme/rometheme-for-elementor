@@ -29,7 +29,7 @@ final class Writer
         // "settings" object is still accepted by settings_input().
         $settings = [
             'type' => 'string',
-            'description' => 'Widget settings encoded as a JSON object string. Keys must come from rtmkit-get-widget-schema (including group control keys "<prefix>_<subkey>", responsive keys "<key>_tablet" / "<key>_mobile", and optional "__globals__" object binding color/typography controls to the active Global Kit, e.g. {"__globals__":{"text_color":"globals/colors?id=primary","typography_typography":"globals/typography?id=primary"}}). Examples: {"text":"Hello {{World}}","html_tag":"h2","alignment":"center","icon":{"value":"rtmicon rtmicon-arrow-right","library":"rtmicons"},"padding":{"top":16,"right":24,"bottom":16,"left":24,"unit":"px","isLinked":false}}.',
+            'description' => 'Widget settings encoded as a JSON object string. Keys must come from rtmkit-get-widget-schema (including group control keys "<prefix>_<subkey>", responsive keys "<key>_tablet" / "<key>_mobile", and optional "__globals__" object binding color/typography controls to the active Global Kit, e.g. {"__globals__":{"text_color":"globals/colors?id=primary","typography_typography":"globals/typography?id=primary"}}). Icon controls ONLY accept valid RTMKit "rtmicons" or Elementor FontAwesome ("fa-solid", "fa-regular", "fa-brands") icons verified via rtmkit-list-icons (custom SVG or third-party icon libraries are rejected). Examples: {"text":"Hello {{World}}","html_tag":"h2","alignment":"center","icon":{"value":"rtmicon rtmicon-arrow-right","library":"rtmicons"},"padding":{"top":16,"right":24,"bottom":16,"left":24,"unit":"px","isLinked":false}}.',
         ];
         $pid = [
             'type' => 'integer',
@@ -1181,40 +1181,7 @@ final class Writer
                 return is_string($v) ? sanitize_text_field($v) : $bad('harus string');
 
             case 'icons':
-                if (is_string($v)) {
-                    $val = sanitize_text_field($v);
-                    $lib = '';
-                    if (str_contains($val, 'rtmicon')) {
-                        $lib = 'rtmicons';
-                    } elseif (str_starts_with($val, 'fas ')) {
-                        $lib = 'fa-solid';
-                    } elseif (str_starts_with($val, 'far ')) {
-                        $lib = 'fa-regular';
-                    } elseif (str_starts_with($val, 'fab ')) {
-                        $lib = 'fa-brands';
-                    }
-                    return ['value' => $val, 'library' => $lib];
-                }
-                if (!is_array($v) || !isset($v['value'])) {
-                    return $bad('harus {value, library} atau string nama icon');
-                }
-                if (is_array($v['value'])) {
-                    // Custom SVG upload: {value: {url, id}, library: "svg"}
-                    return [
-                        'value' => [
-                            'url' => esc_url_raw((string) ($v['value']['url'] ?? '')),
-                            'id' => (int) ($v['value']['id'] ?? 0),
-                        ],
-                        'library' => sanitize_key((string) ($v['library'] ?? 'svg')),
-                    ];
-                }
-                if (!is_string($v['value'])) {
-                    return $bad('icon value harus string atau {url, id}');
-                }
-                return [
-                    'value' => sanitize_text_field($v['value']),
-                    'library' => sanitize_text_field((string) ($v['library'] ?? '')),
-                ];
+                return Icons::validate_and_normalize($v);
 
             case 'gallery':
                 if (!is_array($v) || !array_is_list($v)) {

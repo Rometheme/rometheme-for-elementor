@@ -101,8 +101,9 @@ final class Media
         wp_register_ability('rtmkit/upload-figma-image', [
             'label' => 'Upload sliced Figma image & compute exact Elementor placement',
             'category' => 'rtmkit',
-            'description' => 'STRICT FIGMA IMAGE PIPELINE: Upload a sliced/exported Figma image (from image_url OR base64_data) permanently into the WordPress Media Library and compute exact Elementor settings matching the image\'s Figma geometry (width, height, fit/object-fit, focal point/position, border_radius, and absolute x/y offsets when applicable). '
-                . 'MANDATORY RULE: NEVER use placeholder images, random stock URLs, or temporary Figma URLs directly in Elementor. ALWAYS slice EVERY image/illustration/photo/background from Figma, upload it through this tool with its exact placement_json from Figma, and apply the returned elementor_media + elementor_settings_preset so the image position and framing match Figma 1:1.',
+            'description' => 'STRICT FIGMA IMAGE PIPELINE: Upload a sliced/exported Figma image (photos, illustrations, background images, brand logos — from image_url OR base64_data) permanently into the WordPress Media Library and compute exact Elementor settings matching the image\'s Figma geometry (width, height, fit/object-fit, focal point/position, border_radius, and absolute x/y offsets when applicable). '
+                . 'IMPORTANT: Do NOT upload UI icons (arrows, chevrons, stars, checkmarks, social icons, contact icons) as images/SVGs — for ALL UI icons, use rtmkit-list-icons to pick native RTMKit "rtmicons" or Elementor FontAwesome ("fa-solid", "fa-regular", "fa-brands") icons instead! '
+                . 'MANDATORY IMAGE RULE: NEVER use placeholder images, random stock URLs, or temporary Figma URLs directly in Elementor. ALWAYS slice EVERY photo/illustration/logo/background from Figma, upload it through this tool with its exact placement_json from Figma, and apply the returned elementor_media + elementor_settings_preset so the image position and framing match Figma 1:1.',
             'input_schema' => [
                 'type' => 'object',
                 'additionalProperties' => false,
@@ -771,21 +772,11 @@ final class Media
             'source' => 'library',
         ];
 
-        $is_svg = (($att['mime_type'] ?? '') === 'image/svg+xml')
-            || (bool) preg_match('/\.svg(\?.*)?$/i', (string) ($att['url'] ?? ''));
-
         return array_filter([
             'ok' => true,
             'reused' => $reused,
             'attachment' => $att,
             'elementor_media' => $elementor_media,
-            'elementor_icon_svg' => $is_svg ? [
-                'value' => [
-                    'id' => $att['id'],
-                    'url' => $att['url'],
-                ],
-                'library' => 'svg',
-            ] : null,
             'elementor_settings_preset' => $placement ? self::build_placement_preset($placement, $elementor_media) : null,
         ], static fn($v) => $v !== null);
     }

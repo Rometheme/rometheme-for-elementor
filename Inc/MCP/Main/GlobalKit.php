@@ -84,7 +84,7 @@ final class GlobalKit
         ];
         $theme_styles_prop = [
             'type' => 'string',
-            'description' => 'Optional JSON object string for Elementor global theme/site styles: body_background_background ("classic"), body_background_color, body_color, body_typography_*, h1_color..h6_color, h1_typography_*..h6_typography_*, link_normal_color, link_hover_color, button_typography_*, button_text_color, button_background_color, button_hover_text_color, button_hover_background_color, button_border_radius, button_padding, container_width (number or {size,unit}), space_between_widgets, default_generic_fonts.',
+            'description' => 'Optional JSON object string for Elementor global theme/site styles: body_background_color (auto-enables body_background_background="classic"), body_color, body_typography_* (or nested body_typography:{font_family,font_weight,font_size,line_height}), h1_color..h6_color, h1_typography_*..h6_typography_*, link_normal_color, link_hover_color, button_typography_*, button_text_color, button_background_color (auto-enables button_background_background="classic"), button_hover_text_color, button_hover_background_color, button_border_color, button_border_width, button_border_radius (number or {top,right,bottom,left,unit}), button_padding, container_width (number or {size,unit}), container_padding, space_between_widgets, default_generic_fonts.',
         ];
 
         wp_register_ability('rtmkit/create-global-kit', [
@@ -295,11 +295,23 @@ final class GlobalKit
         update_post_meta($kit_id, '_elementor_data', '[]');
         update_post_meta($kit_id, '_elementor_page_settings', $merged);
 
+        if (function_exists('wp_set_object_terms') && taxonomy_exists('elementor_library_type')) {
+            wp_set_object_terms($kit_id, 'kit', 'elementor_library_type');
+        }
+
         if ($set_active) {
             update_option(self::ACTIVE_KIT_OPTION, $kit_id);
         }
 
-        self::refresh_kit_css($kit_id);
+        self::refresh_kit_css($kit_id, $merged);
+
+        $theme_styles_out = $merged;
+        unset(
+            $theme_styles_out['system_colors'],
+            $theme_styles_out['custom_colors'],
+            $theme_styles_out['system_typography'],
+            $theme_styles_out['custom_typography']
+        );
 
         return [
             'ok' => true,
@@ -309,9 +321,12 @@ final class GlobalKit
             'active' => $set_active,
             'system_colors' => self::annotate_colors((array) ($merged['system_colors'] ?? [])),
             'custom_colors' => self::annotate_colors((array) ($merged['custom_colors'] ?? [])),
+            'system_typography' => self::annotate_typography((array) ($merged['system_typography'] ?? [])),
+            'custom_typography' => self::annotate_typography((array) ($merged['custom_typography'] ?? [])),
+            'theme_styles' => $theme_styles_out,
             'css_variables' => $css_vars,
             'global_refs' => $global_refs,
-            'next_step_hint' => 'Global Kit is active. IMPORTANT: Always ALSO pass explicit Figma hex colors and explicit typography settings directly on every RTMKit/Elementor widget and container (especially background-clip widgets like rkit_advanced_heading) so colors never fall back to widget defaults.',
+            'next_step_hint' => 'Global Kit is active and CSS regenerated. IMPORTANT: Also pass explicit Figma hex colors and typography directly on RTMKit widgets (especially background-clip widgets like rkit_advanced_heading) so styling is 100% consistent.',
         ];
     }
 
@@ -385,11 +400,23 @@ final class GlobalKit
         update_post_meta($kit_id, '_elementor_template_type', 'kit');
         update_post_meta($kit_id, '_elementor_page_settings', $merged);
 
+        if (function_exists('wp_set_object_terms') && taxonomy_exists('elementor_library_type')) {
+            wp_set_object_terms($kit_id, 'kit', 'elementor_library_type');
+        }
+
         if ($set_active) {
             update_option(self::ACTIVE_KIT_OPTION, $kit_id);
         }
 
-        self::refresh_kit_css($kit_id);
+        self::refresh_kit_css($kit_id, $merged);
+
+        $theme_styles_out = $merged;
+        unset(
+            $theme_styles_out['system_colors'],
+            $theme_styles_out['custom_colors'],
+            $theme_styles_out['system_typography'],
+            $theme_styles_out['custom_typography']
+        );
 
         return [
             'ok' => true,
@@ -398,6 +425,9 @@ final class GlobalKit
             'active' => $set_active || ($kit_id === $active_id),
             'system_colors' => self::annotate_colors((array) ($merged['system_colors'] ?? [])),
             'custom_colors' => self::annotate_colors((array) ($merged['custom_colors'] ?? [])),
+            'system_typography' => self::annotate_typography((array) ($merged['system_typography'] ?? [])),
+            'custom_typography' => self::annotate_typography((array) ($merged['custom_typography'] ?? [])),
+            'theme_styles' => $theme_styles_out,
             'css_variables' => $css_vars,
             'global_refs' => $global_refs,
         ];
@@ -409,23 +439,24 @@ final class GlobalKit
     {
         return [
             'system_colors' => [
-                ['_id' => 'primary', 'title' => 'Primary', 'color' => '#141414'],
-                ['_id' => 'secondary', 'title' => 'Secondary', 'color' => '#54595F'],
-                ['_id' => 'text', 'title' => 'Text', 'color' => '#333333'],
-                ['_id' => 'accent', 'title' => 'Accent', 'color' => '#61CE70'],
+                ['_id' => 'primary', 'title' => 'Primary', 'color' => '#111827'],
+                ['_id' => 'secondary', 'title' => 'Secondary', 'color' => '#4B5563'],
+                ['_id' => 'text', 'title' => 'Text', 'color' => '#374151'],
+                ['_id' => 'accent', 'title' => 'Accent', 'color' => '#1F2937'],
             ],
             'custom_colors' => [],
             'system_typography' => [
-                ['_id' => 'primary', 'title' => 'Primary', 'typography_typography' => 'custom', 'typography_font_family' => 'Roboto', 'typography_font_weight' => '600'],
-                ['_id' => 'secondary', 'title' => 'Secondary', 'typography_typography' => 'custom', 'typography_font_family' => 'Roboto Slab', 'typography_font_weight' => '400'],
-                ['_id' => 'text', 'title' => 'Text', 'typography_typography' => 'custom', 'typography_font_family' => 'Roboto', 'typography_font_weight' => '400'],
-                ['_id' => 'accent', 'title' => 'Accent', 'typography_typography' => 'custom', 'typography_font_family' => 'Roboto', 'typography_font_weight' => '500'],
+                ['_id' => 'primary', 'title' => 'Primary', 'typography_typography' => 'custom', 'typography_font_family' => 'Inter', 'typography_font_weight' => '600'],
+                ['_id' => 'secondary', 'title' => 'Secondary', 'typography_typography' => 'custom', 'typography_font_family' => 'Inter', 'typography_font_weight' => '500'],
+                ['_id' => 'text', 'title' => 'Text', 'typography_typography' => 'custom', 'typography_font_family' => 'Inter', 'typography_font_weight' => '400'],
+                ['_id' => 'accent', 'title' => 'Accent', 'typography_typography' => 'custom', 'typography_font_family' => 'Inter', 'typography_font_weight' => '500'],
             ],
             'custom_typography' => [],
             'default_generic_fonts' => 'Sans-serif',
             'page_title_selector' => 'h1.entry-title',
             'active_breakpoints' => ['viewport_mobile', 'viewport_tablet'],
             'container_width' => ['unit' => 'px', 'size' => 1280, 'sizes' => []],
+            'container_padding' => ['top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'unit' => 'px', 'isLinked' => true],
             'space_between_widgets' => ['column' => '0', 'row' => '0', 'isLinked' => true, 'unit' => 'px', 'size' => 0],
         ];
     }
@@ -440,6 +471,8 @@ final class GlobalKit
     private static function apply_kit_inputs(array $base, array $in)
     {
         $settings = $base;
+        $has_sys_colors = false;
+        $has_sys_typo = false;
 
         if (isset($in['system_colors_json']) && trim((string) $in['system_colors_json']) !== '') {
             $parsed = self::decode_json_param((string) $in['system_colors_json'], 'system_colors_json');
@@ -451,6 +484,7 @@ final class GlobalKit
                 return $colors;
             }
             $settings['system_colors'] = $colors;
+            $has_sys_colors = true;
         }
 
         if (isset($in['custom_colors_json']) && trim((string) $in['custom_colors_json']) !== '') {
@@ -475,6 +509,7 @@ final class GlobalKit
                 return $typo;
             }
             $settings['system_typography'] = $typo;
+            $has_sys_typo = true;
         }
 
         if (isset($in['custom_typography_json']) && trim((string) $in['custom_typography_json']) !== '') {
@@ -489,6 +524,7 @@ final class GlobalKit
             $settings['custom_typography'] = $typo;
         }
 
+        $explicit_theme_styles = [];
         if (isset($in['theme_styles_json']) && trim((string) $in['theme_styles_json']) !== '') {
             $parsed = self::decode_json_param((string) $in['theme_styles_json'], 'theme_styles_json');
             if (is_wp_error($parsed)) {
@@ -498,10 +534,70 @@ final class GlobalKit
             if (is_wp_error($styles)) {
                 return $styles;
             }
+            $explicit_theme_styles = $styles;
             $settings = array_replace($settings, $styles);
         }
 
+        // Auto-seed core theme styles from system_colors & system_typography when not explicitly overridden
+        // so Elementor body, headings (h1-h6), and links immediately adopt the Figma palette and fonts.
+        if ($has_sys_colors) {
+            $sc = self::index_by_id((array) ($settings['system_colors'] ?? []));
+            if (!isset($explicit_theme_styles['body_color']) && empty($settings['body_color']) && !empty($sc['text']['color'])) {
+                $settings['body_color'] = $sc['text']['color'];
+            }
+            if (!isset($explicit_theme_styles['link_normal_color']) && empty($settings['link_normal_color']) && !empty($sc['accent']['color'])) {
+                $settings['link_normal_color'] = $sc['accent']['color'];
+            }
+            if (!empty($sc['primary']['color'])) {
+                foreach (['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as $h) {
+                    if (!isset($explicit_theme_styles["{$h}_color"]) && empty($settings["{$h}_color"])) {
+                        $settings["{$h}_color"] = $sc['primary']['color'];
+                    }
+                }
+            }
+        }
+
+        if ($has_sys_typo) {
+            $st = self::index_by_id((array) ($settings['system_typography'] ?? []));
+            if (!empty($st['text'])) {
+                $body_src = $st['text'];
+                if (!isset($explicit_theme_styles['body_typography_font_family']) && empty($settings['body_typography_font_family']) && !empty($body_src['typography_font_family'])) {
+                    $settings['body_typography_typography'] = 'custom';
+                    $settings['body_typography_font_family'] = $body_src['typography_font_family'];
+                    if (!empty($body_src['typography_font_weight']) && empty($settings['body_typography_font_weight'])) {
+                        $settings['body_typography_font_weight'] = $body_src['typography_font_weight'];
+                    }
+                    if (!empty($body_src['typography_font_size']) && empty($settings['body_typography_font_size'])) {
+                        $settings['body_typography_font_size'] = $body_src['typography_font_size'];
+                    }
+                    if (!empty($body_src['typography_line_height']) && empty($settings['body_typography_line_height'])) {
+                        $settings['body_typography_line_height'] = $body_src['typography_line_height'];
+                    }
+                }
+            }
+            if (!empty($st['primary']['typography_font_family'])) {
+                $heading_font = $st['primary']['typography_font_family'];
+                foreach (['h1', 'h2', 'h3', 'h4', 'h5', 'h6'] as $h) {
+                    if (!isset($explicit_theme_styles["{$h}_typography_font_family"]) && empty($settings["{$h}_typography_font_family"])) {
+                        $settings["{$h}_typography_typography"] = 'custom';
+                        $settings["{$h}_typography_font_family"] = $heading_font;
+                    }
+                }
+            }
+        }
+
         return $settings;
+    }
+
+    private static function index_by_id(array $items): array
+    {
+        $map = [];
+        foreach ($items as $item) {
+            if (is_array($item) && !empty($item['_id'])) {
+                $map[(string) $item['_id']] = $item;
+            }
+        }
+        return $map;
     }
 
     private static function decode_json_param(string $raw, string $param_name)
@@ -520,9 +616,9 @@ final class GlobalKit
 
     private static function sanitize_token_id(string $id): string
     {
-        $clean = strtolower((string) preg_replace('/[^a-zA-Z0-9_]/', '_', trim($id)));
-        $clean = trim((string) preg_replace('/_+/', '_', $clean), '_');
-        return $clean !== '' ? substr($clean, 0, 32) : ('token_' . substr(md5($id . wp_rand()), 0, 7));
+        // Elementor global color/typography _id works most reliably as pure lowercase alphanumeric.
+        $clean = strtolower((string) preg_replace('/[^a-zA-Z0-9]/', '', trim($id)));
+        return $clean !== '' ? substr($clean, 0, 24) : ('c' . substr(md5($id . wp_rand()), 0, 7));
     }
 
     private static function normalize_system_colors(array $raw, array $existing)
@@ -733,30 +829,115 @@ final class GlobalKit
 
     /**
      * Normalize global theme/site styles (body, h1-h6, links, buttons, container_width, etc.).
+     * Handles aliases, nested typography objects, dimensions, sliders, and auto-enables
+     * required Elementor Group Control activators (background="classic", border="solid", typography="custom").
      */
     private static function normalize_theme_styles(array $raw)
     {
-        $clean = [];
+        $aliases = [
+            'background_color' => 'body_background_color',
+            'page_background_color' => 'body_background_color',
+            'text_color' => 'body_color',
+            'link_color' => 'link_normal_color',
+            'button_bg_color' => 'button_background_color',
+            'button_hover_bg_color' => 'button_hover_background_color',
+            'button_radius' => 'button_border_radius',
+            'button_hover_radius' => 'button_hover_border_radius',
+        ];
+
+        $typo_prefixes = ['body', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'link_normal', 'link_hover', 'button', 'form_label', 'form_field'];
+        $dimension_keys = [
+            'button_border_radius',
+            'button_hover_border_radius',
+            'button_padding',
+            'button_border_width',
+            'button_hover_border_width',
+            'container_padding',
+            'image_border_radius',
+            'form_field_border_radius',
+            'form_field_padding',
+            'form_field_border_width',
+        ];
+
+        // First flatten nested typography objects like {"h1_typography": {"font_family": "...", "font_size": 56}}
+        // and expand shorthand keys like "h1_font_family" -> "h1_typography_font_family".
+        $expanded = [];
         foreach ($raw as $key => $val) {
             $k = sanitize_key((string) $key);
             if ($k === '' || in_array($k, ['system_colors', 'custom_colors', 'system_typography', 'custom_typography'], true)) {
                 continue;
             }
 
-            if ($k === 'container_width' || str_ends_with($k, '_font_size') || str_ends_with($k, '_font_size_tablet') || str_ends_with($k, '_font_size_mobile')
-                || str_ends_with($k, '_letter_spacing') || str_ends_with($k, '_word_spacing')) {
+            if (isset($aliases[$k])) {
+                $k = $aliases[$k];
+            }
+
+            // Support shorthand "button_background": "#0F2033" -> "button_background_color".
+            if ($k === 'button_background' && is_string($val) && self::is_valid_color($val)) {
+                $expanded['button_background_color'] = $val;
+                continue;
+            }
+            if ($k === 'button_hover_background' && is_string($val) && self::is_valid_color($val)) {
+                $expanded['button_hover_background_color'] = $val;
+                continue;
+            }
+
+            // Flatten nested "<prefix>_typography": { font_family, font_size, ... }
+            if (is_array($val) && preg_match('/^(' . implode('|', $typo_prefixes) . ')_typography$/', $k, $tm)) {
+                $pref = $tm[1];
+                $expanded["{$pref}_typography_typography"] = 'custom';
+                foreach ($val as $sub_k => $sub_v) {
+                    $sk = sanitize_key((string) $sub_k);
+                    if (str_starts_with($sk, 'typography_')) {
+                        $sk = substr($sk, 11);
+                    }
+                    $expanded["{$pref}_typography_{$sk}"] = $sub_v;
+                }
+                continue;
+            }
+
+            // Expand shorthand "<prefix>_font_family" -> "<prefix>_typography_font_family"
+            if (preg_match('/^(' . implode('|', $typo_prefixes) . ')_(font_family|font_weight|font_size|line_height|letter_spacing|word_spacing|text_transform|font_style|text_decoration)(_tablet|_mobile)?$/', $k, $sm)) {
+                $k = "{$sm[1]}_typography_{$sm[2]}" . ($sm[3] ?? '');
+            }
+
+            $expanded[$k] = $val;
+        }
+
+        $clean = [];
+        foreach ($expanded as $k => $val) {
+            if ($k === 'container_width'
+                || preg_match('/_(font_size|letter_spacing|word_spacing)(_tablet|_mobile)?$/', $k)) {
                 $clean[$k] = self::normalize_slider($val, 'px');
                 continue;
             }
 
-            if (str_ends_with($k, '_line_height') || str_ends_with($k, '_line_height_tablet') || str_ends_with($k, '_line_height_mobile')) {
+            if (preg_match('/_line_height(_tablet|_mobile)?$/', $k)) {
                 $clean[$k] = self::normalize_slider($val, 'em');
                 continue;
             }
 
-            if ($k === 'space_between_widgets' && is_numeric($val)) {
-                $s = (string) ($val + 0);
-                $clean[$k] = ['column' => $s, 'row' => $s, 'isLinked' => true, 'unit' => 'px', 'size' => $val + 0];
+            $base_dim = preg_replace('/_(tablet|mobile)$/', '', $k);
+            if (in_array($base_dim, $dimension_keys, true)) {
+                $clean[$k] = self::normalize_dimensions($val);
+                continue;
+            }
+
+            if ($k === 'space_between_widgets') {
+                if (is_numeric($val)) {
+                    $s = (string) ($val + 0);
+                    $clean[$k] = ['column' => $s, 'row' => $s, 'isLinked' => true, 'unit' => 'px', 'size' => $val + 0];
+                } elseif (is_array($val)) {
+                    $col = (string) ($val['column'] ?? ($val['size'] ?? '0'));
+                    $row = (string) ($val['row'] ?? ($val['size'] ?? '0'));
+                    $clean[$k] = [
+                        'column' => $col,
+                        'row' => $row,
+                        'isLinked' => array_key_exists('isLinked', $val) ? (bool) $val['isLinked'] : true,
+                        'unit' => sanitize_text_field((string) ($val['unit'] ?? 'px')),
+                        'size' => is_numeric($val['size'] ?? null) ? ($val['size'] + 0) : (is_numeric($col) ? ($col + 0) : 0),
+                    ];
+                }
                 continue;
             }
 
@@ -775,14 +956,21 @@ final class GlobalKit
             }
         }
 
-        // Auto-enable body_background_background="classic" when body_background_color is supplied.
-        if (!empty($clean['body_background_color']) && empty($clean['body_background_background'])) {
-            $clean['body_background_background'] = 'classic';
+        // Auto-enable Elementor Group Control activators so styles actually render on the frontend!
+        foreach (['body_background', 'button_background', 'button_hover_background'] as $bg_prefix) {
+            if (!empty($clean["{$bg_prefix}_color"]) && empty($clean["{$bg_prefix}_background"])) {
+                $clean["{$bg_prefix}_background"] = 'classic';
+            }
         }
 
-        // Auto-enable <prefix>_typography_typography="custom" whenever a font family/size/weight is supplied.
-        foreach (['body', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'link_normal', 'button'] as $prefix) {
-            foreach (['font_family', 'font_size', 'font_weight', 'line_height'] as $sub) {
+        foreach (['button_border', 'button_hover_border', 'form_field_border'] as $bd_prefix) {
+            if ((!empty($clean["{$bd_prefix}_color"]) || !empty($clean["{$bd_prefix}_width"])) && empty($clean["{$bd_prefix}_border"])) {
+                $clean["{$bd_prefix}_border"] = 'solid';
+            }
+        }
+
+        foreach ($typo_prefixes as $prefix) {
+            foreach (['font_family', 'font_size', 'font_weight', 'line_height', 'letter_spacing', 'text_transform', 'font_style', 'text_decoration'] as $sub) {
                 if (isset($clean["{$prefix}_typography_{$sub}"]) && empty($clean["{$prefix}_typography_typography"])) {
                     $clean["{$prefix}_typography_typography"] = 'custom';
                     break;
@@ -791,6 +979,32 @@ final class GlobalKit
         }
 
         return $clean;
+    }
+
+    private static function normalize_dimensions($val): array
+    {
+        if (is_numeric($val)) {
+            $s = (string) ($val + 0);
+            return ['top' => $s, 'right' => $s, 'bottom' => $s, 'left' => $s, 'unit' => 'px', 'isLinked' => true];
+        }
+        if (is_array($val)) {
+            $top = isset($val['top']) ? (string) $val['top'] : '';
+            $right = isset($val['right']) ? (string) $val['right'] : '';
+            $bottom = isset($val['bottom']) ? (string) $val['bottom'] : '';
+            $left = isset($val['left']) ? (string) $val['left'] : '';
+            $linked = array_key_exists('isLinked', $val)
+                ? (bool) $val['isLinked']
+                : ($top === $right && $right === $bottom && $bottom === $left);
+            return [
+                'top' => $top,
+                'right' => $right,
+                'bottom' => $bottom,
+                'left' => $left,
+                'unit' => sanitize_text_field((string) ($val['unit'] ?? 'px')),
+                'isLinked' => $linked,
+            ];
+        }
+        return ['top' => '0', 'right' => '0', 'bottom' => '0', 'left' => '0', 'unit' => 'px', 'isLinked' => true];
     }
 
     private static function normalize_slider($val, string $default_unit): array
@@ -877,24 +1091,37 @@ final class GlobalKit
         ];
     }
 
-    private static function refresh_kit_css(int $kit_id): void
+    private static function refresh_kit_css(int $kit_id, array $settings = []): void
     {
         if (!class_exists('\Elementor\Plugin')) {
             return;
         }
-        if (!empty(\Elementor\Plugin::$instance->documents)) {
+
+        // Persist directly via Kit document meta without calling Document::save() which can
+        // strip unregistered settings or reset post_status to draft in some Elementor versions.
+        if ($settings && !empty(\Elementor\Plugin::$instance->documents)) {
             $doc = \Elementor\Plugin::$instance->documents->get($kit_id, false);
-            if ($doc && method_exists($doc, 'save')) {
-                $settings = (array) get_post_meta($kit_id, '_elementor_page_settings', true);
-                $doc->save(['settings' => $settings]);
+            if ($doc && method_exists($doc, 'update_meta')) {
+                $doc->update_meta('_elementor_page_settings', $settings);
             }
         }
+
         if (!empty(\Elementor\Plugin::$instance->files_manager)) {
             \Elementor\Plugin::$instance->files_manager->clear_cache();
         }
+
         if (class_exists('\Elementor\Core\Files\CSS\Post')) {
-            $css = new \Elementor\Core\Files\CSS\Post($kit_id);
-            $css->update();
+            $css = \Elementor\Core\Files\CSS\Post::create($kit_id);
+            if ($css && method_exists($css, 'update')) {
+                $css->update();
+            }
+        }
+
+        if (class_exists('\Elementor\Core\Files\CSS\Global_CSS')) {
+            $global_css = \Elementor\Core\Files\CSS\Global_CSS::create('global.css');
+            if ($global_css && method_exists($global_css, 'update')) {
+                $global_css->update();
+            }
         }
     }
 }

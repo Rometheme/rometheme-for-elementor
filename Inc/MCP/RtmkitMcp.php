@@ -15,6 +15,7 @@ if (!defined('ABSPATH')) {
 use RTMKit\MCP\Main\Abilities;
 use RTMKit\MCP\Main\Editor;
 use RTMKit\MCP\Main\GlobalKit;
+use RTMKit\MCP\Main\Icons;
 use RTMKit\MCP\Main\LiveSync;
 use RTMKit\MCP\Main\Media;
 use RTMKit\MCP\Main\Pages;
@@ -45,6 +46,7 @@ class RtmkitMcp
             add_action('wp_abilities_api_categories_init', [Abilities::class, 'register_category']);
             add_action('wp_abilities_api_init', static function () {
                 Abilities::register_read();
+                Icons::register_read();
                 GlobalKit::register_read();
                 ThemeBuilder::register_read();
                 Pages::register_read();
